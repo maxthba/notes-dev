@@ -164,29 +164,62 @@ Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicaç
 
 > **Ideia-chave:** Além de estruturar o texto em Markdown, os *templates* do GitLab suportam **Quick Actions** (comandos iniciados com `/`, como `/label` ou `/assign`) que aplicam etiquetas e responsáveis automaticamente ao criar a *Issue* ou o *Merge Request*.
 
-## 11. Quick actions
-- Comando de texto escritos numa lista própria do comentário 
-- /assign_reviewer designa quem vai revisar
-- /label aplica labels
+## 11. Quick Actions
+- **O que são:** Atalhos em formato de comando de texto que executam ações administrativas no GitLab automaticamente ao salvar uma descrição ou comentário em *Issues* e *Merge Requests*.
+- **Regra de escrita:** Cada comando deve ser escrito **em uma linha própria e isolada**, começando com barra (`/`). Ao enviar o comentário, o GitLab executa a ação e oculta o comando do texto final.
+- **Principais comandos usados no dia a dia:**
+  - `/assign_reviewer @usuario`: Designa quem fará o *Code Review* do MR.
+  - `/assign @usuario`: Define o responsável (*assignee*) pela entrega da tarefa.
+  - `/label ~bug ~urgente`: Aplica etiquetas (*labels*) para categorizar a demanda.
+  - `/draft`: Marca o MR como rascunho (*Work in Progress*), bloqueando o *merge* até ficar pronto.
+  - `/approve`: Registra sua aprovação no *Merge Request* sem precisar clicar no botão da interface.
+  - `/merge`: Agenda o *merge* automático assim que a *pipeline* terminar com sucesso.
 
-## 12. Branch protegida
-- Regra do projeto sobre uma branch, em geral a main
-- Define quem pode fazer push direto
-- Define quem pode fazer merge
+```markdown
+Código revisado e testes validados localmente.
 
-## 13. O que procurar primeiro numa revisão
-- Design: a mudança esta no lugar certo e faz sentid?
-- Funcionalidade: faz o que a issue pediu?
-- Testes: cobrem o comportamento novo?
-- Só depois: estilo, nomes e formatação
+/label ~revisado ~pronto-para-merge
+/assign_reviewer @maria.silva
+```
 
-## 14.  Quando aprovar
-- aprove quando a mudança melhora a saude do codigo
-- não exija perfeiçã, exija que esteja melhor que antigamente
+> **Ideia-chave:** As *Quick Actions* agilizam o fluxo de trabalho da equipe porque permitem revisar, etiquetar e encaminhar tarefas usando apenas o teclado, sem navegar por vários menus da interface.
 
-## 15. Como comentar numa linha
-- ...
+## 12. Branch Protegida (*Protected Branch*)
+- **O que é:** Uma camada de restrição aplicada pelo projeto sobre *branches* críticas (como `main`, `production` ou `release/*`) para impedir alterações acidentais ou sem revisão.
+- **Regras de permissão que ela define:**
+  - **Quem pode fazer *push* direto (`Allowed to push`):** Geralmente configurado como **No one** (*Ninguém*), obrigando que toda alteração entre exclusivamente via *Merge Request*.
+  - **Quem pode fazer *merge* (`Allowed to merge`):** Restrito a papéis de maior responsabilidade, como **Maintainers** (ou *Developers + Maintainers* conforme a política do time).
+- **Travas adicionais de segurança:**
+  - **Bloqueio de histórico:** Impede `git push --force` (sobrescrita de histórico) e a exclusão da *branch*.
+  - **Pré-requisitos de integração:** Pode exigir que a *pipeline* de CI/CD esteja verde e que exista um número mínimo de aprovações antes de liberar o botão de *Merge*.
 
+> **Ideia-chave:** Proteger a `main` transforma o fluxo de revisão em regra técnica — mesmo que um desenvolvedor tente rodar `git push origin main` por engano no terminal, o GitLab recusa o envio.
+
+## 13. O que procurar primeiro numa revisão (*Code Review*)
+Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade — do impacto estrutural mais alto até os detalhes visuais:
+
+1. **Design e Arquitetura:** A mudança está no lugar certo do projeto? Ela segue os padrões da equipe e faz sentido dentro da estrutura atual sem criar complexidade desnecessária?
+2. **Funcionalidade e Casos de Borda:** O código realmente resolve o que a *Issue* pediu? Ele trata cenários de erro, entradas inválidas e casos inesperados (*edge cases*) sem introduzir falhas de segurança?
+3. **Testes:** Existem testes automatizados cobrindo o novo comportamento e os possíveis cenários de falha? Os testes são claros e legíveis?
+4. **Legibilidade, Nomes e Estilo (por último):** Só depois de validar estrutura, lógica e testes, observe nomes de variáveis/funções, clareza de comentários e formatação. *(Em times maduros, regras de estilo e indentação já são verificadas automaticamente por ferramentas de Lint na pipeline).*
+
+> **Ideia-chave:** Não comece apontando espaços ou nomes de variáveis se houver um problema de lógica ou arquitetura — se o design mudar, todo o código de detalhe será reescrito de qualquer forma.
+
+## 14. Quando aprovar um Merge Request
+- **Critério principal (Saúde do código):** Aprove o *Merge Request* sempre que a alteração **melhorar a saúde geral do código** em relação ao estado anterior, atendendo aos requisitos da demanda sem introduzir *bugs*.
+- **Progresso acima de perfeição:** Não bloqueie uma entrega útil exigindo um código "perfeito" ou reescrevendo tudo do seu jeito pessoal. Se o código está limpo, testado, seguro e melhor do que estava antes, ele está pronto para avançar.
+- **Sugestões não bloqueantes (*Nitpicks*):** Quando quiser apontar melhorias pequenas e opcionais (como um nome alternativo ou um ajuste estético), deixe claro no comentário que não é um impedimento (ex: usando o prefixo `nit:` ou `sugestão:`) e **aprove o MR mesmo assim** para não travar o fluxo do autor.
+
+> **Ideia-chave:** O objetivo do *Code Review* é garantir melhoria contínua e segurança na base de código, não impor preferências pessoais que atrasam a entrega de valor.
+## 15. Como comentar numa linha (*Inline Comment*)
+- **Onde acessar:** Abra o *Merge Request* (MR) e entre na aba **Changes** (*Alterações*), onde o GitLab exibe o *diff* com as linhas adicionadas (verde) e removidas (vermelho).
+- **Comentário em uma linha:** Passe o mouse sobre o número da linha desejada e clique no **ícone de balão de fala** que aparece na margem esquerda.
+- **Comentário em várias linhas:** Clique no balão da primeira linha do trecho e **arraste até a última linha** para vincular o comentário a um bloco inteiro de código.
+- **Sugestão direta de código (*Suggestion*):** Na barra do comentário, clique no ícone **Insert suggestion** para escrever o código corrigido; o autor poderá aplicar sua mudança com um clique no botão **Apply suggestion**.
+- **Discussões resolvíveis (*Threads*):** Todo comentário em linha abre uma *thread* rastreável. Após o ajuste ou resposta, o revisor ou autor marca **Resolve thread** (projetos protegidos costumam bloquear o *merge* enquanto existirem *threads* abertas).
+- **Boas práticas de comunicação:** Critique o **código** e nunca a pessoa, explique o motivo técnico do apontamento e prefira perguntas construtivas (ex: *"O que acha de tratar o caso nulo aqui para evitar erro em produção?"*).
+
+> **Ideia-chave:** Comentar diretamente na linha do *diff* prende a discussão ao trecho exato de código e transforma cada ponto de melhoria em uma *thread* rastreável até a aprovação do MR.
 ## 16. Sugestões no MR
 - Bloco de sugestão: o revisor escrever a correção pronta
 - O autor aplica uma sugestão, ou varias de uma vez em lote
@@ -237,7 +270,9 @@ controle de processo:
 - ..
 - ...
 
-## 27. Atributos e trade-
+## 27. Atributos e trade-offs do portão de revisão
+
+
 ## Rascunho e Anotações Rápidas
 - 
 

@@ -221,33 +221,103 @@ Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade
 
 > **Ideia-chave:** Comentar diretamente na linha do *diff* prende a discussão ao trecho exato de código e transforma cada ponto de melhoria em uma *thread* rastreável até a aprovação do MR.
 ## 16. Sugestões no MR
-- Bloco de sugestão: o revisor escrever a correção pronta
-- O autor aplica uma sugestão, ou varias de uma vez em lote
-- O autor também pode recusar, dizendo o motivo
-- O commit fica creditado a quem sugeriu
+* **Bloco de sugestão:** O revisor escreve a correção já pronta diretamente no comentário da revisão.
+* **Aplicação:** O autor pode aceitar e aplicar uma sugestão isolada ou várias de uma vez (**em lote**).
+* **Recusa:** O autor também pode recusar a alteração, explicando o motivo na conversa.
+* **Créditos no commit:** Ao aplicar a sugestão, o commit gerado fica creditado a quem a propôs.
+## 17. Fluxo: Autor, Revisor e Aprovação (GitLab)
 
-## 17. fluxo autor, revisor e aprovação 
-autor revisor mainteiner gitlab
+* **Autor:** Abre o MR (`Ready`), indica o revisor e realiza os ajustes solicitados.
+* **Revisor:** Analisa o *diff* e o pipeline, deixa comentários/sugestões e registra a aprovação (`Approve`).
+* **Maintainer:** Faz a validação final (quando exigida) e executa o **Merge** na branch protegida (`main`).
 
-## 18. MRs pequenos e focados
-- Um MR resolve uma coisa só
-- Revisar pouco código é mais rapido e mais cuidadoso
-- Refatoração vai em outro MR, separada da regra de negocio
-- Mais MRs pequenos
+```mermaid
+flowchart TD
+    subgraph Autor ["1. Autor"]
+        A1["Abre o MR (Ready) e<br/>designa o Revisor"]
+        A2["Aplica sugestões ou<br/>envia novos commits"]
+    end
+
+    subgraph Revisor ["2. Revisor"]
+        R1["Analisa diff, threads<br/>e resultado do pipeline"]
+        R2{"Aprovado?"}
+    end
+
+    subgraph Maintainer ["3. Maintainer"]
+        M1["Validação final e<br/>botão Merge"]
+        M2(["Integrado na branch main"])
+    end
+
+    A1 --> R1
+    R1 --> R2
+    R2 -- "Solicita ajustes" --> A2
+    A2 --> R1
+    R2 -- "Sim (Approve)" --> M1
+    M1 --> M2
+```
+
+## 18. MRs Pequenos e Focados
+* **Escopo único:** Cada MR deve resolver apenas um problema ou tarefa específica.
+* **Revisão mais eficiente:** *Diffs* menores tornam a análise mais rápida e cuidadosa, evitando que erros passem despercebidos.
+* **Separação de contexto:** Refatorações devem ir em um MR dedicado, separadas de alterações na regra de negócio.
+* **Preferência por granularidade:** É melhor dividir a entrega em vários MRs pequenos do que acumular tudo em um único MR gigante.
 
 ## 19. Para que serve a mensagem de commit
-- é a unica explicação de por que a linha mudou
-- quem le o historico conhece o contexto de hoje
-- diff
-## 20. estrutura da mensagem
-- assunto curto ate cerca de 50 caracteres
-- verbo no imperativo sem ponto final
-- linha em branco depois do assunto
-## 21. anatomia de mesnagem de commit
-assunto
-linha em branco
-corpo 
-rodapé
+* **Diff vs. Mensagem (`O quê` vs. `Por quê`):** O *diff* já mostra **o que** mudou no código; a mensagem de commit é a única explicação do **porquê** aquela linha precisou ser alterada.
+* **Preservação de contexto (`git log` / `git blame`):** Registra as decisões e o cenário do momento em que o código foi escrito para quem consultar o histórico meses ou anos depois (inclusive você mesmo).
+* **Apoio à revisão no MR:** Ajuda o revisor a entender a intenção da mudança antes mesmo de ler o código linha por linha.
+* **Manutenção e reversão segura:** Facilita encontrar a origem de um bug (`git bisect`) ou desfazer uma alteração específica (`git revert`) com segurança.
+* **Automação de versões:** Mensagens bem escritas e padronizadas (ex.: *Conventional Commits* como `feat:`, `fix:`, `docs:`) servem de base para gerar *changelogs* e notas de lançamento automaticamente.
+## 20. Estrutura da Mensagem de Commit
+
+* **Assunto (título):**
+  * Curto, com até **50 caracteres** (evita cortes na interface do GitLab/GitHub e no `git log --oneline`).
+  * Escrito com **verbo no imperativo** (ex.: *Adiciona*, *Corrige*, *Remove* — como se completasse a frase *"Este commit vai..."*).
+  * **Sem ponto final** no término da linha.
+* **Linha em branco:** Obrigatória logo após o assunto para o Git separar o título do restante da descrição.
+* **Corpo (opcional, mas recomendado):**
+  * Explica o **motivo** e o **contexto** da mudança (o *porquê*, não o *como*).
+  * Quebra de linha recomendada em torno de **72 caracteres** para facilitar a leitura no terminal.
+  * Pode usar tópicos (`-`) se houver mais de um ponto importante.
+* **Rodapé (opcional):** Referências a issues ou avisos críticos (ex.: `Closes #12`, `Related to #8` ou `BREAKING CHANGE:`).
+
+**Exemplo prático:**
+
+```text
+Corrige cálculo de desconto no carrinho
+
+O valor final estava aplicando o cupom duas vezes quando o usuário
+atualizava a quantidade de itens antes de fechar o pedido.
+
+- Garante que o desconto seja aplicado apenas sobre o subtotal
+- Adiciona teste unitário para atualização de quantidade
+
+Closes #42
+```
+## 21. Anatomia da Mensagem de Commit
+
+Uma mensagem de commit completa é dividida em **quatro partes**, separadas por linhas em branco:
+
+```text
+┌──────────────────────────────────────────────────────────┐
+│ [1. ASSUNTO]  Adiciona validação de CPF no cadastro      │ ➔ Máx. 50 caracteres | Imperativo
+├──────────────────────────────────────────────────────────┤
+│ [2. LINHA EM BRANCO]                                     │ ➔ Separa o título do conteúdo
+├──────────────────────────────────────────────────────────┤
+│ [3. CORPO]    Evita o envio de formulários com dígitos   │ ➔ Explica o "porquê" e o contexto
+│               verificadores inválidos antes de chamar    │   (quebra recomendada em 72 chars)
+│               a API de criação de usuários.              │
+├──────────────────────────────────────────────────────────┤
+│ [4. LINHA EM BRANCO]                                     │ ➔ Separa o corpo dos metadados
+├──────────────────────────────────────────────────────────┤
+│ [5. RODAPÉ]   Closes #15                                 │ ➔ Vínculo com issues / Breaking changes
+└──────────────────────────────────────────────────────────┘
+```
+
+* **1. Assunto:** Resumo direto da alteração em uma única linha (obrigatório).
+* **2. Linha em branco:** Delimitador que permite ao Git e às interfaces web identificarem onde termina o título.
+* **3. Corpo:** Detalhamento do problema resolvido e das decisões tomadas (opcional para mudanças triviais).
+* **4. Rodapé:** Metadados para automação, como fechamento de issues (`Closes #N`, `Related to #N`), coautoria (`Co-authored-by:`) ou quebras de compatibilidade (`BREAKING CHANGE:`).
 
 ## 22. Conventional commits
 - convenção de formato: tipo(escopo): descrição

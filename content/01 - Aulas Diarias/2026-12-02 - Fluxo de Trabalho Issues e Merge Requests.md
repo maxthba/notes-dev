@@ -204,7 +204,29 @@ autor revisor mainteiner gitlab
 
 ## 19. Para que serve a mensagem de commit
 - é a unica explicação de por que a linha mudou
-- quem 
+- quem le o historico conhece o contexto de hoje
+- diff
+## 20. estrutura da mensagem
+- assunto curto ate cerca de 50 caracteres
+- verbo no imperativo sem ponto final
+- linha em branco depois do assunto
+## 21. anatomia de mesnagem de commit
+assunto
+linha em branco
+corpo 
+rodapé
+
+## 22. Conventional commits
+- convenção de formato: tipo(escopo): descrição
+- ...
+## 23. Reorganizar commits antes de publicar
+- Commits de trabalho ('wip', 'agora vai') poluem o historico
+- git commit --amend troca o ultimo commit por um novo
+- ...
+
+## 24. Squash de commit de trabalho
+ *colocar um fluxo grama aqui com exemplo de commits ruins virando um commit bom com mensagem clara*
+ 
 ## Rascunho e Anotações Rápidas
 - 
 

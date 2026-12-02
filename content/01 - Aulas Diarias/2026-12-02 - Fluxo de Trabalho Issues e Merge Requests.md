@@ -442,15 +442,22 @@ Para que a regra não dependa apenas de combinados informais, a plataforma aplic
 | **3. Integração** | `Maintainer` | Fazer o merge sem as aprovações e o pipeline verde |
 
 
-## 27. Atributos e trade-offs do portão de revisão
+## 27. Atributos e Trade-offs do Portão de Revisão
 
+O **portão de revisão** (*review gate* / *quality gate*) é o conjunto de critérios técnicos e humanos exigidos antes que um Merge Request possa ser integrado à branch de destino.
 
-## Rascunho e Anotações Rápidas
-- 
+### Atributos de um Bom Portão de Revisão
+* **Divisão entre máquina e humano:**
+  * **Verificações automatizadas (Pipeline):** Validam tudo o que é objetivo e repetitivo (*lint*, testes unitários, cobertura de código, *build* e varredura de segurança).
+  * **Revisão humana:** Foca no que exige julgamento (*design* da solução, regra de negócio, legibilidade e clareza dos testes).
+* **Nível de rigor (Bloqueante vs. Informativo):**
+  * **Hard gate (bloqueante):** Impede o *merge* se falhar (ex.: testes quebrados, falta de aprovação obrigatória, *threads* não resolvidas).
+  * **Soft gate (informativo):** Exibe um alerta, mas não trava a integração (ex.: queda leve na cobertura de testes ou aviso de estilo).
+* **Proporcionalidade ao risco:** Exige mais rigor em áreas críticas (ex.: pagamentos, autenticação, infraestrutura via `CODEOWNERS`) e menos burocracia em mudanças de baixo risco (ex.: ajustes de documentação).
+* **Critérios objetivos e transparentes:** O autor sabe exatamente o que precisa cumprir para o MR ser aprovado, evitando bloqueios arbitrários.
 
-## Questões e Exercícios da Aula
-- **Pergunta:** 
-  - *Resposta:* 
+### Principais Trade-offs
 
-## Casos Reais / Exemplos Citados
--
+| Dimensão em Conflito | Excesso de Rigor (Portão Pesado) | Falta de Rigor (Portão Frouxo) | Ponto de Equilíbrio |
+| :--- | :--- | :--- | :--- |
+| **Qualidade e Segurança vs. Velocidade (*Lead Time*)** | Muitas etapas e revisores aumentam a segurança, mas criam filas, atrasam entregas e geram troca de contexto. | *Merges* muito rápidos, porém com alto risco de bugs e regressões em

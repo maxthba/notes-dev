@@ -180,7 +180,31 @@ Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicaç
 - Testes: cobrem o comportamento novo?
 - Só depois: estilo, nomes e formatação
 
-## 14. 
+## 14.  Quando aprovar
+- aprove quando a mudança melhora a saude do codigo
+- não exija perfeiçã, exija que esteja melhor que antigamente
+
+## 15. Como comentar numa linha
+- ...
+
+## 16. Sugestões no MR
+- Bloco de sugestão: o revisor escrever a correção pronta
+- O autor aplica uma sugestão, ou varias de uma vez em lote
+- O autor também pode recusar, dizendo o motivo
+- O commit fica creditado a quem sugeriu
+
+## 17. fluxo autor, revisor e aprovação 
+autor revisor mainteiner gitlab
+
+## 18. MRs pequenos e focados
+- Um MR resolve uma coisa só
+- Revisar pouco código é mais rapido e mais cuidadoso
+- Refatoração vai em outro MR, separada da regra de negocio
+- Mais MRs pequenos
+
+## 19. Para que serve a mensagem de commit
+- é a unica explicação de por que a linha mudou
+- quem 
 ## Rascunho e Anotações Rápidas
 - 
 

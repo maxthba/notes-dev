@@ -163,6 +163,17 @@ Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicaç
 ```
 
 > **Ideia-chave:** Além de estruturar o texto em Markdown, os *templates* do GitLab suportam **Quick Actions** (comandos iniciados com `/`, como `/label` ou `/assign`) que aplicam etiquetas e responsáveis automaticamente ao criar a *Issue* ou o *Merge Request*.
+
+## 11. Quick actions
+- Comando de texto escritos numa lista própria do comentário 
+- /assign_reviewer designa quem vai revisar
+- /label aplica labels
+
+## 12. Branch protegida
+- Regra do projeto sobre uma branch, em geral a main
+- Define quem pode fazer push direto
+- Define quem pode fazer merge
+- 
 ## Rascunho e Anotações Rápidas
 - 
 

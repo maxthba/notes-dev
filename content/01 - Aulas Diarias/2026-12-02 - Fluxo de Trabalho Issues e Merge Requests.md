@@ -116,7 +116,53 @@ projeto/
 
 > **Ideia-chave:** Como os modelos ficam versionados dentro do próprio repositório, qualquer mudança nos padrões de *Issues* ou *Merge Requests* da equipe também fica registrada no histórico do Git.
 
+## 10. Exemplos de Templates no GitLab
 
+### 1. Template de Merge Request (`.gitlab/merge_request_templates/Default.md`)
+Modelo padrão para guiar o autor na abertura do MR e facilitar o *Code Review* da equipe:
+
+```markdown
+## O que foi feito?
+<!-- Descreva de forma objetiva as alterações implementadas neste MR -->
+
+## Por que essa mudança é necessária?
+<!-- Explique o contexto da demanda ou o problema resolvido -->
+Closes #numero-da-issue
+
+## Como testar?
+1. Acesse a tela ou rota...
+2. Execute a ação...
+3. Verifique se o resultado esperado ocorre...
+
+## Checklist do Autor
+- [ ] Testei as alterações localmente
+- [ ] Os testes automatizados passaram na pipeline
+- [ ] Não deixei logs temporários ou dados sensíveis no código
+```
+
+### 2. Template de Issue — Reporte de Bug (`.gitlab/issue_templates/Bug.md`)
+Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicação automática de etiquetas (*labels*):
+
+```markdown
+## Descrição do Problema
+<!-- Resuma o que está acontecendo de errado -->
+
+## Passos para Reproduzir
+1. Acesse '...'
+2. Clique em '...'
+3. Observe o erro...
+
+## Comportamento Esperado vs. Atual
+- **Esperado:** O sistema deveria...
+- **Atual:** O sistema está exibindo...
+
+## Evidências (Prints ou Logs)
+<!-- Cole aqui capturas de tela ou mensagens de erro -->
+
+/label ~bug ~triagem
+```
+
+> **Ideia-chave:** Além de estruturar o texto em Markdown, os *templates* do GitLab suportam **Quick Actions** (comandos iniciados com `/`, como `/label` ou `/assign`) que aplicam etiquetas e responsáveis automaticamente ao criar a *Issue* ou o *Merge Request*.
 ## Rascunho e Anotações Rápidas
 - 
 

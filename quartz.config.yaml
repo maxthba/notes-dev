@@ -9,6 +9,7 @@ configuration:
   locale: en-US
   baseUrl: maxthba.github.io/notes-dev
   ignorePatterns:
+    - "99 - Templates"
     - private
     - templates
     - .obsidian

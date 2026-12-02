@@ -1,6 +1,6 @@
----
+﻿---
 tags: [materia, dev]
-aula_origem: "[[<% tp.date.now("YYYY-MM-DD") %>]]"
+aula_origem: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 status: #aprendendo
 ---
 # <% tp.file.title %>

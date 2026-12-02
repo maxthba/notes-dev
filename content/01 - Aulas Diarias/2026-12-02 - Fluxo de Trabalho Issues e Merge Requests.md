@@ -226,7 +226,18 @@ rodapé
 
 ## 24. Squash de commit de trabalho
  *colocar um fluxo grama aqui com exemplo de commits ruins virando um commit bom com mensagem clara*
- 
+## 25. o MR com trilha de auditoria
+...
+
+## 26. segregação de funções 
+controle tecnico:
+- ...
+- ...
+controle de processo: 
+- ..
+- ...
+
+## 27. Atributos e trade-
 ## Rascunho e Anotações Rápidas
 - 
 

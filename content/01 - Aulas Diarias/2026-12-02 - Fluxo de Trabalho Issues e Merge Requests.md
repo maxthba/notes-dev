@@ -6,7 +6,7 @@ modulo:
 # Aula · 02/12/2026 — Fluxo de Trabalho: Issues e Merge Requests
 
 
-> **Resumo do dia:** (1 frase sobre o foco da aula)
+> **Resumo do dia:** Fluxo de Trabalho
 
 ## Matérias abordadas hoje
 
@@ -49,7 +49,7 @@ flowchart LR
     F -. "Closes #N" .-> G(["Issue Fechada"])
 ```
 
-### 6 Papeis no projeto
+## 6. Papeis no projeto
 
 | Papel      | Ver codigo               | issue e labels | Push em branch | integrar na main  | configurar |
 | ---------- | ------------------------ | -------------- | -------------- | ----------------- | ---------- |

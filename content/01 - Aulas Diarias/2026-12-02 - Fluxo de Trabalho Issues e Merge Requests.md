@@ -173,7 +173,14 @@ Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicaç
 - Regra do projeto sobre uma branch, em geral a main
 - Define quem pode fazer push direto
 - Define quem pode fazer merge
-- 
+
+## 13. O que procurar primeiro numa revisão
+- Design: a mudança esta no lugar certo e faz sentid?
+- Funcionalidade: faz o que a issue pediu?
+- Testes: cobrem o comportamento novo?
+- Só depois: estilo, nomes e formatação
+
+## 14. 
 ## Rascunho e Anotações Rápidas
 - 
 

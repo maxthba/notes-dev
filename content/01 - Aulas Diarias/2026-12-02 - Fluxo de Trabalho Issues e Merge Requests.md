@@ -296,49 +296,151 @@ Closes #42
 ```
 ## 21. Anatomia da Mensagem de Commit
 
-Uma mensagem de commit completa é dividida em **quatro partes**, separadas por linhas em branco:
+| Parte | Obrigatório? | Regra / Padrão | Função e Exemplo |
+| :--- | :---: | :--- | :--- |
+| **1. Assunto** | Sim | Máx. **50 caracteres**, verbo no imperativo, sem ponto final | Resume **o que** foi feito (`Adiciona validação de CPF`) |
+| **2. Linha em branco** | Condicional* | 1 linha totalmente vazia | Separa o título do corpo para o Git e interfaces web |
+| **3. Corpo** | Não | Quebra de linha em **~72 caracteres** | Explica o **porquê** e o contexto da mudança |
+| **4. Linha em branco** | Condicional* | 1 linha totalmente vazia | Separa o texto descritivo dos metadados finais |
+| **5. Rodapé** | Não | Palavras-chave / referências | Fecha issues (`Closes #15`) ou indica `BREAKING CHANGE:` |
+
+*\*As linhas em branco são obrigatórias sempre que houver uma seção logo abaixo delas.*
+
+**Exemplo completo:**
 
 ```text
-┌──────────────────────────────────────────────────────────┐
-│ [1. ASSUNTO]  Adiciona validação de CPF no cadastro      │ ➔ Máx. 50 caracteres | Imperativo
-├──────────────────────────────────────────────────────────┤
-│ [2. LINHA EM BRANCO]                                     │ ➔ Separa o título do conteúdo
-├──────────────────────────────────────────────────────────┤
-│ [3. CORPO]    Evita o envio de formulários com dígitos   │ ➔ Explica o "porquê" e o contexto
-│               verificadores inválidos antes de chamar    │   (quebra recomendada em 72 chars)
-│               a API de criação de usuários.              │
-├──────────────────────────────────────────────────────────┤
-│ [4. LINHA EM BRANCO]                                     │ ➔ Separa o corpo dos metadados
-├──────────────────────────────────────────────────────────┤
-│ [5. RODAPÉ]   Closes #15                                 │ ➔ Vínculo com issues / Breaking changes
-└──────────────────────────────────────────────────────────┘
+Adiciona validação de CPF no cadastro
+
+Evita o envio de formulários com dígitos verificadores inválidos
+antes de chamar a API de criação de usuários.
+
+Closes #15
 ```
+## 22. Conventional Commits
 
-* **1. Assunto:** Resumo direto da alteração em uma única linha (obrigatório).
-* **2. Linha em branco:** Delimitador que permite ao Git e às interfaces web identificarem onde termina o título.
-* **3. Corpo:** Detalhamento do problema resolvido e das decisões tomadas (opcional para mudanças triviais).
-* **4. Rodapé:** Metadados para automação, como fechamento de issues (`Closes #N`, `Related to #N`), coautoria (`Co-authored-by:`) ou quebras de compatibilidade (`BREAKING CHANGE:`).
+Especificação que padroniza as mensagens de commit para torná-las legíveis tanto para pessoas quanto para ferramentas automatizadas.
 
-## 22. Conventional commits
-- convenção de formato: tipo(escopo): descrição
-- ...
-## 23. Reorganizar commits antes de publicar
-- Commits de trabalho ('wip', 'agora vai') poluem o historico
-- git commit --amend troca o ultimo commit por um novo
-- ...
+**Formato padrão:**
+```text
+tipo(escopo)!: descrição curta no imperativo
+```
+* **`tipo` (obrigatório):** Categoria da alteração realizada.
+* **`escopo` (opcional):** Módulo, componente ou parte do sistema afetada (ex.: `auth`, `carrinho`, `api`).
+* **`!` (opcional):** Sinaliza uma quebra de compatibilidade (*Breaking Change*).
+* **`descrição` (obrigatório):** Resumo direto da mudança (verbo no imperativo, sem ponto final).
 
-## 24. Squash de commit de trabalho
- *colocar um fluxo grama aqui com exemplo de commits ruins virando um commit bom com mensagem clara*
-## 25. o MR com trilha de auditoria
-...
+### Principais Tipos
 
-## 26. segregação de funções 
-controle tecnico:
-- ...
-- ...
-controle de processo: 
-- ..
-- ...
+| Tipo | Significado | Impacto no SemVer | Exemplo |
+| :--- | :--- | :---: | :--- |
+| **`feat`** | Nova funcionalidade | `MINOR` (`0.X.0`) | `feat(login): adiciona autenticação com Google` |
+| **`fix`** | Correção de um bug | `PATCH` (`0.0.X`) | `fix(carrinho): corrige cálculo de frete grátis` |
+| **`docs`** | Alterações apenas na documentação | — | `docs(readme): atualiza passos de instalação` |
+| **`style`** | Formatação e estilo de código (sem mudar lógica) | — | `style: ajusta indentação conforme linter` |
+| **`refactor`** | Reestruturação de código sem criar feature ou corrigir bug | — | `refactor(api): extrai validação de token` |
+| **`test`** | Criação ou ajuste de testes automatizados | — | `test(usuario): adiciona testes unitários de CPF` |
+| **`perf`** | Melhoria de desempenho | `PATCH` (`0.0.X`) | `perf(busca): otimiza consulta SQL de produtos` |
+| **`ci`** | Ajustes em pipelines e scripts de integração contínua | — | `ci(gitlab): adiciona etapa de lint no pipeline` |
+| **`chore`** | Tarefas de manutenção, build ou atualização de dependências | — | `chore: atualiza dependências do projeto` |
+
+### Por que usar?
+* **Versionamento Semântico (SemVer) automático:** Ferramentas identificam se a próxima versão deve incrementar `MAJOR` (`!` ou `BREAKING CHANGE:`), `MINOR` (`feat`) ou `PATCH` (`fix`).
+* **Geração automática de `CHANGELOG`:** Permite gerar notas de lançamento (*Release Notes*) organizadas por novidades e correções.
+* **Histórico fácil de filtrar:** Facilita buscas no `git log` e permite disparar regras condicionais no pipeline de CI/CD.
+
+## 23. Reorganizar Commits antes de Publicar
+
+* **Por que limpar o histórico?** Commits intermediários de trabalho (como `"wip"`, `"agora vai"`, `"ajuste rápido"`) poluem o histórico do projeto, dificultam a revisão do MR e atrapalham futuras buscas no `git log`.
+* **Regra de ouro:** Só reescreva commits que ainda estão **locais** (ou apenas na sua *branch* individual). Nunca altere o histórico de *branches* compartilhadas como a `main`.
+
+### Principais Ferramentas
+
+* **`git commit --amend`:** Substitui o **último commit** por um novo (gerando um novo *hash*). Útil para:
+  * Corrigir a mensagem do último commit: `git commit --amend -m "nova mensagem"`
+  * Incluir um arquivo esquecido sem criar um commit extra: `git add arquivo` ➔ `git commit --amend --no-edit`
+* **Rebase Interativo (`git rebase -i HEAD~N`):** Abre um editor para reorganizar, juntar, renomear ou apagar os últimos `N` commits antes de enviar ao repositório remoto.
+
+| Ação no Rebase | O que faz | Quando usar |
+| :--- | :--- | :--- |
+| **`pick`** | Mantém o commit como está | O commit já está claro e bem dividido |
+| **`reword`** | Altera apenas a mensagem | O código está certo, mas o texto precisa seguir o padrão |
+| **`squash`** | Une ao commit anterior (combinando mensagens) | Juntar vários commits relacionados em uma entrega única |
+| **`fixup`** | Une ao commit anterior (descartando a mensagem) | Absorver commits de `"wip"` ou correção de digitação |
+| **`drop`** | Remove o commit | Apagar commits de teste ou alterações descartadas |
+
+### Publicando após reorganizar
+* **Ainda não deu `push`:** Basta enviar normalmente com `git push`.
+* **Já havia dado `push` na sua branch:** Como o histórico local foi reescrito, atualize a branch remota com `git push --force-with-lease` (mais seguro que `--force`, pois verifica antes se ninguém enviou commits novos para aquela branch).
+
+## 24. Squash de Commits de Trabalho
+
+O **Squash** consiste em **unir vários commits intermediários** (feitos durante o desenvolvimento e testes) em **um único commit limpo** com uma mensagem clara e padronizada antes de integrar o código na branch principal.
+
+* **Quando fazer:** Localmente antes do *push* (via `git rebase -i`) ou automaticamente ao finalizar o Merge Request (opção *Squash commits when merge request is accepted* no GitLab).
+
+```mermaid
+flowchart TD
+    subgraph Antes ["1. Antes: Commits de Trabalho (Poluído)"]
+        C1["a1b2c3d — wip"]
+        C2["e4f5g6h — tenta arrumar login"]
+        C3["i7j8k9l — agora vai"]
+        C4["m0n1o2p — tira console.log"]
+        C1 --> C2 --> C3 --> C4
+    end
+
+    subgraph Processo ["2. Ação: Squash"]
+        S["git rebase -i HEAD~4<br/>(ou Squash no Merge do GitLab)"]
+    end
+
+    subgraph Depois ["3. Depois: Histórico Limpo"]
+        F["x9y8z7w — feat(auth): adiciona validação de e-mail no login<br/><br/>Garante que apenas e-mails válidos sejam enviados à API.<br/>Closes #28"]
+    end
+
+    C4 --> S
+    S --> F
+```
+## 25. O MR como Trilha de Auditoria
+
+Além de integrar código, o Merge Request funciona como um **registro histórico completo e rastreável** (*audit trail*) de todo o ciclo de vida de uma alteração, garantindo governança, transparência e conformidade (*compliance*).
+
+### O que fica registrado no MR
+
+| Pergunta de Auditoria | Evidência registrada no MR |
+| :--- | :--- |
+| **Por que a mudança foi feita?** | Vínculo com a **Issue** original (`Closes #N`) e sua justificativa de demanda. |
+| **Quem escreveu e o que mudou?** | Autoria dos **commits**, datas e o **diff** exato de cada linha alterada. |
+| **O código passou nos testes?** | Resultado e logs do **pipeline de CI/CD** (testes automatizados, *lint* e segurança) antes da integração. |
+| **O que foi questionado ou ajustado?** | Histórico de **threads** da revisão, sugestões aplicadas/recusadas e justificativas na conversa. |
+| **Quem autorizou a mudança?** | Registro formal de **aprovação** (`Approved by`) conforme as regras de proteção da branch. |
+| **Quem integrou e quando?** | Identificação do **Maintainer** que executou o merge, data/hora e o *hash* integrado na `main`. |
+
+### Por que isso importa na prática?
+* **Rastreabilidade de ponta a ponta:** Conecta o pedido inicial (Issue) até o código final em um único lugar consultável.
+* **Investigação de incidentes (*Post-mortem*):** Se um bug surge em produção, basta encontrar o commit (`git log` / `git blame`) e abrir o MR vinculado para entender o contexto da decisão.
+* **Segregação de funções:** Impede alterações unilaterais em branches críticas, comprovando que o código passou por revisão independente antes de ir para produção.
+## 26. Segregação de Funções
+
+Princípio de governança e segurança (*Separation of Duties — SoD*) que divide etapas críticas entre pessoas diferentes, impedindo que um único integrante crie, aprove e integre código sozinho em produção.
+
+### Controles Técnicos (configurados no GitLab)
+Para que a regra não dependa apenas de combinados informais, a plataforma aplica travas automáticas:
+
+* **Branches protegidas (`Protected Branches`):** Bloqueiam `git push` direto na `main` ou em branches de produção, obrigando toda mudança a passar por um Merge Request.
+* **Proibição de autoaprovação:** Impede que o autor do MR — ou qualquer pessoa que tenha enviado commits naquela branch — aprove o próprio pedido.
+* **Mínimo de aprovações obrigatórias:** Trava o botão de *Merge* até que um número mínimo de revisores independentes registre aprovação (`Approve`).
+* **Reset de aprovações em novos commits:** Revoga automaticamente as aprovações já concedidas caso o autor envie novas alterações após a revisão, exigindo nova conferência.
+* **Separação entre quem revisa e quem integra:** Restringe a permissão de executar o *Merge* apenas a papéis específicos (como `Maintainer`), separando os papéis de **Autor** (`Developer`), **Revisor** e **Integrador**.
+* **Aprovação por `CODEOWNERS`:** Exige a validação obrigatória dos responsáveis técnicos designados quando arquivos ou diretórios sensíveis são modificados (ex.: infraestrutura, autenticação, pagamentos).
+* **Bloqueio por falha de pipeline:** Impede a integração se os testes automatizados, *linters* ou análises de segurança não passarem.
+
+### Divisão de Responsabilidades na Prática
+
+| Etapa | Responsável | O que NÃO pode fazer |
+| :--- | :--- | :--- |
+| **1. Desenvolvimento** | Autor (`Developer`) | Aprovar o próprio MR ou dar *push* direto na `main` |
+| **2. Revisão** | Revisor independente | Alterar o código silenciosamente sem nova validação |
+| **3. Integração** | `Maintainer` | Fazer o merge sem as aprovações e o pipeline verde |
+
 
 ## 27. Atributos e trade-offs do portão de revisão
 

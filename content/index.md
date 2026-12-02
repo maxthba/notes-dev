@@ -1,10 +1,6 @@
 ---
-title: Welcome to Quartz
+title: Notas de Desenvolvimento . Max
 ---
----
-title: Notas de Desenvolvimento
----
-
 Bem-vindo ao meu caderno digital de estudos em desenvolvimento de software. Aqui organizo os resumos das aulas diárias e guias técnicos por matéria.
 
 > [!tip] Como navegar

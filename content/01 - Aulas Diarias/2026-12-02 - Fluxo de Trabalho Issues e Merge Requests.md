@@ -82,6 +82,41 @@ flowchart TD
     MR -- "Merge" --> Repo
 ```
 
+## 8. Template de Merge Request
+- **O que é:** Uma descrição padrão carregada automaticamente no campo de texto sempre que um desenvolvedor abre um novo *Merge Request* (MR).
+- **Onde fica:** Arquivo `Default.md` dentro da pasta `.gitlab/merge_request_templates/` na raiz do repositório. *(Outros arquivos `.md` nessa mesma pasta aparecem como opções extras em um menu seletor ao criar o MR).*
+- **O que pergunta ao autor:** Guia quem abriu o MR a documentar **o que** foi alterado, **por que** a mudança é necessária e **como testar** o comportamento antes da aprovação.
+- **Personalização:** Cada projeto define suas próprias perguntas, *checklists* e critérios de revisão conforme as regras da equipe.
+
+```markdown
+## O que foi feito?
+<!-- Descreva resumidamente as alterações realizadas -->
+
+## Por que essa mudança é necessária?
+<!-- Explique o contexto ou vincule a issue (ex: Closes #42) -->
+
+## Como testar?
+1. Descreva o passo a passo para validar a alteração...
+```
+
+> **Ideia-chave:** O *template* de MR padroniza a entrega de contexto para o *Code Review*, evitando que o revisor precise adivinhar o objetivo ou a forma de testar o código.
+
+## 9. Estrutura de Projeto (`.gitlab/`)
+- **Pasta `.gitlab/`:** Fica na raiz do projeto e reúne os arquivos de padronização e automação lidos pela plataforma GitLab.
+- **Padrão de nomenclatura:** Os nomes das subpastas devem ser escritos exatamente em **letras minúsculas** (`merge_request_templates` e `issue_templates`) para que o GitLab os reconheça automaticamente.
+
+```text
+projeto/
+└── .gitlab/
+    ├── merge_request_templates/
+    │   └── Default.md
+    └── issue_templates/
+        └── Default.md
+```
+
+> **Ideia-chave:** Como os modelos ficam versionados dentro do próprio repositório, qualquer mudança nos padrões de *Issues* ou *Merge Requests* da equipe também fica registrada no histórico do Git.
+
+
 ## Rascunho e Anotações Rápidas
 - 
 

@@ -2,111 +2,76 @@
 tags:
   - materia
   - dev
-aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
+aula_origem: "[[2026-12-03]]"
 status:
 ---
 # Sem título
 
-> **Material de estudo · 02/12/2026**
+> **Material de estudo · 03/12/2026**
 
-## 8. Template de Merge Request
-- **O que é:** Uma descrição padrão carregada automaticamente no campo de texto sempre que um desenvolvedor abre um novo *Merge Request* (MR).
-- **Onde fica:** Arquivo `Default.md` dentro da pasta `.gitlab/merge_request_templates/` na raiz do repositório. *(Outros arquivos `.md` nessa mesma pasta aparecem como opções extras em um menu seletor ao criar o MR).*
-- **O que pergunta ao autor:** Guia quem abriu o MR a documentar **o que** foi alterado, **por que** a mudança é necessária e **como testar** o comportamento antes da aprovação.
-- **Personalização:** Cada projeto define suas próprias perguntas, *checklists* e critérios de revisão conforme as regras da equipe.
+## 13. O que procurar primeiro numa revisão (*Code Review*)
+Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade — do impacto estrutural mais alto até os detalhes visuais:
 
-```markdown
-## O que foi feito?
-<!-- Descreva resumidamente as alterações realizadas -->
+1. **Design e Arquitetura:** A mudança está no lugar certo do projeto? Ela segue os padrões da equipe e faz sentido dentro da estrutura atual sem criar complexidade desnecessária?
+2. **Funcionalidade e Casos de Borda:** O código realmente resolve o que a *Issue* pediu? Ele trata cenários de erro, entradas inválidas e casos inesperados (*edge cases*) sem introduzir falhas de segurança?
+3. **Testes:** Existem testes automatizados cobrindo o novo comportamento e os possíveis cenários de falha? Os testes são claros e legíveis?
+4. **Legibilidade, Nomes e Estilo (por último):** Só depois de validar estrutura, lógica e testes, observe nomes de variáveis/funções, clareza de comentários e formatação. *(Em times maduros, regras de estilo e indentação já são verificadas automaticamente por ferramentas de Lint na pipeline).*
 
-## Por que essa mudança é necessária?
-<!-- Explique o contexto ou vincule a issue (ex: Closes #42) -->
+> **Ideia-chave:** Não comece apontando espaços ou nomes de variáveis se houver um problema de lógica ou arquitetura — se o design mudar, todo o código de detalhe será reescrito de qualquer forma.
 
-## Como testar?
-1. Descreva o passo a passo para validar a alteração...
+## 14. Quando aprovar um Merge Request
+- **Critério principal (Saúde do código):** Aprove o *Merge Request* sempre que a alteração **melhorar a saúde geral do código** em relação ao estado anterior, atendendo aos requisitos da demanda sem introduzir *bugs*.
+- **Progresso acima de perfeição:** Não bloqueie uma entrega útil exigindo um código "perfeito" ou reescrevendo tudo do seu jeito pessoal. Se o código está limpo, testado, seguro e melhor do que estava antes, ele está pronto para avançar.
+- **Sugestões não bloqueantes (*Nitpicks*):** Quando quiser apontar melhorias pequenas e opcionais (como um nome alternativo ou um ajuste estético), deixe claro no comentário que não é um impedimento (ex: usando o prefixo `nit:` ou `sugestão:`) e **aprove o MR mesmo assim** para não travar o fluxo do autor.
+
+> **Ideia-chave:** O objetivo do *Code Review* é garantir melhoria contínua e segurança na base de código, não impor preferências pessoais que atrasam a entrega de valor.
+## 15. Como comentar numa linha (*Inline Comment*)
+- **Onde acessar:** Abra o *Merge Request* (MR) e entre na aba **Changes** (*Alterações*), onde o GitLab exibe o *diff* com as linhas adicionadas (verde) e removidas (vermelho).
+- **Comentário em uma linha:** Passe o mouse sobre o número da linha desejada e clique no **ícone de balão de fala** que aparece na margem esquerda.
+- **Comentário em várias linhas:** Clique no balão da primeira linha do trecho e **arraste até a última linha** para vincular o comentário a um bloco inteiro de código.
+- **Sugestão direta de código (*Suggestion*):** Na barra do comentário, clique no ícone **Insert suggestion** para escrever o código corrigido; o autor poderá aplicar sua mudança com um clique no botão **Apply suggestion**.
+- **Discussões resolvíveis (*Threads*):** Todo comentário em linha abre uma *thread* rastreável. Após o ajuste ou resposta, o revisor ou autor marca **Resolve thread** (projetos protegidos costumam bloquear o *merge* enquanto existirem *threads* abertas).
+- **Boas práticas de comunicação:** Critique o **código** e nunca a pessoa, explique o motivo técnico do apontamento e prefira perguntas construtivas (ex: *"O que acha de tratar o caso nulo aqui para evitar erro em produção?"*).
+
+> **Ideia-chave:** Comentar diretamente na linha do *diff* prende a discussão ao trecho exato de código e transforma cada ponto de melhoria em uma *thread* rastreável até a aprovação do MR.
+## 16. Sugestões no MR
+* **Bloco de sugestão:** O revisor escreve a correção já pronta diretamente no comentário da revisão.
+* **Aplicação:** O autor pode aceitar e aplicar uma sugestão isolada ou várias de uma vez (**em lote**).
+* **Recusa:** O autor também pode recusar a alteração, explicando o motivo na conversa.
+* **Créditos no commit:** Ao aplicar a sugestão, o commit gerado fica creditado a quem a propôs.
+## 17. Fluxo: Autor, Revisor e Aprovação (GitLab)
+
+* **Autor:** Abre o MR (`Ready`), indica o revisor e realiza os ajustes solicitados.
+* **Revisor:** Analisa o *diff* e o pipeline, deixa comentários/sugestões e registra a aprovação (`Approve`).
+* **Maintainer:** Faz a validação final (quando exigida) e executa o **Merge** na branch protegida (`main`).
+
+```mermaid
+flowchart TD
+    subgraph Autor ["1. Autor"]
+        A1["Abre o MR (Ready) e<br/>designa o Revisor"]
+        A2["Aplica sugestões ou<br/>envia novos commits"]
+    end
+
+    subgraph Revisor ["2. Revisor"]
+        R1["Analisa diff, threads<br/>e resultado do pipeline"]
+        R2{"Aprovado?"}
+    end
+
+    subgraph Maintainer ["3. Maintainer"]
+        M1["Validação final e<br/>botão Merge"]
+        M2(["Integrado na branch main"])
+    end
+
+    A1 --> R1
+    R1 --> R2
+    R2 -- "Solicita ajustes" --> A2
+    A2 --> R1
+    R2 -- "Sim (Approve)" --> M1
+    M1 --> M2
 ```
 
-> **Ideia-chave:** O *template* de MR padroniza a entrega de contexto para o *Code Review*, evitando que o revisor precise adivinhar o objetivo ou a forma de testar o código.
-
-## 9. Estrutura de Projeto (`.gitlab/`)
-- **Pasta `.gitlab/`:** Fica na raiz do projeto e reúne os arquivos de padronização e automação lidos pela plataforma GitLab.
-- **Padrão de nomenclatura:** Os nomes das subpastas devem ser escritos exatamente em **letras minúsculas** (`merge_request_templates` e `issue_templates`) para que o GitLab os reconheça automaticamente.
-
-```text
-projeto/
-└── .gitlab/
-    ├── merge_request_templates/
-    │   └── Default.md
-    └── issue_templates/
-        └── Default.md
-```
-
-> **Ideia-chave:** Como os modelos ficam versionados dentro do próprio repositório, qualquer mudança nos padrões de *Issues* ou *Merge Requests* da equipe também fica registrada no histórico do Git.
-
-## 10. Exemplos de Templates no GitLab
-
-### 1. Template de Merge Request (`.gitlab/merge_request_templates/Default.md`)
-Modelo padrão para guiar o autor na abertura do MR e facilitar o *Code Review* da equipe:
-
-```markdown
-## O que foi feito?
-<!-- Descreva de forma objetiva as alterações implementadas neste MR -->
-
-## Por que essa mudança é necessária?
-<!-- Explique o contexto da demanda ou o problema resolvido -->
-Closes #numero-da-issue
-
-## Como testar?
-1. Acesse a tela ou rota...
-2. Execute a ação...
-3. Verifique se o resultado esperado ocorre...
-
-## Checklist do Autor
-- [ ] Testei as alterações localmente
-- [ ] Os testes automatizados passaram na pipeline
-- [ ] Não deixei logs temporários ou dados sensíveis no código
-```
-
-### 2. Template de Issue — Reporte de Bug (`.gitlab/issue_templates/Bug.md`)
-Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicação automática de etiquetas (*labels*):
-
-```markdown
-## Descrição do Problema
-<!-- Resuma o que está acontecendo de errado -->
-
-## Passos para Reproduzir
-1. Acesse '...'
-2. Clique em '...'
-3. Observe o erro...
-
-## Comportamento Esperado vs. Atual
-- **Esperado:** O sistema deveria...
-- **Atual:** O sistema está exibindo...
-
-## Evidências (Prints ou Logs)
-<!-- Cole aqui capturas de tela ou mensagens de erro -->
-
-/label ~bug ~triagem
-```
-
-> **Ideia-chave:** Além de estruturar o texto em Markdown, os *templates* do GitLab suportam **Quick Actions** (comandos iniciados com `/`, como `/label` ou `/assign`) que aplicam etiquetas e responsáveis automaticamente ao criar a *Issue* ou o *Merge Request*.
-
-## 11. Quick Actions
-- **O que são:** Atalhos em formato de comando de texto que executam ações administrativas no GitLab automaticamente ao salvar uma descrição ou comentário em *Issues* e *Merge Requests*.
-- **Regra de escrita:** Cada comando deve ser escrito **em uma linha própria e isolada**, começando com barra (`/`). Ao enviar o comentário, o GitLab executa a ação e oculta o comando do texto final.
-- **Principais comandos usados no dia a dia:**
-  - `/assign_reviewer @usuario`: Designa quem fará o *Code Review* do MR.
-  - `/assign @usuario`: Define o responsável (*assignee*) pela entrega da tarefa.
-  - `/label ~bug ~urgente`: Aplica etiquetas (*labels*) para categorizar a demanda.
-  - `/draft`: Marca o MR como rascunho (*Work in Progress*), bloqueando o *merge* até ficar pronto.
-  - `/approve`: Registra sua aprovação no *Merge Request* sem precisar clicar no botão da interface.
-  - `/merge`: Agenda o *merge* automático assim que a *pipeline* terminar com sucesso.
-
-```markdown
-Código revisado e testes validados localmente.
-
-/label ~revisado ~pronto-para-merge
-/assign_reviewer @maria.silva
-```
-
-> **Ideia-chave:** As *Quick Actions* agilizam o fluxo de trabalho da equipe porque permitem revisar, etiquetar e encaminhar tarefas usando apenas o teclado, sem navegar por vários menus da interface.
+## 18. MRs Pequenos e Focados
+* **Escopo único:** Cada MR deve resolver apenas um problema ou tarefa específica.
+* **Revisão mais eficiente:** *Diffs* menores tornam a análise mais rápida e cuidadosa, evitando que erros passem despercebidos.
+* **Separação de contexto:** Refatorações devem ir em um MR dedicado, separadas de alterações na regra de negócio.
+* **Preferência por granularidade:** É melhor dividir a entrega em vários MRs pequenos do que acumular tudo em um único MR gigante.

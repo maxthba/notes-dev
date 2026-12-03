@@ -6,7 +6,7 @@ modulo:
 # Aula · 02/12/2026 — Fluxo de Trabalho: Issues e Merge Requests
 
 
-> **Resumo do dia:** Fluxo de Trabalho
+> **Resumo do dia:** As anotações abordam o fluxo completo de desenvolvimento colaborativo no Git e GitLab, conectando o planejamento em _Issues_, a escrita de commits limpos e padronizados, as boas práticas de _Code Review_ e os controles de governança e segurança para integrar código com qualidade.
 
 ## Matérias abordadas hoje
 - [[Fundamentos de Issues, MRs e Papéis]]

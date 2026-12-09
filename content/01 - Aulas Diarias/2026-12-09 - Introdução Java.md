@@ -20,12 +20,12 @@ modulo:
 
 ```mermaid
 flowchart LR
-    A["<b>1995</b><br>Java 1.0 na Sun"] --> B["<b>2006</b><br>Código aberto<br>(OpenJDK)"]
-    B --> C["<b>2010</b><br>Oracle compra<br>a Sun"]
-    C --> D["<b>2014</b><br>Java 8 (LTS)<br>Lambdas e Streams"]
-    D --> E["<b>2017</b><br>Novo ciclo:<br>1 versão a cada 6 meses"]
-    E --> F["<b>2023</b><br>Java 21 (LTS)<br>Virtual Threads"]
-    F --> G["<b>2025</b><br>Java 25 (LTS)"]
+    A["1995\nJava 1.0 na Sun"] --> B["2006\nCódigo aberto - OpenJDK"]
+    B --> C["2010\nOracle compra a Sun"]
+    C --> D["2014\nJava 8 LTS\nLambdas e Streams"]
+    D --> E["2017\nNovo ciclo\n1 versão a cada 6 meses"]
+    E --> F["2023\nJava 21 LTS\nVirtual Threads"]
+    F --> G["2025\nJava 25 LTS"]
 
     style F fill:#1b4332,stroke:#2ecc71,color:#fff
 ```
@@ -78,8 +78,8 @@ Instituições financeiras mantêm seus sistemas críticos na JVM porque prioriz
 
 ```mermaid
 flowchart LR
-    A["<b>👨‍💻 Código-fonte</b><br>Texto escrito pelo dev<br>(ex: Main.java)"] --> B["<b>⚙️ Compilador</b><br>Valida erros e traduz<br>(ex: javac → .class)"]
-    B --> C["<b>💻 Computador</b><br>Executa as instruções<br>(via JVM + Hardware)"]
+    A["Código-fonte\nTexto escrito pelo dev\nex - Main.java"] --> B["Compilador\nValida erros e traduz\nex - javac -> .class"]
+    B --> C["Computador\nExecuta as instruções\nvia JVM e Hardware"]
 ```
 
 > **Ideia-chave:** Nós escrevemos o **código-fonte** em uma linguagem próxima do raciocínio humano; o **compilador** valida e traduz essas regras para que o **computador** possa executá-las passo a passo.
@@ -103,11 +103,11 @@ O Java combina o melhor dos dois mundos dividindo o processo em duas etapas — 
 
 ```mermaid
 flowchart LR
-    A["<b>📄 Programa.java</b><br>Código-fonte"] --> B["<b>⚙️ javac</b><br>Compilador"]
-    B --> C["<b>📦 Programa.class</b><br>Bytecode (portável)"]
-    C --> D["<b>🪟 JVM Windows</b><br>Código de máquina Windows"]
-    C --> E["<b>🐧 JVM Linux</b><br>Código de máquina Linux"]
-    C --> F["<b>🍎 JVM macOS</b><br>Código de máquina macOS"]
+    A["Programa.java\nCódigo-fonte"] --> B["javac\nCompilador"]
+    B --> C["Programa.class\nBytecode portável"]
+    C --> D["JVM Windows\nCódigo de máquina Windows"]
+    C --> E["JVM Linux\nCódigo de máquina Linux"]
+    C --> F["JVM macOS\nCódigo de máquina macOS"]
 ```
 
 > **Ideia-chave:** O Java não é puramente compilado nem puramente interpretado — ele compila o código-fonte para **bytecode** (garantindo checagem de erros e portabilidade) e deixa a **JVM** otimizar e executar esse arquivo em qualquer sistema operacional.
@@ -116,14 +116,12 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph JDK["🛠️ JDK (Java Development Kit) — Para Desenvolver"]
-        direction TB
-        TOOLS["⚙️ Ferramentas de Desenvolvimento<br>(javac, jar, javadoc, jdb)"]
-        subgraph JRE["📦 JRE (Java Runtime Environment) — Para Executar"]
-            direction TB
-            LIBS["📚 Bibliotecas Padrão (API Java)<br>(java.lang, java.util, java.io, java.net...)"]
-            subgraph JVM["🧠 JVM (Java Virtual Machine) — Motor de Execução"]
-                EXEC["Executa o bytecode (.class)<br>Gerencia memória (GC) e compilação JIT"]
+    subgraph JDK["JDK - Java Development Kit - Para Desenvolver"]
+        TOOLS["Ferramentas de Desenvolvimento\njavac, jar, javadoc, jdb"]
+        subgraph JRE["JRE - Java Runtime Environment - Para Executar"]
+            LIBS["Bibliotecas Padrão - API Java\njava.lang, java.util, java.io, java.net"]
+            subgraph JVM["JVM - Java Virtual Machine - Motor de Execução"]
+                EXEC["Executa o bytecode .class\nGerencia memória GC e compilação JIT"]
             end
         end
     end
@@ -554,5 +552,11 @@ public class ExemploString {
 - *(Tópico iniciado ao final da aula — detalhar criação via `new BigDecimal("...")`, operações `.add()`, `.subtract()`, `.multiply()`, `.divide()` com `RoundingMode` e comparação com `.compareTo()` na próxima aula).*
 
 ## Questões e Exercícios da Aula
+- **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
+  - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).
+- **Pergunta:** Por que comparar dois `Integer` com `==` funciona nos testes com o valor `100`, mas falha em produção com o valor `200`?
+  - *Resposta:* Porque a JVM faz cache de objetos `Integer` entre `-128` e `127` (reutilizando a mesma referência). Acima de `127`, cria objetos separados na memória, fazendo `==` retornar `false`.
 
 ## Casos Reais / Exemplos Citados
+- **Núcleos bancários (*Core Banking*):** Sistemas financeiros que rodam há décadas na JVM aproveitando a retrocompatibilidade (arquivos `.class` do Java 8 rodando em JVMs 21/25) e pausas menores que 1 ms com o *Garbage Collector* **ZGC**.
+- **Bug de precisão financeira com `double`:** Soma `0.1 + 0.2` resultando em `0.30000000000000004` pela limitação dos 52 bits da mantissa no padrão IEEE 754.

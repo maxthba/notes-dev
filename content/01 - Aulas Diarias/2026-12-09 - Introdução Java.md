@@ -78,7 +78,7 @@ Instituições financeiras mantêm seus sistemas críticos na JVM porque prioriz
 
 ```mermaid
 flowchart LR
-    A["Código-fonte\nTexto escrito pelo dev\nex - Main.java"] --> B["Compilador\nValida erros e traduz\nex - javac -> .class"]
+    A["Código-fonte\nTexto escrito pelo dev\nEx - Main.java"] --> B["Compilador\nValida erros e traduz\nEx - javac gera .class"]
     B --> C["Computador\nExecuta as instruções\nvia JVM e Hardware"]
 ```
 
@@ -105,9 +105,9 @@ O Java combina o melhor dos dois mundos dividindo o processo em duas etapas — 
 flowchart LR
     A["Programa.java\nCódigo-fonte"] --> B["javac\nCompilador"]
     B --> C["Programa.class\nBytecode portável"]
-    C --> D["JVM Windows\nCódigo de máquina Windows"]
-    C --> E["JVM Linux\nCódigo de máquina Linux"]
-    C --> F["JVM macOS\nCódigo de máquina macOS"]
+    C --> D["JVM Windows\nCódigo nativo Windows"]
+    C --> E["JVM Linux\nCódigo nativo Linux"]
+    C --> F["JVM macOS\nCódigo nativo macOS"]
 ```
 
 > **Ideia-chave:** O Java não é puramente compilado nem puramente interpretado — ele compila o código-fonte para **bytecode** (garantindo checagem de erros e portabilidade) e deixa a **JVM** otimizar e executar esse arquivo em qualquer sistema operacional.
@@ -116,22 +116,19 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    subgraph JDK["JDK - Java Development Kit - Para Desenvolver"]
-        TOOLS["Ferramentas de Desenvolvimento\njavac, jar, javadoc, jdb"]
-        subgraph JRE["JRE - Java Runtime Environment - Para Executar"]
-            LIBS["Bibliotecas Padrão - API Java\njava.lang, java.util, java.io, java.net"]
-            subgraph JVM["JVM - Java Virtual Machine - Motor de Execução"]
-                EXEC["Executa o bytecode .class\nGerencia memória GC e compilação JIT"]
+    subgraph JDK
+        A["JDK - Java Development Kit\nFerramentas - javac, jar, javadoc, jdb"]
+        subgraph JRE
+            B["JRE - Java Runtime Environment\nBibliotecas - java.lang, java.util, java.io"]
+            subgraph JVM
+                C["JVM - Java Virtual Machine\nExecuta bytecode .class, GC e JIT"]
             end
         end
     end
 
-    style JDK fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
-    style JRE fill:#27272a,stroke:#f59e0b,stroke-width:2px,color:#fff
-    style JVM fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#fff
-    style TOOLS fill:#334155,stroke:#60a5fa,color:#fff
-    style LIBS fill:#3f3f46,stroke:#fbbf24,color:#fff
-    style EXEC fill:#166534,stroke:#4ade80,color:#fff
+    style A fill:#1e293b,stroke:#3b82f6,color:#fff
+    style B fill:#27272a,stroke:#f59e0b,color:#fff
+    style C fill:#14532d,stroke:#22c55e,color:#fff
 ```
 
 - **JVM (*Java Virtual Machine*):** É o motor central que **executa** o programa. Ela carrega o *bytecode* (`.class`), traduz as instruções para o sistema operacional, gerencia a memória automaticamente (*Garbage Collector*) e acelera trechos críticos em tempo de execução (*JIT*). Fica **dentro** do JRE.
@@ -552,11 +549,6 @@ public class ExemploString {
 - *(Tópico iniciado ao final da aula — detalhar criação via `new BigDecimal("...")`, operações `.add()`, `.subtract()`, `.multiply()`, `.divide()` com `RoundingMode` e comparação com `.compareTo()` na próxima aula).*
 
 ## Questões e Exercícios da Aula
-- **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
-  - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).
-- **Pergunta:** Por que comparar dois `Integer` com `==` funciona nos testes com o valor `100`, mas falha em produção com o valor `200`?
-  - *Resposta:* Porque a JVM faz cache de objetos `Integer` entre `-128` e `127` (reutilizando a mesma referência). Acima de `127`, cria objetos separados na memória, fazendo `==` retornar `false`.
-
+- 
 ## Casos Reais / Exemplos Citados
-- **Núcleos bancários (*Core Banking*):** Sistemas financeiros que rodam há décadas na JVM aproveitando a retrocompatibilidade (arquivos `.class` do Java 8 rodando em JVMs 21/25) e pausas menores que 1 ms com o *Garbage Collector* **ZGC**.
-- **Bug de precisão financeira com `double`:** Soma `0.1 + 0.2` resultando em `0.30000000000000004` pela limitação dos 52 bits da mantissa no padrão IEEE 754.
+- 

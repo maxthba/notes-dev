@@ -442,7 +442,56 @@ public class ConversaoEDivisao {
 
 > **Ideia-chave:** Divisão entre inteiros sempre descarta as casas decimais (use `.0` ou `(double)` quando precisar de frações), e conversões explícitas (`(int)`) cortam informações em silêncio se o valor ultrapassar a capacidade do tipo de destino.
 
-##
+## `double` e a Norma IEEE 754
+
+- **Representação aproximada em binário:** O tipo `double` segue o padrão internacional **IEEE 754** (*ponto flutuante de precisão dupla*), armazenando números decimais em **base 2** (binário) por meio de aproximação matemática.
+- **Por que `0,1` não cabe exatamente:** Assim como a fração `1/3` vira uma dízima infinita na base 10 (`0,333333...`), números decimais simples como **`0,1`** e **`0,2`** viram **dízimas periódicas infinitas em binário** (`0,0001100110011...₂`). Como a memória do computador é finita, o número precisa ser cortado.
+- **O clássico `0.1 + 0.2 != 0.3`:** Por causa desse pequeno arredondamento binário, somar `0.1 + 0.2` em Java não resulta em `0.3` exato, mas em `0.30000000000000004` — o que também faz comparações diretas com `==` falharem.
+- **Quando usar (e quando NÃO usar):**
+  - **Use `double`:** Medidas físicas (peso, temperatura, distância), cálculos científicos, gráficos, estatísticas e estimativas onde frações microscópicas não afetam o resultado.
+  - **Nunca use `double` para dinheiro:** Em sistemas financeiros, saldos, taxas e centavos exigem precisão decimal exata; para isso, use sempre a classe **`BigDecimal`** (criada a partir de `String`).
+
+```java
+import java.math.BigDecimal;
+
+public class PrecisaoDecimal {
+    public static void main(String[] args) {
+        // 1. double (IEEE 754): aproximação binária
+        double a = 0.1;
+        double b = 0.2;
+        System.out.println(a + b);          // 0.30000000000000004
+        System.out.println((a + b) == 0.3); // false!
+
+        // 2. BigDecimal: precisão exata na base 10 (ideal para dinheiro)
+        BigDecimal valor1 = new BigDecimal("0.1");
+        BigDecimal valor2 = new BigDecimal("0.2");
+        System.out.println(valor1.add(valor2)); // 0.3
+    }
+}
+```
+
+> **Ideia-chave:** O `double` troca precisão decimal absoluta por velocidade e alcance de cálculo — ótimo para medidas e engenharia, mas proibido para dinheiro (onde **`BigDecimal`** é obrigatório).
+
+---
+
+## Anatomia de um `double` (64 bits)
+
+Todo valor `double` ocupa exatos **64 bits (8 bytes)** na memória, divididos em três partes definidas pela norma **IEEE 754**:
+
+```text
+[ S ] [   Expoente   ] [                     Mantissa                     ]
+1 bit     11 bits                            52 bits
+```
+
+| Parte | Tamanho | O que define | Papel no exemplo do `0,1` |
+| :--- | :---: | :--- | :--- |
+| **Sinal** | **1 bit** | Se o número é positivo (`0`) ou negativo (`1`). | Guarda `0` (positivo). |
+| **Expoente** | **11 bits** | A escala / ordem de grandeza do número (desloca a vírgula binária para valores muito grandes ou muito pequenos). | Posiciona a vírgula na escala de `0,1` ($2^{-4}$). |
+| **Mantissa** | **52 bits** | Os dígitos significativos do número (a precisão propriamente dita). | **É aqui que o `0,1` é cortado:** a dízima binária infinita é truncada no 52º bit, gerando o erro de aproximação. |
+
+> **Ideia-chave:** Dos **64 bits** de um `double`, **1** guarda o sinal, **11** controlam a escala (expoente) e **52** armazenam a precisão (mantissa) — como os dígitos binários de `0,1` são infinitos, eles são cortados ao atingir o limite de 52 bits.
+
+## Wrapper, autoboxing e comparação
 ## Questões e Exercícios da Aula
 - **Pergunta:** 
   - *Resposta:* 

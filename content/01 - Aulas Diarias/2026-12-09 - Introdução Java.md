@@ -669,15 +669,123 @@ public class ComparacaoEDivisaoBigDecimal {
 > **Ideia-chave:** Nunca use `.equals()` para comparar dinheiro no `BigDecimal` (pois `10.0` difere de `10.00`) — use sempre **`.compareTo(...) == 0`**, e nunca chame **`.divide()`** sem declarar a escala e o **`RoundingMode`**.
 
 
-## Escolha do tipo para umv valor numerico
-criar fluxograma
+## Escolha do Tipo para um Valor Numérico
 
-## cadastro do cliente: datas e a escola do tipo
-- Data de nascimento é localDAte: a idade se calcula
-- Cada dado
+```mermaid
+flowchart TD
+    Q1["O valor representa dinheiro\nou exige exatidão decimal?"]
+    Q2["O número tem casas decimais\ncomo peso, média ou temperatura?"]
+    Q3["O valor pode ultrapassar\n2,1 bilhões?"]
 
-## Arquitetura: o tipo do dinheiro e seus trade-offs
-- Camadas: dominio_contas, onde o tipo entra na regra da c
+    R1["Use BigDecimal\nSempre com String e RoundingMode"]
+    R2["Use double\nAproximação rápida IEEE 754"]
+    R3["Use long\nSufixo L - até 9,2 quintilhões"]
+    R4["Use int\nPadrão para inteiros comuns"]
+
+    Q1 -->|Sim| R1
+    Q1 -->|Não| Q2
+    Q2 -->|Sim| R2
+    Q2 -->|Não| Q3
+    Q3 -->|Sim| R3
+    Q3 -->|Não| R4
+
+    style R1 fill:#14532d,stroke:#22c55e,color:#fff
+    style R2 fill:#1e293b,stroke:#3b82f6,color:#fff
+    style R3 fill:#27272a,stroke:#f59e0b,color:#fff
+    style R4 fill:#334155,stroke:#60a5fa,color:#fff
+```
+
+- **Passo 1 — Envolve dinheiro ou regra contábil?** Escolha **`BigDecimal`** imediatamente (nunca `double`).
+- **Passo 2 — Possui casas decimais sem exigir exatidão financeira?** Escolha **`double`** (medidas físicas, notas, estatísticas).
+- **Passo 3 — É um número inteiro que pode passar de ~2,1 bilhões?** Escolha **`long`** (IDs de banco de dados, timestamps, grandes volumes).
+- **Passo 4 — É um inteiro dentro do limite comum?** Escolha **`int`** (idades, quantidades, contadores).
+
+> **Ideia-chave:** Antes de declarar uma variável numérica, faça três perguntas nesta ordem: **é dinheiro?** (`BigDecimal`), **tem vírgula?** (`double`) e **passa de 2 bilhões?** (`long` ou `int`).
+
+## Cadastro do Cliente: Datas e a Escolha do Tipo
+
+- **Data de nascimento é `LocalDate` (a idade se calcula):** Nunca guarde a idade como um `int` fixo no banco de dados ou na classe, pois esse número envelhece e fica errado todo ano. Armazene a **data de nascimento** com `java.time.LocalDate` e calcule a idade dinamicamente no momento em que ela for consultada.
+- **Cada dado pede o tipo que reflete sua natureza:** Escolher o tipo certo evita bugs silenciosos e deixa as regras de negócio claras no código:
+  - **`CPF`, `CEP` e `Telefone` → `String`:** Apesar de compostos por dígitos, não são números para fazer contas — podem começar com zero (`"012..."`) e possuem formatação.
+  - **`dataNascimento` → `LocalDate`:** Representa apenas dia, mês e ano (`1998-05-20`), sem horário ou fuso.
+  - **`limiteCredito` → `BigDecimal`:** Valor monetário que exige precisão nos centavos.
+  - **`quantidadeDependentes` → `int`:** Número inteiro pequeno usado para contagem.
+
+```java
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.Period;
+
+public class CadastroCliente {
+    public static void main(String[] args) {
+        String cpf = "04512398700"; // String preserva o zero à esquerda
+        LocalDate dataNascimento = LocalDate.of(2000, 5, 15);
+        BigDecimal limiteCredito = new BigDecimal("2500.00");
+
+        // Idade calculada dinamicamente a partir da data atual
+        int idadeAtual = Period.between(dataNascimento, LocalDate.now()).getYears();
+
+        System.out.println("CPF: " + cpf);
+        System.out.println("Idade calculada: " + idadeAtual + " anos");
+        System.out.println("Limite: R$ " + limiteCredito);
+    }
+}
+```
+
+> **Ideia-chave:** Não armazene dados derivados que mudam com o tempo (como idade) nem trate documentos como números — use **`LocalDate`** para datas, **`String`** para identificadores e **`BigDecimal`** para valores financeiros.
+
+## Arquitetura: O Tipo do Dinheiro e Seus Trade-offs
+
+- **Camadas (`dominio_contas`):** O tipo escolhido para representar dinheiro não é apenas um detalhe técnico — ele define como a regra de negócio funciona dentro da camada de domínio (`dominio_contas`), protegendo o saldo, os juros e as tarifas da conta contra inconsistências desde a raiz.
+- **Atributos de qualidade (corretude e conformidade):** Na arquitetura de software, escolhas técnicas existem para garantir atributos críticos do negócio: a **corretude do centavo** (nenhum valor perdido ou inventado) e a **conformidade regulatória** (garantir que o cálculo nunca ultrapasse o teto legal de juros).
+- **Ambiente padronizado (`JDK 21` igual em todas as máquinas):** Manter exatamente a mesma versão da plataforma (**JDK 21**) nas máquinas de desenvolvimento, nos testes automatizados e nos servidores de produção elimina diferenças de comportamento entre ambientes.
+- **Trade-off (`double` vs. `BigDecimal`):** Toda decisão de arquitetura envolve avaliar o que se ganha e o que se abre mão:
+  - **`double`:** Traz **simplicidade** de código (operadores diretos `+`, `-`, `*`) e alta velocidade, mas sacrifica a exatidão decimal.
+  - **`BigDecimal`:** Exige escrita mais verbosa (`.add()`, `.multiply()`, `.setScale()`) e um pouco mais de memória, mas entrega **exatidão absoluta** — no domínio financeiro, a corretude sempre vence a simplicidade.
+- **Evolução consistente entre canais:** Quando o modelo de domínio centraliza o tipo exato e as regras de arredondamento em um único lugar, o **extrato**, o sistema de **cobrança** e o **aplicativo** aplicam exatamente a mesma regra e evoluem juntos sem divergência de valores.
+
+> **Ideia-chave:** Escolher `BigDecimal` no domínio (`dominio_contas`) é uma decisão arquitetural: aceita-se um pouco mais de verbosidade no código em troca de **corretude nos centavos**, **conformidade com o teto de juros** e **consistência** entre aplicativo, cobrança e extrato.
+
+## Escolha de Tipo de Dinheiro e Trade-offs
+
+- **`double` (Simples e rápido, mas perigoso):** Usa operadores matemáticos diretos (`+`, `-`, `*`) e executa em altíssima velocidade no processador, porém trabalha com aproximação binária (IEEE 754) e **erra centavos em silêncio**. Nunca deve ser usado para dinheiro.
+- **`BigDecimal` (Exato e seguro — o padrão de mercado):** Armazena o número decimal exato na base 10 e obriga a declarar explicitamente a escala e o critério de arredondamento (`RoundingMode`). Traz legibilidade e segurança jurídica/contábil para regras financeiras.
+- **Centavos em `long` (Velocidade máxima sem objetos):** Converte o valor monetário para a menor unidade inteira da moeda (ex.: `R$ 19,90` vira `1990L`). Evita os erros de ponto flutuante do `double` usando apenas matemática inteira nativa na CPU, sem alocar objetos na memória — mas transfere para a equipe a responsabilidade de controlar escalas, arredondamentos e risco de *overflow*.
+
+## `BigDecimal` é o padrão; centavos em `long` aparecem onde cada microssegundo e cada objeto contam
+
+Na grande maioria dos sistemas corporativos e bancários, o **`BigDecimal`** é a escolha certa porque prioriza clareza e segurança. Já a estratégia de guardar **centavos em `long`** entra em cena em arquiteturas de altíssima vazão e baixíssima latência, onde criar milhares de objetos por segundo pressionaria o *Garbage Collector*.
+
+| Critério | `BigDecimal` | Centavos em `long` |
+| :--- | :--- | :--- |
+| **Como guardar** | Objeto imutável criado a partir de `String`: `new BigDecimal("19.90")`. | Número inteiro primitivo na menor unidade: `long valor = 1990L;` (`R$ 19,90`). |
+| **Divisão e percentual** | Suporte nativo e seguro com escala e regra explícita: `.divide(divisor, 2, RoundingMode.HALF_UP)`. | Exige cálculo manual com inteiros (multiplicar antes de dividir, tratar restos e implementar arredondamento na mão). |
+| **Custo (CPU e memória)** | Mais alto: aloca objetos na memória (*Heap*), gera trabalho para o *Garbage Collector* e é mais lento. | Mínimo: ocupa apenas 8 bytes, zero alocação de objetos e roda em nanossegundos direto na CPU. |
+| **Limite** | Praticamente ilimitado (restrito apenas à memória RAM disponível). | Até `9.223.372.036.854.775.807` centavos (~R$ 92 quatrilhões), mas exige cuidado com *overflow* em multiplicações. |
+| **Onde aparece** | Padrão em bancos, *fintechs*, ERPs, APIs, e-commerce e colunas `DECIMAL`/`NUMERIC` no banco de dados. | Bolsas de valores (*High-Frequency Trading*), autorizadores de cartão em tempo real, maquininhas (POS) e *gateways* críticos. |
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class ComparacaoDinheiro {
+    public static void main(String[] args) {
+        // 1. Abordagem Padrão: BigDecimal (clara, segura e autoexplicativa)
+        BigDecimal preco = new BigDecimal("19.90");
+        BigDecimal desconto10PorCento = preco.multiply(new BigDecimal("0.10"))
+                                             .setScale(2, RoundingMode.HALF_UP);
+        System.out.println("Desconto BigDecimal: R$ " + desconto10PorCento); // 1.99
+
+        // 2. Abordagem de Baixa Latência: Centavos em long (sem alocar objetos)
+        long precoCentavos = 1990L; // R$ 19,90
+        // Multiplica primeiro e soma metade do divisor (50) para arredondar HALF_UP
+        long descontoCentavos = (precoCentavos * 10 + 50) / 100;
+        System.out.println("Desconto em centavos: " + descontoCentavos + " centavos"); // 199
+    }
+}
+```
+
+> **Ideia-chave:** Comece sempre com **`BigDecimal`** para garantir legibilidade, arredondamento seguro e baixa chance de erro; só migre para **centavos em `long`** quando métricas reais provarem que a alocação de objetos é um gargalo de desempenho.
 ## Questões e Exercícios da Aula
 - **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
   - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).

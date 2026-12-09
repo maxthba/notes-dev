@@ -312,8 +312,69 @@ Os **tipos primitivos** são os blocos básicos da linguagem Java (sempre escrit
 
 > **Ideia-chave:** No dia a dia em Java, você resolverá quase todos os problemas básicos combinando **`int`** (inteiros), **`long`** (inteiros grandes com `L`), **`double`** (decimais com `.`), **`boolean`** (`true`/`false`) e **`char`** (um caractere com `' '`).## Rascunho e Anotações Rápidas
 
+## Tipos Primitivos e Tipos de Referência
 
+Em Java, todo dado pertence a um de dois grandes grupos: **tipos primitivos** (valores simples e diretos) ou **tipos de referência** (objetos criados a partir de classes).
 
+### A diferença na prática
+
+- **Tipos Primitivos (`int`, `long`, `double`, `boolean`, `char`):**
+  - Começam sempre com **letra minúscula**.
+  - Guardam o **valor real** diretamente na memória.
+  - **Não aceitam `null`** (sempre possuem um valor padrão, como `0` ou `false`).
+  - Não possuem métodos próprios (apenas armazenam o dado).
+- **Tipos de Referência (`String`, `Integer`, `BigDecimal`, `LocalDate`, etc.):**
+  - Começam sempre com **letra maiúscula** (pois são **classes**).
+  - A variável guarda apenas uma **referência** (o endereço de memória onde o objeto está armazenado).
+  - **Aceitam `null`**, indicando que a variável ainda não aponta para nenhum objeto.
+  - Possuem **métodos** embutidos para manipular ou consultar o dado (ex: `texto.toUpperCase()`, `data.plusDays(5)`).
+
+| Característica | Tipos Primitivos | Tipos de Referência |
+| :--- | :--- | :--- |
+| **Escrita do tipo** | Letra minúscula (`int`, `double`) | Letra maiúscula (`String`, `BigDecimal`) |
+| **O que guarda** | O próprio valor | O endereço (referência) do objeto |
+| **Aceita `null`?** | Não | Sim |
+| **Tem métodos?** | Não | Sim |
+
+---
+
+### Principais Tipos de Referência do Dia a Dia
+
+- **`String` (Textos):** Representa uma sequência de caracteres escrita entre **aspas duplas** (`"Olá, Java"`). É **imutável** (toda alteração gera uma nova `String`) e oferece métodos como `.length()`, `.toLowerCase()` e `.contains()`.
+- **`Integer` (*Wrapper* de `int`):** É a versão em classe (*Wrapper* / empacotadora) do tipo primitivo `int`. É obrigatória quando você precisa guardar números inteiros em listas (`List<Integer>`), permitir valores nulos (`null`) ou converter texto em número (`Integer.parseInt("42")`). *(Outros primitivos também têm wrappers: `Long`, `Double`, `Boolean`).*
+- **`BigDecimal` (Dinheiro e precisão exata):** Tipo padrão para **valores monetários**, taxas e cálculos financeiros. Diferente do `double` (que pode gerar imprecisões decimais em operações financeiras), o `BigDecimal` garante precisão exata nos centavos.
+- **`LocalDate` (Datas):** Classe moderna (do pacote `java.time`) que representa uma data pura no formato **ano-mês-dia** (`2026-12-09`), sem horas ou fuso horário — ideal para data de nascimento, vencimento de faturas e agendamentos.
+
+```java
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
+public class ExemploTipos {
+    public static void main(String[] args) {
+        // Tipos primitivos (valor direto)
+        int idade = 25;
+        boolean ativo = true;
+
+        // Tipos de referência (objetos com métodos e suporte a null)
+        String nome = "Ana Silva";
+        Integer numeroApartamento = null; // Primitivo int não aceitaria null
+        BigDecimal saldo = new BigDecimal("1500.75");
+        LocalDate vencimento = LocalDate.of(2026, 12, 15);
+
+        System.out.println(nome.toUpperCase());        // ANA SILVA
+        System.out.println(vencimento.plusDays(5));    // 2026-12-20
+    }
+}
+```
+
+> **Ideia-chave:** Tipos **primitivos** (minúsculos) guardam valores simples diretamente e nunca são `null`; tipos de **referência** (maiúsculos) são objetos completos com métodos próprios — use `String` para textos, `BigDecimal` para dinheiro e `LocalDate` para datas.
+
+## Faixa dos tipos e overflow
+- int vai de cerca de -2,1 bilhoes a 2,1 bilhoes
+- long guarda numeros muito maiores
+- passou do limite: o valor volta ao outro extremo
+- O java não abisa: o numero fica errado em silencio
+- Math.addE
 ## Questões e Exercícios da Aula
 - **Pergunta:** 
   - *Resposta:* 

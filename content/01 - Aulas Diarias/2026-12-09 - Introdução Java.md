@@ -786,6 +786,60 @@ public class ComparacaoDinheiro {
 ```
 
 > **Ideia-chave:** Comece sempre com **`BigDecimal`** para garantir legibilidade, arredondamento seguro e baixa chance de erro; só migre para **centavos em `long`** quando métricas reais provarem que a alocação de objetos é um gargalo de desempenho.
+
+## O Java 8 tem 8 modos de arredondamento, e só modos `HALF` olham se o descarte passou da metade
+
+O `enum` **`java.math.RoundingMode`** (consolidado desde o Java 5/8 e mantido no Java 21) oferece exatamente **8 modos de arredondamento**. A diferença fundamental entre eles está em **como tratam a fração descartada**:
+
+- **Modos direcionais (`UP`, `DOWN`, `CEILING`, `FLOOR`):** **Não olham** se o dígito descartado passou de `5` (`0,5`). Havendo qualquer casa diferente de zero, eles sempre empurram o número na direção definida (para longe do zero, para o zero, para $+\infty$ ou para $-\infty$).
+- **Modos `HALF` (`HALF_UP`, `HALF_DOWN`, `HALF_EVEN`):** São os únicos que **olham para a metade (`0,5`)** — arredondam para o vizinho mais próximo e aplicam uma regra de desempate apenas quando a parte descartada é exatamente `5`.
+- **Modo estrito (`UNNECESSARY`):** Não arredonda; exige que o número já seja exato na escala pedida e lança `ArithmeticException` se houver qualquer resto diferente de zero.
+
+| Modo (`RoundingMode`) | Regra de funcionamento | `2.1` | `2.5` | `-2.1` | `-2.5` |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| **`UP`** | Afasta sempre do **zero** (qualquer resto aumenta a magnitude). | `3` | `3` | `-3` | `-3` |
+| **`DOWN`** | Aproxima sempre do **zero** (trunca / corta o resto sem arredondar). | `2` | `2` | `-2` | `-2` |
+| **`CEILING`** | Arredonda em direção ao **infinito positivo** ($+\infty$). | `3` | `3` | `-2` | `-2` |
+| **`FLOOR`** | Arredonda em direção ao **infinito negativo** ($-\infty$). | `2` | `2` | `-3` | `-3` |
+| **`HALF_UP`** | Vizinho mais próximo; na **metade (`5`)**, afasta do zero (padrão comercial). | `2` | `3` | `-2` | `-3` |
+| **`HALF_DOWN`** | Vizinho mais próximo; na **metade (`5`)**, aproxima do zero (só sobe se passar de `5`). | `2` | `2` | `-2` | `-2` |
+| **`HALF_EVEN`** | Vizinho mais próximo; na **metade (`5`)**, escolhe o vizinho **par** (padrão bancário). | `2` | `2` | `-2` | `-2` |
+| **`UNNECESSARY`** | Exige resultado exato; lança **`ArithmeticException`** se precisar descartar algo. | *Erro* | *Erro* | *Erro* | *Erro* |
+
+*(Nota sobre `HALF_EVEN`: para `2.5` o vizinho par é `2`, mas para `3.5` o vizinho par é `4` — alternando entre cima e baixo para equilibrar somas em grandes volumes financeiros).*
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class OitoModosArredondamento {
+    public static void main(String[] args) {
+        BigDecimal doisEUm = new BigDecimal("2.1");
+        BigDecimal doisEMeio = new BigDecimal("2.5");
+        BigDecimal tresEMeio = new BigDecimal("3.5");
+
+        // 1. Direcionais: ignoram a metade e olham apenas a direção
+        System.out.println("UP (2.1):        " + doisEUm.setScale(0, RoundingMode.UP));         // 3
+        System.out.println("DOWN (2.5):      " + doisEMeio.setScale(0, RoundingMode.DOWN));     // 2
+
+        // 2. Modos HALF: olham se passou da metade (0.5) e aplicam critério no empate
+        System.out.println("HALF_UP (2.5):   " + doisEMeio.setScale(0, RoundingMode.HALF_UP));  // 3
+        System.out.println("HALF_DOWN (2.5): " + doisEMeio.setScale(0, RoundingMode.HALF_DOWN));// 2
+        System.out.println("HALF_EVEN (2.5): " + doisEMeio.setScale(0, RoundingMode.HALF_EVEN));// 2 (par)
+        System.out.println("HALF_EVEN (3.5): " + tresEMeio.setScale(0, RoundingMode.HALF_EVEN));// 4 (par)
+
+        // 3. Estrito: só aceita se não houver nada para arredondar
+        BigDecimal exato = new BigDecimal("2.00");
+        System.out.println("UNNECESSARY:     " + exato.setScale(0, RoundingMode.UNNECESSARY)); // 2
+    }
+}
+```
+
+> **Ideia-chave:** Apenas os três modos **`HALF_*`** (`HALF_UP`, `HALF_DOWN` e `HALF_EVEN`) avaliam se o descarte passou da metade (`0,5`) — os demais ou empurram o número sempre na mesma direção (`UP`, `DOWN`, `CEILING`, `FLOOR`) ou exigem exatidão absoluta (`UNNECESSARY`).
+
+## No Brasil, vale a ABNT NBR 5891; na conversão para euro, a lei manda HALF_UP
+
+onde 
 ## Questões e Exercícios da Aula
 - **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
   - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).

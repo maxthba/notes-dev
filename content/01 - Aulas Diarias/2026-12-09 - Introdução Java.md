@@ -548,6 +548,10 @@ public class ExemploString {
 ## Dinheiro com `BigDecimal` *(Próximo Tópico)*
 - *(Tópico iniciado ao final da aula — detalhar criação via `new BigDecimal("...")`, operações `.add()`, `.subtract()`, `.multiply()`, `.divide()` com `RoundingMode` e comparação com `.compareTo()` na próxima aula).*
 
+## Cena do dia: centavo a mais nos juros
+- um cliente reclama de centavos a mais no juros
+- O app e o extrato mostram valores diferentes
+- 
 ## Questões e Exercícios da Aula
 - 
 ## Casos Reais / Exemplos Citados

@@ -224,6 +224,12 @@ Ola.java:4: error: ')' or ',' expected
 
 > **Ideia-chave:** Não tente corrigir todos os erros de baixo para cima — leia a **primeira mensagem**, observe a linha e a seta (`^`), confira a linha anterior se necessário e recompile após cada ajuste.
 
+##  Convenções de nome
+- Classe: PascalCase, Como ContaCorrente
+- Metodo e variavel: camelCase, como saldoAtual
+- Constante: UPPER_SNAKE_CASE, Como LIMITE_DIARIO
+- O nome diz a regra: taxaDeJuros, não t
+
 
 ## Rascunho e Anotações Rápidas
 - 

@@ -837,9 +837,27 @@ public class OitoModosArredondamento {
 
 > **Ideia-chave:** Apenas os três modos **`HALF_*`** (`HALF_UP`, `HALF_DOWN` e `HALF_EVEN`) avaliam se o descarte passou da metade (`0,5`) — os demais ou empurram o número sempre na mesma direção (`UP`, `DOWN`, `CEILING`, `FLOOR`) ou exigem exatidão absoluta (`UNNECESSARY`).
 
-## No Brasil, vale a ABNT NBR 5891; na conversão para euro, a lei manda HALF_UP
+## No Brasil, vale a ABNT NBR 5891; na conversão para euro, a lei manda `HALF_UP`
 
-onde 
+Arredondamento não é apenas uma escolha matemática — em muitos contextos, ele é **definido por norma técnica ou por lei**, e usar o modo errado gera divergência fiscal, contábil ou contratual:
+
+- **Brasil (ABNT NBR 5891):** É a norma brasileira oficial para arredondamento na numeração decimal. Quando o dígito a ser descartado for exatamente **`5`** (seguido apenas de zeros), observa-se o algarismo anterior: se for **ímpar**, arredonda para cima; se for **par**, mantém como está — regra equivalente ao **`RoundingMode.HALF_EVEN`**.
+- **União Europeia (Conversão para o Euro — Regulamento CE n.º 1103/97):** A legislação europeia que rege a conversão de moedas para o euro determina expressamente que, quando o cálculo resultar exatamente na metade de um centavo (**`5`**), o valor deve ser arredondado **sempre para cima** — regra equivalente ao **`RoundingMode.HALF_UP`**.
+
+| Onde | Regra | Modo em Java |
+| :--- | :--- | :--- |
+| **Brasil (ABNT NBR 5891)** | Na metade exata (`5`), arredonda para o **vizinho par** mais próximo (sobe se o dígito anterior for ímpar; mantém se for par). | `RoundingMode.HALF_EVEN` |
+| **Zona do Euro (Lei de Conversão — Reg. CE 1103/97)** | Arredonda para o centavo mais próximo; se o resultado ficar exatamente na **metade (`5`)**, arredonda **para cima**. | `RoundingMode.HALF_UP` |
+
+> **Ideia-chave:** Antes de escrever `.setScale(...)`, confira qual norma rege o domínio do sistema — no Brasil a **ABNT NBR 5891** pede **`HALF_EVEN`**, enquanto a legislação de **conversão para o euro** exige **`HALF_UP`**.
+
+
+## Como a IA entra a partir desta semana
+- Nivel 2: a IA ajuda a entender, não entregar a solução
+- A etapa manual vem sempre antes
+- Planejar: hipoteses de onde o proprio codigo pode errar
+- monitorar: classificar cada resposta da IA
+- refletir: reescrever a regra com as suas palavras
 ## Questões e Exercícios da Aula
 - **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
   - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).

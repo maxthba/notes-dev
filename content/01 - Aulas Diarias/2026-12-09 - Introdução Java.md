@@ -7,12 +7,13 @@ modulo:
 ---
 # Aula · 09/12/2026 — Introdução ao Java
 
-> **Resumo do dia:** Visão geral do ecossistema Java (JVM, JDK e versões LTS), estrutura básica de um programa e fundamentos de tipos primitivos, tipos de referência, precisão numérica e imutabilidade de `String`.
+> **Resumo do dia:** Visão geral do ecossistema Java (JVM, JDK e versões LTS), estrutura básica de um programa e fundamentos de tipos primitivos, tipos de referência, precisão numérica (`double` vs. `BigDecimal`) e imutabilidade de `String`.
 
 ## Matérias abordadas hoje
 - Introdução ao Ecossistema Java, JVM e JDK
 - Estrutura Básica, Compilação e Convenções de Nomenclatura
 - Tipos Primitivos, Tipos de Referência e Precisão Numérica
+- Wrappers, Imutabilidade de `String` e Precisão Monetária com `BigDecimal`
 
 ---
 
@@ -438,7 +439,7 @@ public class ConversaoEDivisao {
 
 - **Representação aproximada em binário:** O tipo `double` segue o padrão internacional **IEEE 754** (*ponto flutuante de precisão dupla*), armazenando números decimais em **base 2** (binário) por meio de aproximação matemática.
 - **Por que `0,1` não cabe exatamente:** Assim como a fração `1/3` vira uma dízima infinita na base 10 (`0,333333...`), números decimais simples como **`0,1`** e **`0,2`** viram **dízimas periódicas infinitas em binário** (`0,0001100110011...₂`). Como a memória do computador é finita, o número precisa ser cortado.
-- **O clássico `0.1 + 0.2 != 0.3`:** Por causa desse pequeno arredondamento binário, somar `0.1 + 0.2` em Java não resulta em `0.3` exato, mas em `0.30000000000000004` — o que também faz comparações diretas com `==` falharem.
+- **O clássico `0.1 + 0.2 != 0.3`:** Por causa desse pequeno arredondamento binário, somar `0.1 + 0.2` em Java não resulta em `0.3` exato, mas em `0.30000000000000004` — o que também faz comparações diretas com <code>&#61;&#61;</code> falharem.
 - **Quando usar (e quando NÃO usar):**
   - **Use `double`:** Medidas físicas (peso, temperatura, distância), cálculos científicos, gráficos, estatísticas e estimativas onde frações microscópicas não afetam o resultado.
   - **Nunca use `double` para dinheiro:** Em sistemas financeiros, saldos, taxas e centavos exigem precisão decimal exata; para isso, use sempre a classe **`BigDecimal`** (criada a partir de `String`).
@@ -487,8 +488,8 @@ Todo valor `double` ocupa exatos **64 bits (8 bytes)** na memória, divididos em
 - **Autoboxing e Unboxing:**
   - **Autoboxing:** Conversão automática feita pelo compilador de um tipo primitivo para o seu *Wrapper* (`Integer x = 10;`).
   - **Unboxing:** Conversão automática inversa, de um *Wrapper* para o tipo primitivo (`int y = x;`). *(Cuidado: se a variável `Integer` estiver `null`, o unboxing lança `NullPointerException` em tempo de execução).*
-- **Comparação (`==` vs. `.equals()`):**
-  - **`==` (Identidade de referência):** Em objetos *Wrapper*, verifica se as duas variáveis apontam para o **mesmo endereço de memória** (mesma instância), e **não** se os números são iguais.
+- **Comparação (<code>&#61;&#61;</code> vs. `.equals()`):**
+  - **<code>&#61;&#61;</code> (Identidade de referência):** Em objetos *Wrapper*, verifica se as duas variáveis apontam para o **mesmo endereço de memória** (mesma instância), e **não** se os números são iguais.
   - **`.equals()` (Igualdade de valor):** Compara o **conteúdo numérico** guardado dentro dos objetos. *(Para evitar erro caso um dos lados seja `null`, prefira `Objects.equals(a, b)`).*
 - **O *Integer Cache* (`-128` a `127`):** Para economizar memória, a JVM mantém um *cache* interno reutilizando sempre os mesmos objetos `Integer` para números entre **`-128` e `127`**. Dentro dessa faixa, dois `Integer` com o mesmo número apontam para o mesmo objeto; fora dela (`128` em diante), cada atribuição cria um objeto diferente na memória.
 - **Por que o teste passa e a produção falha:** Nos testes unitários ou locais, é comum usar IDs e valores pequenos (`1`, `10`, `50`), que caem dentro do *cache* (`-128` a `127`) e fazem `id1 == id2` retornar `true` por acidente. Quando o sistema vai para produção e os IDs passam de `127` (`128`, `500`, `10420`), os objetos deixam de vir do *cache* e a mesma comparação `id1 == id2` passa a retornar `false`.
@@ -516,13 +517,13 @@ public class WrapperComparacao {
 }
 ```
 
-> **Ideia-chave:** Nunca use `==` para comparar objetos *Wrapper* (`Integer`, `Long`, `Double`) — o *cache* de `-128` a `127` mascara o erro nos testes com números pequenos e quebra a aplicação em produção com valores maiores. Use sempre `.equals()` ou `Objects.equals()`.
+> **Ideia-chave:** Nunca use <code>&#61;&#61;</code> para comparar objetos *Wrapper* (`Integer`, `Long`, `Double`) — o *cache* de `-128` a `127` mascara o erro nos testes com números pequenos e quebra a aplicação em produção com valores maiores. Use sempre `.equals()` ou `Objects.equals()`.
 
 ## `String` é Imutável
 
 - **Tipo de referência:** `String` é uma classe (começa com `S` maiúsculo) que representa sequências de texto escritas sempre entre **aspas duplas** (`"Java"`).
 - **Imutabilidade:** Uma vez criada na memória, uma `String` **nunca pode ser alterada**. Qualquer operação aparentemente modificadora (como `.toUpperCase()`, `.replace()` ou concatenação com `+`) na verdade cria e devolve um **novo objeto `String`** na memória.
-- **Comparação com `.equals()` (e nunca `==`):** Assim como nos *Wrappers*, o operador `==` compara se duas variáveis apontam para o mesmo endereço de memória (o que falha quando textos vêm de entradas do usuário, arquivos ou bancos de dados). Para comparar o conteúdo do texto, use sempre `.equals()` (ou `.equalsIgnoreCase()` para ignorar maiúsculas/minúsculas).
+- **Comparação com `.equals()` (e nunca <code>&#61;&#61;</code>):** Assim como nos *Wrappers*, o operador <code>&#61;&#61;</code> compara se duas variáveis apontam para o mesmo endereço de memória (o que falha quando textos vêm de entradas do usuário, arquivos ou bancos de dados). Para comparar o conteúdo do texto, use sempre `.equals()` (ou `.equalsIgnoreCase()` para ignorar maiúsculas/minúsculas).
 
 ```java
 public class ExemploString {
@@ -541,18 +542,55 @@ public class ExemploString {
 }
 ```
 
-> **Ideia-chave:** Toda alteração em uma `String` gera um novo objeto na memória, e a comparação de textos em Java deve ser feita sempre com **`.equals()`**, nunca com `==`.
+> **Ideia-chave:** Toda alteração em uma `String` gera um novo objeto na memória, e a comparação de textos em Java deve ser feita sempre com **`.equals()`**, nunca com <code>&#61;&#61;</code>.
+
+## Cena do Dia: Centavo a Mais nos Juros
+
+- **O problema:** Um cliente entra em contato reclamando que foram cobrados centavos a mais no cálculo de juros de uma fatura ou empréstimo.
+- **Inconsistência entre telas:** O aplicativo mostra um valor na simulação, enquanto o extrato bancário ou o boleto registra outro com diferença de `R$ 0,01`.
+- **Impacto no negócio:** No sistema financeiro, não existe "erro pequeno" — uma diferença de **um único centavo** quebra a confiança do cliente, gera divergência contábil e vira reclamação formal na **ouvidoria** (e até no Banco Central).
+
+> **Ideia-chave:** Em sistemas financeiros, cada centavo é auditado; divergências entre o aplicativo, o boleto e o extrato geram problemas jurídicos, contábeis e de reputação.
+
+## Por que dinheiro não usa `double`
+
+- **Aproximação silenciosa:** Como segue a norma binária **IEEE 754**, o `double` aproxima decimais da base 10 e **não avisa** quando perde ou ganha frações microscópicas.
+- **Efeito bola de neve nas contas:** Um desvio imperceptível no meio de um cálculo intermediário (como juros diários, impostos ou parcelamentos) se acumula nas etapas seguintes e aparece distorcido no valor total.
+- **Unicidade entre sistemas:** O aplicativo, o motor de cobrança, a contabilidade e o extrato precisam chegar exatamente ao **mesmo número**, independentemente de onde a conta seja executada.
+- **`BigDecimal` guarda o decimal exato:** Diferente do `double`, a classe `java.math.BigDecimal` armazena o número exatamente como o escrevemos na base 10 (sem dízimas binárias) e obriga a definir explicitamente a regra de arredondamento (`RoundingMode`) quando necessário.
+
+```java
+import java.math.BigDecimal;
+
+public class DinheiroPrecisao {
+    public static void main(String[] args) {
+        // 1. Com double: erro silencioso acumula no total
+        double saldoDouble = 100.00;
+        double jurosDouble = saldoDouble * 0.1 + saldoDouble * 0.2; // Deveria ser 30.00
+        System.out.println("Com double: " + jurosDouble); // 30.000000000000004
+
+        // 2. Com BigDecimal (passando String): decimal exato na base 10
+        BigDecimal saldo = new BigDecimal("100.00");
+        BigDecimal parcela1 = saldo.multiply(new BigDecimal("0.1"));
+        BigDecimal parcela2 = saldo.multiply(new BigDecimal("0.2"));
+        BigDecimal jurosExatos = parcela1.add(parcela2);
+
+        System.out.println("Com BigDecimal: " + jurosExatos); // 30.000
+    }
+}
+```
+
+> **Ideia-chave:** Nunca use `double` para representar valores monetários — o erro binário se esconde nos cálculos intermediários e estoura no total. Use sempre **`BigDecimal`** (criado a partir de `String`) para garantir que aplicativo, cobrança e extrato exibam o mesmo centavo.
+
 
 ---
 
-## Dinheiro com `BigDecimal` *(Próximo Tópico)*
-- *(Tópico iniciado ao final da aula — detalhar criação via `new BigDecimal("...")`, operações `.add()`, `.subtract()`, `.multiply()`, `.divide()` com `RoundingMode` e comparação com `.compareTo()` na próxima aula).*
-
-## Cena do dia: centavo a mais nos juros
-- um cliente reclama de centavos a mais no juros
-- O app e o extrato mostram valores diferentes
-- 
 ## Questões e Exercícios da Aula
-- 
+- **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
+  - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).
+- **Pergunta:** Por que comparar dois `Integer` com <code>&#61;&#61;</code> funciona nos testes com o valor `100`, mas falha em produção com o valor `200`?
+  - *Resposta:* Porque a JVM faz cache de objetos `Integer` entre `-128` e `127` (reutilizando a mesma referência). Acima de `127`, cria objetos separados na memória, fazendo <code>&#61;&#61;</code> retornar `false`.
+
 ## Casos Reais / Exemplos Citados
-- 
+- **Núcleos bancários (*Core Banking*):** Sistemas financeiros que rodam há décadas na JVM aproveitando a retrocompatibilidade (arquivos `.class` do Java 8 rodando em JVMs 21/25) e pausas menores que 1 ms com o *Garbage Collector* **ZGC**.
+- **Bug de precisão financeira com `double`:** Soma `0.1 + 0.2` resultando em `0.30000000000000004` pela limitação dos 52 bits da mantissa no padrão IEEE 754 e o caso real de divergência de centavos nos juros entre app e extrato.

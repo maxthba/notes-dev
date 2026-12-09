@@ -582,7 +582,56 @@ public class DinheiroPrecisao {
 
 > **Ideia-chave:** Nunca use `double` para representar valores monetários — o erro binário se esconde nos cálculos intermediários e estoura no total. Use sempre **`BigDecimal`** (criado a partir de `String`) para garantir que aplicativo, cobrança e extrato exibam o mesmo centavo.
 
+## Escala e `RoundingMode`
 
+- **`setScale(casas, modo)` (Fixar casas decimais):** Define o número exato de casas decimais (a *escala*) de um `BigDecimal` — por exemplo, `2` casas para valores em reais e centavos. Como o `BigDecimal` também é **imutável**, o método não altera o objeto original, mas devolve um **novo `BigDecimal`** ajustado.
+- **`RoundingMode` (Regra de arredondamento):** É um `enum` (`java.math.RoundingMode`) que instrui o Java sobre qual critério matemático aplicar quando existem mais casas decimais do que a escala escolhida.
+- **Principais modos de arredondamento:**
+  - **`RoundingMode.HALF_UP`:** Arredondamento comercial clássico — se o dígito seguinte for **5 ou maior**, arredonda para cima; se for menor que 5, mantém (`10.555` → `10.56`).
+  - **`RoundingMode.DOWN`:** Apenas **trunca** (corta) as casas excedentes em direção a zero, sem arredondar (`10.559` → `10.55`).
+  - **`RoundingMode.HALF_EVEN`:** Conhecido como *arredondamento bancário* — arredonda para o vizinho par mais próximo quando o dígito é 5, evitando viés acumulado em grandes volumes de transações.
+- **Sempre declare escala e modo juntos:** Chamar `setScale(2)` **sem** o `RoundingMode` só funciona se o número já couber exatamente em 2 casas decimais. Se houver dígitos extras diferentes de zero (como `10.555`), o Java lança **`ArithmeticException` (`Rounding necessary`)**. Por isso, informe sempre os dois parâmetros.
+- **Arredonde só no momento que a regra manda:** Nunca arredonde resultados intermediários no meio de uma fórmula (como juros compostos, impostos ou rateios), pois cada arredondamento antecipado distorce o resultado seguinte. Mantenha toda a precisão durante os cálculos e aplique `.setScale(...)` apenas no momento exigido pela regra de negócio (fechamento da fatura, cobrança ou exibição).
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class EscalaEArredondamento {
+    public static void main(String[] args) {
+        BigDecimal valorBruto = new BigDecimal("10.555");
+
+        // 1. HALF_UP: de 5 para cima arredonda (10.56)
+        BigDecimal comercial = valorBruto.setScale(2, RoundingMode.HALF_UP);
+
+        // 2. DOWN: apenas trunca as casas extras (10.55)
+        BigDecimal truncado = valorBruto.setScale(2, RoundingMode.DOWN);
+
+        System.out.println("HALF_UP: " + comercial); // 10.56
+        System.out.println("DOWN:    " + truncado);  // 10.55
+
+        // 3. Armadilha: chamar setScale sem RoundingMode quando há sobra decimal
+        // BigDecimal erro = valorBruto.setScale(2); // Lança ArithmeticException!
+
+        // 4. Regra de ouro: calcular com precisão total e arredondar só no final
+        BigDecimal principal = new BigDecimal("1000.00");
+        BigDecimal taxaDiaria = new BigDecimal("0.0003333");
+        BigDecimal jurosAcumulados = principal.multiply(taxaDiaria).multiply(new BigDecimal("30"));
+
+        BigDecimal valorFinalFatura = jurosAcumulados.setScale(2, RoundingMode.HALF_UP);
+        System.out.println("Juros finais: " + valorFinalFatura); // 10.00
+    }
+}
+```
+
+> **Ideia-chave:** Sempre informe a escala e o **`RoundingMode`** juntos no `.setScale(casas, modo)` para evitar `ArithmeticException`, e aplique o arredondamento **apenas no momento final** determinado pela regra de negócio — nunca no meio das contas.
+
+
+## equals, compareTo e divide
+- equals compara valor e escala: 10.0 é diferete de 10.00
+- compareTo compara só o valor numerico
+- compareTo devolve negativo, zero ou positivo
+- divide se
 ---
 
 ## Questões e Exercícios da Aula

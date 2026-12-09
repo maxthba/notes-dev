@@ -491,7 +491,48 @@ Todo valor `double` ocupa exatos **64 bits (8 bytes)** na memória, divididos em
 
 > **Ideia-chave:** Dos **64 bits** de um `double`, **1** guarda o sinal, **11** controlam a escala (expoente) e **52** armazenam a precisão (mantissa) — como os dígitos binários de `0,1` são infinitos, eles são cortados ao atingir o limite de 52 bits.
 
-## Wrapper, autoboxing e comparação
+## Wrapper, Autoboxing e Comparação
+
+- **Wrapper (*Classe Empacotadora*):** É a versão em objeto (tipo de referência) de cada tipo primitivo (`int` → `Integer`, `long` → `Long`, `double` → `Double`, `boolean` → `Boolean`). Existe porque estruturas como listas (`List<Integer>`) e bancos de dados precisam lidar com objetos e valores nulos (`null`).
+- **Autoboxing e Unboxing:**
+  - **Autoboxing:** Conversão automática feita pelo compilador de um tipo primitivo para o seu *Wrapper* (`Integer x = 10;`).
+  - **Unboxing:** Conversão automática inversa, de um *Wrapper* para o tipo primitivo (`int y = x;`). *(Cuidado: se a variável `Integer` estiver `null`, o unboxing lança `NullPointerException` em tempo de execução).*
+- **Comparação (`==` vs. `.equals()`):**
+  - **`==` (Identidade de referência):** Em objetos *Wrapper*, verifica se as duas variáveis apontam para o **mesmo endereço de memória** (mesma instância), e **não** se os números são iguais.
+  - **`.equals()` (Igualdade de valor):** Compara o **conteúdo numérico** guardado dentro dos objetos. *(Para evitar erro caso um dos lados seja `null`, prefira `Objects.equals(a, b)`).*
+- **O *Integer Cache* (`-128` a `127`):** Para economizar memória, a JVM mantém um *cache* interno reutilizando sempre os mesmos objetos `Integer` para números entre **`-128` e `127`**. Dentro dessa faixa, dois `Integer` com o mesmo número apontam para o mesmo objeto; fora dela (`128` em diante), cada atribuição cria um objeto diferente na memória.
+- **Por que o teste passa e a produção falha:** Nos testes unitários ou locais, é comum usar IDs e valores pequenos (`1`, `10`, `50`), que caem dentro do *cache* (`-128` a `127`) e fazem `id1 == id2` retornar `true` por acidente. Quando o sistema vai para produção e os IDs passam de `127` (`128`, `500`, `10420`), os objetos deixam de vir do *cache* e a mesma comparação `id1 == id2` passa a retornar `false`.
+
+```java
+import java.util.Objects;
+
+public class WrapperComparacao {
+    public static void main(String[] args) {
+        // Autoboxing: int convertido automaticamente para Integer
+        Integer idTeste1 = 100;
+        Integer idTeste2 = 100;
+
+        // Dentro do cache (-128 a 127): apontam para o mesmo objeto
+        System.out.println(idTeste1 == idTeste2);      // true (armadilha!)
+
+        // Fora do cache (> 127): cria dois objetos distintos na memória
+        Integer idProd1 = 200;
+        Integer idProd2 = 200;
+
+        System.out.println(idProd1 == idProd2);        // false (bug em produção!)
+        System.out.println(idProd1.equals(idProd2));   // true (forma correta)
+        System.out.println(Objects.equals(idProd1, idProd2)); // true (seguro contra null)
+    }
+}
+```
+
+> **Ideia-chave:** Nunca use `==` para comparar objetos *Wrapper* (`Integer`, `Long`, `Double`) — o *cache* de `-128` a `127` mascara o erro nos testes com números pequenos e quebra a aplicação em produção com valores maiores. Use sempre `.equals()` ou `Objects.equals()`.
+## String é imutavel
+- Texto entre aspas duplas, tipo de referencia
+- imutavel: cada alteração, cria uma nova string
+- comparar com iguals e não ==
+
+# Dinheiro com BigDecimal
 ## Questões e Exercícios da Aula
 - **Pergunta:** 
   - *Resposta:* 

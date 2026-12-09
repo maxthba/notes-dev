@@ -224,15 +224,95 @@ Ola.java:4: error: ')' or ',' expected
 
 > **Ideia-chave:** Não tente corrigir todos os erros de baixo para cima — leia a **primeira mensagem**, observe a linha e a seta (`^`), confira a linha anterior se necessário e recompile após cada ajuste.
 
-##  Convenções de nome
-- Classe: PascalCase, Como ContaCorrente
-- Metodo e variavel: camelCase, como saldoAtual
-- Constante: UPPER_SNAKE_CASE, Como LIMITE_DIARIO
-- O nome diz a regra: taxaDeJuros, não t
+## Convenções de Nome (Nomenclatura em Java)
+
+Em Java, seguir os padrões de nomenclatura (*Naming Conventions*) permite que qualquer pessoa desenvolvedora identifique imediatamente o papel de cada elemento no código apenas pelo formato da escrita.
+
+- **Classes e Interfaces (`PascalCase`):** A primeira letra de cada palavra começa em maiúscula, utilizando geralmente substantivos claros (`ContaCorrente`, `Cliente`, `PedidoService`).
+- **Métodos e Variáveis (`camelCase`):** A primeira palavra começa em minúscula e as seguintes iniciam em maiúscula. Variáveis usam substantivos (`saldoAtual`, `nomeTitular`), enquanto métodos usam verbos que indicam ação (`calcularJuros()`, `realizarSaque()`).
+- **Constantes (`UPPER_SNAKE_CASE`):** Todas as letras em maiúscula separadas por sublinhado (`_`), usadas para valores fixos declarados com `static final` (`LIMITE_DIARIO`, `TAXA_ADMIN`).
+- **Pacotes (`lowercase`):** Sempre em letras minúsculas, sem espaços ou acentos (`com.banco.sistema.contas`).
+- **O nome diz a regra (evite abreviações):** Escolha nomes descritivos que revelem a intenção do dado — escreva `taxaDeJuros` em vez de `t`, e `diasDeAtraso` em vez de `da`. *(Letras únicas como `i` ou `j` só são aceitas em contadores curtos de laços `for`).*
+
+```java
+public class ContaCorrente { // PascalCase → Classe
+
+    public static final double LIMITE_DIARIO = 1000.0; // UPPER_SNAKE_CASE → Constante
+
+    private double saldoAtual; // camelCase → Variável (atributo)
+
+    public double calcularTaxaDeJuros(int diasDeAtraso) { // camelCase → Método e parâmetro
+        double taxaDeJuros = 0.02; // Nome claro que explica a regra (nunca apenas "t")
+        return saldoAtual * taxaDeJuros * diasDeAtraso;
+    }
+}
+```
+
+> **Ideia-chave:** O compilador não exige `PascalCase` ou `camelCase` para executar o programa, mas a comunidade Java segue essas convenções como padrão universal para deixar o código legível e autodocumentado.
+
+# Tipos de Dados do Zero
+
+## JShell: Testar uma linha de Java
+- **O que é o JShell:** É o terminal interativo (*REPL — Read-Eval-Print Loop*) incluído no JDK (desde o Java 9) que permite testar expressões, variáveis e trechos rápidos de código **sem precisar criar uma `class` ou o método `main`**.
+- **Como usar:** Basta digitar `jshell` no terminal, escrever as instruções e usar `/exit` para sair.
+
+```bash
+$ jshell
+|  Welcome to JShell -- Version 21
+|  For an introduction type: /help intro
+
+jshell> int x = 7 / 2;
+x ==> 3
+
+jshell> x
+x ==> 3
+
+jshell> /exit
+|  Goodbye
+```
+
+- **Detalhe importante no exemplo (`7 / 2`):** Como `7` e `2` são números inteiros (`int`), o Java realiza uma **divisão inteira** e descarta a parte decimal (resultando em `3`, e não `3.5`). Para obter `3.5`, pelo menos um dos números precisa ser decimal (`7.0 / 2`).
+
+> **Ideia-chave:** O **JShell** é o laboratório rápido do Java — ideal para testar cálculos, regras de tipos e pequenos comandos na hora, sem montar a estrutura completa de um arquivo `.java`.
+
+---
+
+## O que é uma Variável
+- **Variável:** É um espaço reservado na memória RAM, identificado por um nome, para guardar um dado que pode ser lido ou alterado durante a execução do programa.
+- **Os três pilares (Tipo, Nome e Valor):** Como o Java possui **tipagem estática**, toda variável precisa ter um **tipo** definido antes de guardar qualquer dado, além de um **nome** (`camelCase`) e um **valor**.
+- **Declaração:** É o ato de criar a variável informando seu tipo e seu nome (`int quantidade;`).
+- **Atribuição:** É o ato de guardar ou atualizar um valor dentro da variável usando o sinal de igual `=` (`quantidade = 10;`).
+- **Inicialização:** Quando declaração e primeira atribuição acontecem juntas na mesma linha (`int quantidade = 10;`).
+
+```java
+int idade;          // 1. Declaração (reserva o espaço na memória)
+idade = 18;         // 2. Atribuição (guarda o valor 18)
+idade = 19;         // Reatribuição (substitui o valor anterior por 19)
+
+double preco = 49.90; // 3. Inicialização (declaração + atribuição juntas)
+```
+
+> **Ideia-chave:** Em Java, você **declara** o tipo e o nome da variável uma única vez, e depois pode **atribuir** novos valores a ela — desde que respeitem o tipo escolhido.
+
+---
+
+## Tipos Primitivos Mais Usados
+
+Os **tipos primitivos** são os blocos básicos da linguagem Java (sempre escritos em **letras minúsculas**) que armazenam valores simples diretamente na memória.
+
+| Tipo | Categoria | O que armazena | Exemplo de uso | Observação importante |
+| :--- | :--- | :--- | :--- | :--- |
+| **`int`** | Número inteiro | Números sem casa decimal (até ~2 bilhões) | `int idade = 25;` | É o tipo padrão para números inteiros em Java. |
+| **`long`** | Número inteiro grande | Números inteiros muito grandes (IDs, populações, bytes) | `long populacao = 8000000000L;` | Exige a letra **`L`** maiúscula no final do número literal. |
+| **`double`** | Número decimal | Números com ponto flutuante (casas decimais) | `double salario = 3500.50;` | Usa **ponto** (`.`) como separador decimal, nunca vírgula. |
+| **`boolean`** | Lógico | Apenas dois estados: verdadeiro ou falso | `boolean ativo = true;` | Aceita exclusivamente `true` ou `false` (não aceita `1` ou `0`). |
+| **`char`** | Caractere único | Um único caractere Unicode (letra, número ou símbolo) | `char inicial = 'A';` | Escrito sempre entre **aspas simples** (`' '`). |
+
+- **Atenção (`char` vs. `String`):** Enquanto o `char` guarda **apenas um caractere** entre aspas simples (`'J'`), textos com vários caracteres usam **`String`** (escrito com `S` maiúsculo e **aspas duplas**, como `"Java"`), que não é um tipo primitivo, mas sim uma classe.
+
+> **Ideia-chave:** No dia a dia em Java, você resolverá quase todos os problemas básicos combinando **`int`** (inteiros), **`long`** (inteiros grandes com `L`), **`double`** (decimais com `.`), **`boolean`** (`true`/`false`) e **`char`** (um caractere com `' '`).## Rascunho e Anotações Rápidas
 
 
-## Rascunho e Anotações Rápidas
-- 
 
 ## Questões e Exercícios da Aula
 - **Pergunta:** 

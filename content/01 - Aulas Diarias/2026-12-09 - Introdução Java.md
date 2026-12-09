@@ -5,12 +5,17 @@ tags:
 data: 2026-12-09
 modulo:
 ---
-# Aula · 09/12/2026 — Introdução Java
+# Aula · 09/12/2026 — Introdução ao Java
 
-
-> **Resumo do dia:** (1 frase sobre o foco da aula)
+> **Resumo do dia:** Visão geral do ecossistema Java (JVM, JDK e versões LTS), estrutura básica de um programa e fundamentos de tipos primitivos, tipos de referência, precisão numérica e imutabilidade de `String`.
 
 ## Matérias abordadas hoje
+- Introdução ao Ecossistema Java, JVM e JDK
+- Estrutura Básica, Compilação e Convenções de Nomenclatura
+- Tipos Primitivos, Tipos de Referência e Precisão Numérica
+
+---
+
 ## História do Java e Versões
 
 ```mermaid
@@ -155,7 +160,6 @@ O modelo híbrido do Java (compilação para *bytecode* + execução na JVM) re�
 
 > **Ideia-chave:** O modelo do Java equilibra os dois mundos: oferece a **portabilidade** de uma linguagem interpretada junto com a **velocidade**, a **segurança** e a **detecção antecipada de erros** de uma linguagem compilada.
 
-
 ## Estrutura do Primeiro Programa
 
 ```java
@@ -193,7 +197,6 @@ java Ola.java
 - **`java Ola.java` (Execução direta — Java 11+):** Recurso prático para estudos e testes rápidos com um único arquivo. A JVM compila o código diretamente na memória RAM e já o executa na hora, sem deixar um arquivo `.class` salvo na pasta. *(Em projetos reais com vários arquivos, usa-se a compilação tradicional ou ferramentas como Maven e Gradle).*
 
 > **Ideia-chave:** **`javac`** traduz o `.java` para `.class` (compilação), enquanto **`java`** inicia a JVM para rodar o programa — e, se você passar o `.java` direto para o comando `java`, ela faz os dois passos em memória automaticamente.
-
 
 ## A IDE (*Integrated Development Environment*)
 
@@ -250,9 +253,11 @@ public class ContaCorrente { // PascalCase → Classe
 
 > **Ideia-chave:** O compilador não exige `PascalCase` ou `camelCase` para executar o programa, mas a comunidade Java segue essas convenções como padrão universal para deixar o código legível e autodocumentado.
 
-# Tipos de Dados do Zero
+---
 
-## JShell: Testar uma linha de Java
+## Tipos de Dados do Zero
+
+### JShell: Testar uma linha de Java
 - **O que é o JShell:** É o terminal interativo (*REPL — Read-Eval-Print Loop*) incluído no JDK (desde o Java 9) que permite testar expressões, variáveis e trechos rápidos de código **sem precisar criar uma `class` ou o método `main`**.
 - **Como usar:** Basta digitar `jshell` no terminal, escrever as instruções e usar `/exit` para sair.
 
@@ -275,9 +280,7 @@ jshell> /exit
 
 > **Ideia-chave:** O **JShell** é o laboratório rápido do Java — ideal para testar cálculos, regras de tipos e pequenos comandos na hora, sem montar a estrutura completa de um arquivo `.java`.
 
----
-
-## O que é uma Variável
+### O que é uma Variável
 - **Variável:** É um espaço reservado na memória RAM, identificado por um nome, para guardar um dado que pode ser lido ou alterado durante a execução do programa.
 - **Os três pilares (Tipo, Nome e Valor):** Como o Java possui **tipagem estática**, toda variável precisa ter um **tipo** definido antes de guardar qualquer dado, além de um **nome** (`camelCase`) e um **valor**.
 - **Declaração:** É o ato de criar a variável informando seu tipo e seu nome (`int quantidade;`).
@@ -285,18 +288,16 @@ jshell> /exit
 - **Inicialização:** Quando declaração e primeira atribuição acontecem juntas na mesma linha (`int quantidade = 10;`).
 
 ```java
-int idade;          // 1. Declaração (reserva o espaço na memória)
-idade = 18;         // 2. Atribuição (guarda o valor 18)
-idade = 19;         // Reatribuição (substitui o valor anterior por 19)
+int idade;            // 1. Declaração (reserva o espaço na memória)
+idade = 18;           // 2. Atribuição (guarda o valor 18)
+idade = 19;           // Reatribuição (substitui o valor anterior por 19)
 
 double preco = 49.90; // 3. Inicialização (declaração + atribuição juntas)
 ```
 
 > **Ideia-chave:** Em Java, você **declara** o tipo e o nome da variável uma única vez, e depois pode **atribuir** novos valores a ela — desde que respeitem o tipo escolhido.
 
----
-
-## Tipos Primitivos Mais Usados
+### Tipos Primitivos Mais Usados
 
 Os **tipos primitivos** são os blocos básicos da linguagem Java (sempre escritos em **letras minúsculas**) que armazenam valores simples diretamente na memória.
 
@@ -310,14 +311,13 @@ Os **tipos primitivos** são os blocos básicos da linguagem Java (sempre escrit
 
 - **Atenção (`char` vs. `String`):** Enquanto o `char` guarda **apenas um caractere** entre aspas simples (`'J'`), textos com vários caracteres usam **`String`** (escrito com `S` maiúsculo e **aspas duplas**, como `"Java"`), que não é um tipo primitivo, mas sim uma classe.
 
-> **Ideia-chave:** No dia a dia em Java, você resolverá quase todos os problemas básicos combinando **`int`** (inteiros), **`long`** (inteiros grandes com `L`), **`double`** (decimais com `.`), **`boolean`** (`true`/`false`) e **`char`** (um caractere com `' '`).## Rascunho e Anotações Rápidas
+> **Ideia-chave:** No dia a dia em Java, você resolverá quase todos os problemas básicos combinando **`int`** (inteiros), **`long`** (inteiros grandes com `L`), **`double`** (decimais com `.`), **`boolean`** (`true`/`false`) e **`char`** (um caractere com `' '`).
 
 ## Tipos Primitivos e Tipos de Referência
 
 Em Java, todo dado pertence a um de dois grandes grupos: **tipos primitivos** (valores simples e diretos) ou **tipos de referência** (objetos criados a partir de classes).
 
 ### A diferença na prática
-
 - **Tipos Primitivos (`int`, `long`, `double`, `boolean`, `char`):**
   - Começam sempre com **letra minúscula**.
   - Guardam o **valor real** diretamente na memória.
@@ -336,10 +336,7 @@ Em Java, todo dado pertence a um de dois grandes grupos: **tipos primitivos** (v
 | **Aceita `null`?** | Não | Sim |
 | **Tem métodos?** | Não | Sim |
 
----
-
 ### Principais Tipos de Referência do Dia a Dia
-
 - **`String` (Textos):** Representa uma sequência de caracteres escrita entre **aspas duplas** (`"Olá, Java"`). É **imutável** (toda alteração gera uma nova `String`) e oferece métodos como `.length()`, `.toLowerCase()` e `.contains()`.
 - **`Integer` (*Wrapper* de `int`):** É a versão em classe (*Wrapper* / empacotadora) do tipo primitivo `int`. É obrigatória quando você precisa guardar números inteiros em listas (`List<Integer>`), permitir valores nulos (`null`) ou converter texto em número (`Integer.parseInt("42")`). *(Outros primitivos também têm wrappers: `Long`, `Double`, `Boolean`).*
 - **`BigDecimal` (Dinheiro e precisão exata):** Tipo padrão para **valores monetários**, taxas e cálculos financeiros. Diferente do `double` (que pode gerar imprecisões decimais em operações financeiras), o `BigDecimal` garante precisão exata nos centavos.
@@ -472,9 +469,7 @@ public class PrecisaoDecimal {
 
 > **Ideia-chave:** O `double` troca precisão decimal absoluta por velocidade e alcance de cálculo — ótimo para medidas e engenharia, mas proibido para dinheiro (onde **`BigDecimal`** é obrigatório).
 
----
-
-## Anatomia de um `double` (64 bits)
+### Anatomia de um `double` (64 bits)
 
 Todo valor `double` ocupa exatos **64 bits (8 bytes)** na memória, divididos em três partes definidas pela norma **IEEE 754**:
 
@@ -527,15 +522,37 @@ public class WrapperComparacao {
 ```
 
 > **Ideia-chave:** Nunca use `==` para comparar objetos *Wrapper* (`Integer`, `Long`, `Double`) — o *cache* de `-128` a `127` mascara o erro nos testes com números pequenos e quebra a aplicação em produção com valores maiores. Use sempre `.equals()` ou `Objects.equals()`.
-## String é imutavel
-- Texto entre aspas duplas, tipo de referencia
-- imutavel: cada alteração, cria uma nova string
-- comparar com iguals e não ==
 
-# Dinheiro com BigDecimal
+## `String` é Imutável
+
+- **Tipo de referência:** `String` é uma classe (começa com `S` maiúsculo) que representa sequências de texto escritas sempre entre **aspas duplas** (`"Java"`).
+- **Imutabilidade:** Uma vez criada na memória, uma `String` **nunca pode ser alterada**. Qualquer operação aparentemente modificadora (como `.toUpperCase()`, `.replace()` ou concatenação com `+`) na verdade cria e devolve um **novo objeto `String`** na memória.
+- **Comparação com `.equals()` (e nunca `==`):** Assim como nos *Wrappers*, o operador `==` compara se duas variáveis apontam para o mesmo endereço de memória (o que falha quando textos vêm de entradas do usuário, arquivos ou bancos de dados). Para comparar o conteúdo do texto, use sempre `.equals()` (ou `.equalsIgnoreCase()` para ignorar maiúsculas/minúsculas).
+
+```java
+public class ExemploString {
+    public static void main(String[] args) {
+        String curso = "java";
+        curso.toUpperCase(); // Não altera 'curso'; o retorno foi descartado!
+        System.out.println(curso); // java
+
+        String cursoMaiusculo = curso.toUpperCase(); // Guarda a nova String gerada
+        System.out.println(cursoMaiusculo); // JAVA
+
+        String entradaUsuario = new String("JAVA");
+        System.out.println(cursoMaiusculo == entradaUsuario);      // false (referências diferentes)
+        System.out.println(cursoMaiusculo.equals(entradaUsuario)); // true (conteúdo igual)
+    }
+}
+```
+
+> **Ideia-chave:** Toda alteração em uma `String` gera um novo objeto na memória, e a comparação de textos em Java deve ser feita sempre com **`.equals()`**, nunca com `==`.
+
+---
+
+## Dinheiro com `BigDecimal` *(Próximo Tópico)*
+- *(Tópico iniciado ao final da aula — detalhar criação via `new BigDecimal("...")`, operações `.add()`, `.subtract()`, `.multiply()`, `.divide()` com `RoundingMode` e comparação com `.compareTo()` na próxima aula).*
+
 ## Questões e Exercícios da Aula
-- **Pergunta:** 
-  - *Resposta:* 
 
 ## Casos Reais / Exemplos Citados
--

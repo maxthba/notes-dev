@@ -369,12 +369,80 @@ public class ExemploTipos {
 
 > **Ideia-chave:** Tipos **primitivos** (minúsculos) guardam valores simples diretamente e nunca são `null`; tipos de **referência** (maiúsculos) são objetos completos com métodos próprios — use `String` para textos, `BigDecimal` para dinheiro e `LocalDate` para datas.
 
-## Faixa dos tipos e overflow
-- int vai de cerca de -2,1 bilhoes a 2,1 bilhoes
-- long guarda numeros muito maiores
-- passou do limite: o valor volta ao outro extremo
-- O java não abisa: o numero fica errado em silencio
-- Math.addE
+## Faixa dos Tipos e Overflow
+
+Todo tipo numérico inteiro em Java ocupa um espaço fixo na memória e, por isso, possui um **limite mínimo e máximo** de valores que consegue representar.
+
+| Tipo | Tamanho | Valor Mínimo | Valor Máximo | Constantes no Java |
+| :--- | :---: | :---: | :---: | :--- |
+| **`int`** | 32 bits (4 bytes) | `-2.147.483.648` (~ -2,1 bilhões) | `2.147.483.647` (~ +2,1 bilhões) | `Integer.MIN_VALUE` / `Integer.MAX_VALUE` |
+| **`long`** | 64 bits (8 bytes) | `-9.223.372.036.854.775.808` (~ -9,2 quintilhões) | `9.223.372.036.854.775.807` (~ +9,2 quintilhões) | `Long.MIN_VALUE` / `Long.MAX_VALUE` |
+
+- **`int` (até ~2,1 bilhões):** Atende contadores, idades, quantidades e índices do dia a dia, mas estoura facilmente ao lidar com populações mundiais, visualizações em grande escala, saldos em centavos ou cálculos de tempo em milissegundos.
+- **`long` (números muito maiores):** Usa o dobro de bits (`64 bits`) e resolve a maioria dos casos de números gigantes — como IDs de banco de dados, timestamps e grandes volumes financeiros. *(Lembre-se de usar `L` no final do número literal, ex: `3_000_000_000L`).*
+- **O que é *Overflow* (Estouro de limite):** Quando uma conta ultrapassa o valor máximo suportado pelo tipo, o valor **dá a volta para o extremo oposto** (o menor número negativo possível) — funcionando como o hodômetro de um carro antigo que zera ao passar de `999999`.
+- **O Java não avisa (erro silencioso):** Usando operadores comuns (`+`, `-`, `*`), a JVM **não lança erro** nem exibe alerta quando ocorre *overflow*. O programa continua rodando normalmente com um número errado (negativo), o que pode gerar falhas graves de regra de negócio.
+- **`Math.addExact(...)` (Proteção contra *overflow*):** Para operações críticas onde estourar o limite deve interromper o fluxo em vez de corromper dados, usa-se `Math.addExact` (além de `subtractExact` e `multiplyExact`), que lança uma exceção **`ArithmeticException`** imediatamente se o resultado não couber no tipo.
+
+```java
+public class ExemploOverflow {
+    public static void main(String[] args) {
+        int maximo = Integer.MAX_VALUE; // 2.147.483.647
+
+        // 1. Overflow silencioso: dá a volta para o mínimo negativo sem avisar!
+        int estouro = maximo + 1;
+        System.out.println(estouro); // -2147483648
+
+        // 2. Proteção explícita: lança ArithmeticException ("integer overflow")
+        int seguro = Math.addExact(maximo, 1);
+    }
+}
+```
+
+> **Ideia-chave:** O operador `+` comum nunca avisa quando um `int` ou `long` ultrapassa o limite — o número vira negativo em silêncio. Escolha `long` quando houver risco de valores altos e use **`Math.addExact`** quando precisar garantir que um estouro interrompa o cálculo com erro.
+
+## Conversão e Divisão Inteira
+
+### Divisão entre inteiros
+- **Descarte da parte decimal:** Quando os dois números de uma divisão são inteiros (`int` ou `long`), o Java realiza uma **divisão inteira** — ele simplesmente **corta (trunca)** as casas decimais, sem arredondar.
+- **Exemplos práticos:**
+  - `7 / 2` resulta em **`3`** (o `.5` é descartado).
+  - `7 / 2.0` (ou `7.0 / 2`) resulta em **`3.5`**, pois basta que **um** dos operandos seja decimal (`double`) para que o cálculo preserve as frações.
+- **Cuidado com a ordem da operação:** Mesmo se você guardar o resultado em uma variável `double` (`double r = 7 / 2;`), o valor final será **`3.0`**, porque o Java resolve primeiro a divisão entre os dois inteiros (`3`) e só depois converte para decimal.
+
+### Conversão de tipos (*Casting*)
+- **Conversão implícita (do menor para o maior):** Passar um valor de `int` para `long` ou `double` acontece automaticamente, pois o tipo de destino comporta o valor inteiro sem risco de perda.
+- **Conversão explícita / *Casting* (do maior para o menor):** Passar de `long` para `int` ou de `double` para `int` exige escrever o tipo desejado entre parênteses — ex: `(int) valor` — para confirmar ao compilador que você aceita o risco de perder informação.
+- **Perda silenciosa de valor:** O *casting* explícito **não avisa e não lança erro** quando corta dados:
+  - De `double` para `int`, as casas decimais somem (`(int) 9.99` vira `9`).
+  - De `long` para `int`, se o número ultrapassar ~2,1 bilhões, os bits extras são cortados e o valor vira um número negativo errado em silêncio. *(Para converter `long` para `int` com proteção contra estouro, use `Math.toIntExact(...)`, que lança `ArithmeticException` se não couber).*
+
+```java
+public class ConversaoEDivisao {
+    public static void main(String[] args) {
+        // 1. Divisão inteira vs. divisão decimal
+        int inteira = 7 / 2;              // 3 (descarta o .5)
+        double armadilha = 7 / 2;         // 3.0 (divide inteiros primeiro, vira double depois)
+        double decimal = 7 / 2.0;         // 3.5 (basta um operando ser decimal)
+        double comCast = (double) 7 / 2;  // 3.5 (converte 7 para 7.0 antes de dividir)
+
+        // 2. Conversão implícita (segura e automática)
+        int quantidade = 50;
+        long total = quantidade;          // 50L (cabe sem perda)
+
+        // 3. Casting explícito (corta informações sem avisar)
+        double nota = 8.95;
+        int notaInteira = (int) nota;     // 8 (trunca os decimais, não arredonda)
+
+        long populacao = 3_000_000_000L;
+        int estouro = (int) populacao;    // -1294967296 (perdeu valor em silêncio!)
+    }
+}
+```
+
+> **Ideia-chave:** Divisão entre inteiros sempre descarta as casas decimais (use `.0` ou `(double)` quando precisar de frações), e conversões explícitas (`(int)`) cortam informações em silêncio se o valor ultrapassar a capacidade do tipo de destino.
+
+##
 ## Questões e Exercícios da Aula
 - **Pergunta:** 
   - *Resposta:* 

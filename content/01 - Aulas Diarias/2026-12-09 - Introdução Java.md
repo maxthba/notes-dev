@@ -64,23 +64,92 @@ Instituições financeiras mantêm seus sistemas críticos na JVM porque prioriz
 
 > **Ideia-chave:** Bancos escolhem a JVM não por modismo, mas pela **previsibilidade**: o compilador barra erros cedo, a máquina virtual sustenta cargas massivas sem engasgos e o código sobrevive por décadas sem quebrar.
 
-## O que é um programa 
-- Programa: sequencia de instruções para o computador
-- Codigo-fonte: o texto que a pessoa escreve
-- Compilador:
-- Computador: 
+## O que é um programa
 
-## Compilado, interpretado e o lugaro do Java
+- **Programa:** Uma sequência lógica e ordenada de instruções criadas para resolver um problema ou executar uma tarefa específica no computador.
+- **Código-fonte:** O texto legível por humanos que a pessoa desenvolvedora escreve usando uma linguagem de programação (por exemplo, um arquivo `Main.java`).
+- **Compilador:** A ferramenta responsável por ler o código-fonte, verificar se existem erros de escrita (*sintaxe*) ou de tipos, e traduzir esse texto para instruções que a máquina consiga executar (no Java, o compilador `javac` transforma o arquivo `.java` em *bytecode* `.class`).
+- **Computador:** O equipamento físico (*hardware* — processador, memória RAM e armazenamento) que recebe as instruções já traduzidas em código de máquina (binário) e as executa em alta velocidade. *(No Java, a **JVM** faz essa ponte entre o bytecode e o sistema operacional do computador).*
 
-### Dois extremos
-- compilado: tradução completa antes de rodar
-- Interpretado: lido e executado linha a linha
-### Java fica no meio
-- O compilador gera bytecode, não codigo de maquina
-- A JVM executa o bytecode
-- Cada sistema tem sua JVM
+```mermaid
+flowchart LR
+    A["<b>👨‍💻 Código-fonte</b><br>Texto escrito pelo dev<br>(ex: Main.java)"] --> B["<b>⚙️ Compilador</b><br>Valida erros e traduz<br>(ex: javac → .class)"]
+    B --> C["<b>💻 Computador</b><br>Executa as instruções<br>(via JVM + Hardware)"]
+```
 
-## Javac traduz uma vez; a JVM de cada sistema executa o mesmo .class
+> **Ideia-chave:** Nós escrevemos o **código-fonte** em uma linguagem próxima do raciocínio humano; o **compilador** valida e traduz essas regras para que o **computador** possa executá-las passo a passo.
+
+## Compilado, Interpretado e o Lugar do Java
+
+### Os dois extremos
+- **Linguagem Compilada (ex: C, C++, Rust, Go):** Todo o código-fonte é traduzido de uma só vez para **código de máquina** (binário nativo) *antes* de o programa ser executado.
+  - *Vantagem:* Execução extremamente rápida, pois o processador já recebe instruções prontas.
+  - *Limitação:* O arquivo gerado fica preso ao sistema operacional e ao processador onde foi compilado (um executável compilado para Windows não roda diretamente no Linux ou macOS).
+- **Linguagem Interpretada (ex: Python, JavaScript, Ruby):** Não gera um binário nativo antes de rodar; um programa chamado **interpretador** lê, traduz e executa o código **linha a linha** em tempo real.
+  - *Vantagem:* Portabilidade imediata e ciclo rápido de desenvolvimento, bastando ter o interpretador instalado no sistema.
+  - *Limitação:* Execução mais lenta em comparação ao código compilado, pois a tradução acontece enquanto o programa roda.
+
+### Onde o Java fica: modelo híbrido
+O Java combina o melhor dos dois mundos dividindo o processo em duas etapas — **compilação para *bytecode*** e **execução pela JVM**:
+
+- **O compilador gera *bytecode* (`.class`):** Ao rodar `javac Programa.java`, o compilador valida sintaxe e tipos e traduz o código para um formato intermediário padronizado chamado **bytecode**, e **não** para código de máquina nativo.
+- **A JVM executa o *bytecode*:** A **JVM (*Java Virtual Machine*)** funciona como uma máquina virtual que carrega o `.class` e o executa. Para ganhar velocidade próxima à de linguagens compiladas, a JVM utiliza o compilador **JIT (*Just-In-Time*)**, que identifica os trechos mais executados e os compila para código de máquina nativo em tempo de execução.
+- **Cada sistema operacional tem sua própria JVM:** O código compilado em *bytecode* é idêntico em qualquer lugar; o que muda é a JVM instalada no Windows, Linux ou macOS, que faz a tradução final para aquele sistema (*"Write Once, Run Anywhere"* — Escreva uma vez, rode em qualquer lugar).
+
+```mermaid
+flowchart LR
+    A["<b>📄 Programa.java</b><br>Código-fonte"] --> B["<b>⚙️ javac</b><br>Compilador"]
+    B --> C["<b>📦 Programa.class</b><br>Bytecode (portável)"]
+    C --> D["<b>🪟 JVM Windows</b><br>Código de máquina Windows"]
+    C --> E["<b>🐧 JVM Linux</b><br>Código de máquina Linux"]
+    C --> F["<b>🍎 JVM macOS</b><br>Código de máquina macOS"]
+```
+
+> **Ideia-chave:** O Java não é puramente compilado nem puramente interpretado — ele compila o código-fonte para **bytecode** (garantindo checagem de erros e portabilidade) e deixa a **JVM** otimizar e executar esse arquivo em qualquer sistema operacional.
+
+## JDK, JVM e JRE
+
+```mermaid
+flowchart TB
+    subgraph JDK["🛠️ JDK (Java Development Kit) — Para Desenvolver"]
+        direction TB
+        TOOLS["⚙️ Ferramentas de Desenvolvimento<br>(javac, jar, javadoc, jdb)"]
+        subgraph JRE["📦 JRE (Java Runtime Environment) — Para Executar"]
+            direction TB
+            LIBS["📚 Bibliotecas Padrão (API Java)<br>(java.lang, java.util, java.io, java.net...)"]
+            subgraph JVM["🧠 JVM (Java Virtual Machine) — Motor de Execução"]
+                EXEC["Executa o bytecode (.class)<br>Gerencia memória (GC) e compilação JIT"]
+            end
+        end
+    end
+
+    style JDK fill:#1e293b,stroke:#3b82f6,stroke-width:2px,color:#fff
+    style JRE fill:#27272a,stroke:#f59e0b,stroke-width:2px,color:#fff
+    style JVM fill:#14532d,stroke:#22c55e,stroke-width:2px,color:#fff
+    style TOOLS fill:#334155,stroke:#60a5fa,color:#fff
+    style LIBS fill:#3f3f46,stroke:#fbbf24,color:#fff
+    style EXEC fill:#166534,stroke:#4ade80,color:#fff
+```
+
+- **JVM (*Java Virtual Machine*):** É o motor central que **executa** o programa. Ela carrega o *bytecode* (`.class`), traduz as instruções para o sistema operacional, gerencia a memória automaticamente (*Garbage Collector*) e acelera trechos críticos em tempo de execução (*JIT*). Fica **dentro** do JRE.
+- **JRE (*Java Runtime Environment*):** É o ambiente mínimo para **rodar** aplicações Java já compiladas. Ele reúne a **JVM** e as **bibliotecas padrão** da linguagem (pacotes como `java.lang`, `java.util`, `java.io`, etc.). Fica **dentro** do JDK.
+- **JDK (*Java Development Kit*):** É o kit completo para **criar e compilar** programas em Java. Ele contém todo o **JRE** (JVM + bibliotecas) somado às **ferramentas de desenvolvimento**, como o compilador (`javac`), empacotador (`jar`), depurador (`jdb`) e gerador de documentação (`javadoc`).
+- **Fim do JRE distribuído à parte:** A partir do **Java 11 (2018)**, deixou de existir um instalador oficial separado apenas para o JRE. Hoje, distribui-se o **JDK** completo (ou cria-se um runtime enxuto sob medida para produção usando a ferramenta `jlink`).
+- **O que instalar para programar:** Quem vai escrever, compilar e testar código Java deve instalar sempre o **JDK** (na turma, utilizamos o **JDK 21**).
+
+> **Ideia-chave:** Pense em caixas uma dentro da outra: a **JVM** executa o *bytecode*, o **JRE** soma a JVM às bibliotecas padrão para rodar programas, e o **JDK** engloba tudo isso junto com o compilador (`javac`) para você desenvolver.
+
+## Vantagens do modelo java
+
+### em relação a um compilador 
+- Compila uma vez
+- não precisa de um executavel por plataforma
+- A JVM verifica o bytecode antes de executar
+
+### em relação ao interpretador
+- Mais rapido: o JIT gera codigo de maquina
+- Erros aparecem antes de rodar, no javac
+- O bytecode ja chega pre-processado a JVM
 ## Rascunho e Anotações Rápidas
 - 
 

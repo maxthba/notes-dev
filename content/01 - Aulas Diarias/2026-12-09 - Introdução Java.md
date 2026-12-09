@@ -627,13 +627,57 @@ public class EscalaEArredondamento {
 > **Ideia-chave:** Sempre informe a escala e o **`RoundingMode`** juntos no `.setScale(casas, modo)` para evitar `ArithmeticException`, e aplique o arredondamento **apenas no momento final** determinado pela regra de negócio — nunca no meio das contas.
 
 
-## equals, compareTo e divide
-- equals compara valor e escala: 10.0 é diferete de 10.00
-- compareTo compara só o valor numerico
-- compareTo devolve negativo, zero ou positivo
-- divide se
----
+## `equals`, `compareTo` e `divide`
 
+- **`.equals()` compara valor e escala:** No `BigDecimal`, o método `.equals()` só retorna `true` se o número **e** a quantidade de casas decimais (*escala*) forem idênticos. Por isso, `new BigDecimal("10.0").equals(new BigDecimal("10.00"))` retorna **`false`** — o primeiro tem escala `1` e o segundo tem escala `2`.
+- **`.compareTo()` compara apenas o valor numérico:** Ignora a quantidade de zeros à direita (escala) e avalia exclusivamente a grandeza matemática. Para o `.compareTo()`, `10.0` e `10.00` são iguais. *(É sempre a forma correta de comparar valores monetários).*
+- **O retorno de `a.compareTo(b)` (negativo, zero ou positivo):** Em vez de `true` ou `false`, o método devolve um número inteiro indicando a ordem entre os valores:
+  - **Negativo (`-1`):** `a` é **menor** que `b`.
+  - **Zero (`0`):** `a` e `b` possuem o **mesmo valor numérico**.
+  - **Positivo (`1`):** `a` é **maior** que `b`.
+- **`.divide()` sem escala lança `ArithmeticException`:** Como o `BigDecimal` não aceita aproximações silenciosas, dividir dois números cujo resultado seja uma dízima infinita (como `10 / 3 = 3.333333...`) sem informar quantas casas decimais manter e como arredondar dispara **`ArithmeticException` (`Non-terminating decimal expansion`)**. Sempre passe a escala e o `RoundingMode` na divisão.
+
+```java
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+public class ComparacaoEDivisaoBigDecimal {
+    public static void main(String[] args) {
+        BigDecimal v1 = new BigDecimal("10.0");
+        BigDecimal v2 = new BigDecimal("10.00");
+        BigDecimal v3 = new BigDecimal("25.00");
+
+        // 1. equals() exige mesma escala (10.0 != 10.00)
+        System.out.println(v1.equals(v2));          // false (armadilha!)
+
+        // 2. compareTo() compara apenas o valor numérico
+        System.out.println(v1.compareTo(v2) == 0);  // true (mesmo valor: 10)
+        System.out.println(v1.compareTo(v3));       // -1 (v1 é menor que v3)
+        System.out.println(v3.compareTo(v1));       // 1  (v3 é maior que v1)
+
+        // 3. divide() sem escala/arredondamento falha em dízimas periódicas
+        BigDecimal dez = new BigDecimal("10.00");
+        BigDecimal tres = new BigDecimal("3");
+
+        // BigDecimal erro = dez.divide(tres); // Lança ArithmeticException!
+        BigDecimal parcela = dez.divide(tres, 2, RoundingMode.HALF_UP);
+        System.out.println("Parcela: " + parcela);  // 3.33
+    }
+}
+```
+
+> **Ideia-chave:** Nunca use `.equals()` para comparar dinheiro no `BigDecimal` (pois `10.0` difere de `10.00`) — use sempre **`.compareTo(...) == 0`**, e nunca chame **`.divide()`** sem declarar a escala e o **`RoundingMode`**.
+
+
+## Escolha do tipo para umv valor numerico
+criar fluxograma
+
+## cadastro do cliente: datas e a escola do tipo
+- Data de nascimento é localDAte: a idade se calcula
+- Cada dado
+
+## Arquitetura: o tipo do dinheiro e seus trade-offs
+- Camadas: dominio_contas, onde o tipo entra na regra da c
 ## Questões e Exercícios da Aula
 - **Pergunta:** Por que `double resultado = 7 / 2;` resulta em `3.0` e não `3.5`?
   - *Resposta:* Porque `7` e `2` são literais inteiros (`int`); o Java executa primeiro a divisão inteira (truncando o `.5` e gerando `3`) para só depois atribuir o valor à variável `double` (`3.0`).

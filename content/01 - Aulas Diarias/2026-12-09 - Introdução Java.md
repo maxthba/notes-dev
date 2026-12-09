@@ -51,13 +51,36 @@ flowchart LR
 
 > **Ideia-chave:** Sempre inicie projetos reais utilizando uma versão **LTS** — na turma trabalhamos com o **Java 21** por ser amplamente adotado no mercado e já contar com os recursos mais modernos da linguagem.
 
-## Bancos ficam na JVM por previsibilidade: codigos de 2014 roda hoje, e compilador barra erro de tipos antes do teste
+## Por que bancos ficam na JVM? (Previsibilidade e Estabilidade)
 
-- retrocompatibilidade: Um .class do java 8 
-- JVM madura:
-- Tipagem estática: 
-- Concorrência: 
-- Ecossistema:
+Instituições financeiras mantêm seus sistemas críticos na JVM porque priorizam **previsibilidade operacional**, **segurança** e **longevidade** — códigos escritos há mais de uma década continuam rodando hoje, e erros de tipo são barrados pelo compilador antes mesmo dos testes.
+
+- **Retrocompatibilidade:** Um arquivo compilado (`.class`) no **Java 8 (2014)** roda normalmente em uma **JVM 21 ou 25** sem exigir reescrita do sistema. Como núcleos bancários (*core banking*) operam por décadas, essa garantia evita migrações arriscadas e caras.
+- **JVM madura e gerenciamento de memória:** Coletores de lixo (*Garbage Collectors*) modernos como **G1** e **ZGC** gerenciam dezenas de gigabytes de memória com pausas inferiores a **1 ms** (no caso do ZGC), evitando travamentos durante picos de transações financeiras.
+- **Tipagem estática (`javac`):** Erros de tipo, incompatibilidade de dados e contratos inválidos são detectados pelo compilador (`javac`) antes mesmo da execução dos testes ou do envio para produção.
+- **Segurança e criptografia nativas:** A biblioteca padrão do Java (*JDK*) já oferece recursos nativos, auditados e padronizados para criptografia, certificados digitais (`KeyStore`) e protocolos seguros (TLS/SSL), reduzindo a dependência de bibliotecas externas em operações sensíveis.
+- **Concorrência de alta escala:** Bancos processam milhares de transações simultâneas (como PIX, pagamentos e consultas de saldo). A JVM oferece suporte maduro a execução paralela (`java.util.concurrent`), estruturas seguras contra condições de corrida e **Virtual Threads** (Java 21+), garantindo alta vazão sem comprometer a consistência dos dados.
+- **Ecossistema consolidado:** Conta com *frameworks* amplamente testados no mercado financeiro (como **Spring Boot** e **Quarkus**), integração nativa com sistemas de mensageria (**Apache Kafka**) e suporte corporativo de longo prazo (*LTS*) mantido por grandes fornecedores (Oracle, Red Hat, Amazon, Eclipse Temurin).
+
+> **Ideia-chave:** Bancos escolhem a JVM não por modismo, mas pela **previsibilidade**: o compilador barra erros cedo, a máquina virtual sustenta cargas massivas sem engasgos e o código sobrevive por décadas sem quebrar.
+
+## O que é um programa 
+- Programa: sequencia de instruções para o computador
+- Codigo-fonte: o texto que a pessoa escreve
+- Compilador:
+- Computador: 
+
+## Compilado, interpretado e o lugaro do Java
+
+### Dois extremos
+- compilado: tradução completa antes de rodar
+- Interpretado: lido e executado linha a linha
+### Java fica no meio
+- O compilador gera bytecode, não codigo de maquina
+- A JVM executa o bytecode
+- Cada sistema tem sua JVM
+
+## Javac traduz uma vez; a JVM de cada sistema executa o mesmo .class
 ## Rascunho e Anotações Rápidas
 - 
 

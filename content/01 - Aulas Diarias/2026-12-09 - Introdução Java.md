@@ -5,7 +5,7 @@ tags:
 data: 2026-12-09
 modulo:
 ---
-# Aula · 09/12/2026 — [Tema Principal]
+# Aula · 09/12/2026 — Introduçã
 
 
 > **Resumo do dia:** (1 frase sobre o foco da aula)

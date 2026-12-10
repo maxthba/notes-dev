@@ -2,23 +2,17 @@
 tags:
   - materia
   - dev
+  - java/tipo-de-dados
+  - memoria
+  - ieee-754
+  - string
 aula_origem: "[[2026-12-09 - Introdução Java]]"
 status:
 ---
 ---
-title: "Tipos Primitivos, Referência, Precisão e Imutabilidade"
-date: 2026-12-09
-tags:
-  - materia/java
-  - java/tipos-de-dados
-  - memoria
-  - ieee-754
-  - string
----
-
 # Tipos Primitivos, Referência, Precisão e Imutabilidade
 
-> **Aula de origem:** [[Aula - 2026-12-09 - Introdução ao Java]]  
+> **Aula de origem:** [[2026-12-09 - Introdução ao Java]]  
 > **Continua em:** [[Precisão Monetária, BigDecimal e Arredondamento em Java]]
 
 ## JShell: Testar uma linha de Java

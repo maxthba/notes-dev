@@ -5,18 +5,10 @@ tags:
   - java/ecossistema
   - jvm
   - jdk
-aula_origem: "[[2026-12-10]]"
+  - its
+aula_origem: "[[2026-12-09 - Introdução Java]]"
 status:
 ---
----
-title: "Ecossistema Java, JVM, JDK e Versões LTS"
-date: 2026-12-09
-tags:
-  - materia/java
-  - java/ecossistema
-  - jvm
-  - jdk
-  - lts
 ---
 
 # Ecossistema Java, JVM, JDK e Versões LTS

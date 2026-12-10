@@ -559,7 +559,17 @@ Quando um laço dá uma volta a mais ou uma condição entra no ramo errado, ten
 ## Escopo blocos dentro do outro
 *mostrar exemplo de blocos dentro do outro*
 
-## Sobrecarga: o mesmo nome, paramtros diferentes o compilador escolhe pelo tipo do a
+## Sobrecarga: o mesmo nome, parametros diferentes o compilador escolhe pelo tipo do argumento 
+*colocar aqui exemplo*
+
+## final e variavel sem valor
+*colocar exemplo*
+variável local precisa de valor antes do uso.
+
+## Var mantem o tipo estatico
+*colocar exemplo*
+var (java 10) deixa o compilador deduzir o tipo; o tipo nao muda depois.
+
 
 ---
 

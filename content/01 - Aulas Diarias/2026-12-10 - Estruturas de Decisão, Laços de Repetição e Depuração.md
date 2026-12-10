@@ -544,8 +544,22 @@ Quando um laço dá uma volta a mais ou uma condição entra no ramo errado, ten
 *colocar exemplo* de declaracao e chamada de um metodo
 
 ## O java passa sempre uma copia do valor; quando o valor é uma referencia o objeto pode mudar
-*colocar exemplos aqui com funções e como a variavel*
+*colocar exemplos aqui com funções e como a variavel fica*
 
+
+## Chamada de metodos e retorno 
+*colocar fluxograma usando main calcularMulta e arredondar*
+
+## Escopo de bloco
+- Variavel existe so dentro do bloco em que foi declarada
+- bloco é o trecho entre chaves: metodo, if, laço
+- fora do bloco, o nome deixa de existir 
+- variavel de laço nao é visivel depois do laço
+
+## Escopo blocos dentro do outro
+*mostrar exemplo de blocos dentro do outro*
+
+## Sobrecarga: o mesmo nome, paramtros diferentes o compilador escolhe pelo tipo do a
 
 ---
 

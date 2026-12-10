@@ -5,23 +5,14 @@ tags:
   - java-time
   - arredondamento
   - arquitetura-financeira
-aula_origem: "[[2026-12-10]]"
+aula_origem: "[[2026-12-09 - Introdução Java]]"
 status:
 ---
----
-title: "Precisão Monetária, BigDecimal e Arredondamento em Java"
-date: 2026-12-09
-tags:
-  - materia/java
-  - java/bigdecimal
-  - arquitetura-financeira
-  - arredondamento
-  - java-time
 ---
 
 # Precisão Monetária, BigDecimal e Arredondamento em Java
 
-> **Aula de origem:** [[Aula - 2026-12-09 - Introdução ao Java]]  
+> **Aula de origem:** [[2026-12-09 - Introdução Java]]  
 > **Pré-requisito:** [[Tipos Primitivos, Referência, Precisão e Imutabilidade]]
 
 ## Cena do Dia: Centavo a Mais nos Juros

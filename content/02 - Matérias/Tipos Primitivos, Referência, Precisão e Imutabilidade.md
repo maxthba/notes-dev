@@ -12,7 +12,7 @@ status:
 ---
 # Tipos Primitivos, Referência, Precisão e Imutabilidade
 
-> **Aula de origem:** [[2026-12-09 - Introdução ao Java]]  
+> **Aula de origem:** [[2026-12-09 - Introdução Java]]  
 > **Continua em:** [[Precisão Monetária, BigDecimal e Arredondamento em Java]]
 
 ## JShell: Testar uma linha de Java

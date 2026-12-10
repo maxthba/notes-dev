@@ -6,20 +6,10 @@ tags:
   - java/controle-de-fluxo
   - condicionais
   - lacos-de-repeticao
+  - depuracao
 data: 2026-12-10
 modulo:
 ---
----
-title: "Aula · 10/12/2026 — Estruturas de Decisão, Laços de Repetição e Depuração"
-date: 2026-12-10
-tags:
-  - aula/diaria
-  - java
-  - estudos/2026-12
-  - java/controle-de-fluxo
-  - condicionais
-  - lacos-de-repeticao
-  - depuracao
 ---
 
 # Aula · 10/12/2026 — Estruturas de Decisão, Laços de Repetição e Depuração
@@ -539,6 +529,21 @@ Quando um laço dá uma volta a mais ou uma condição entra no ramo errado, ten
 - **Mentalidade de depuração:** Para encontrar um defeito real, **observe o programa em execução** (os valores reais na memória e o caminho percorrido), e não apenas o código parado na tela.
 
 > **Ideia-chave:** Não tente adivinhar onde o código errou — marque um **breakpoint**, clique em **Debug** (nunca em Run) e inspecione o **painel de variáveis** passo a passo.
+
+## Ciclo de uso de depurador
+*colocar fluxo aqui*
+
+
+## Step over e Step into
+*colocar comparativo*
+
+## o que é um metodo
+- bloco de odigo com nome que pode ser chamado arias vezes
+- parametros os dados que o metodo recebe
+- ...
+*colocar exemplo* de declaracao e chamada de um metodo
+
+## 
 
 ---
 

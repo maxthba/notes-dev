@@ -543,7 +543,9 @@ Quando um laço dá uma volta a mais ou uma condição entra no ramo errado, ten
 - ...
 *colocar exemplo* de declaracao e chamada de um metodo
 
-## 
+## O java passa sempre uma copia do valor; quando o valor é uma referencia o objeto pode mudar
+*colocar exemplos aqui com funções e como a variavel*
+
 
 ---
 

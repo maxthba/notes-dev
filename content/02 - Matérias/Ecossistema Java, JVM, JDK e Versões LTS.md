@@ -13,7 +13,7 @@ status:
 
 # Ecossistema Java, JVM, JDK e Versões LTS
 
-> **Aula de origem:** [[Aula - 2026-12-09 - Introdução ao Java]]
+> **Aula de origem:** [[2026-12-09 - Introdução ao Java]]
 
 ## História do Java e Versões
 

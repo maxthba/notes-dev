@@ -14,7 +14,7 @@ modulo:
 
 ## Matérias abordadas hoje
 - [[Ecossistema Java, JVM, JDK e Versões LTS]] 
-- [[Estrutura Básica, Compilação e Convenções em Java]] 
+- [[Estrutura Básica, Compilação e Convenções em Java]]
 - [[Tipos Primitivos, Referência, Precisão e Imutabilidade]] 
 - [[Precisão Monetária, BigDecimal e Arredondamento em Java]] 
 

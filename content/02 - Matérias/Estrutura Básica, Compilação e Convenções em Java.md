@@ -10,18 +10,9 @@ aula_origem: "[[2026-12-09 - Introdução Java]]"
 status:
 ---
 ---
-title: "Estrutura Básica, Compilação e Convenções em Java"
-date: 2026-12-09
-tags:
-  - materia/java
-  - java/sintaxe
-  - compilacao
-  - boas-praticas
----
-
 # Estrutura Básica, Compilação e Convenções em Java
 
-> **Aula de origem:** [[Aula - 2026-12-09 - Introdução ao Java]]  
+> **Aula de origem:** [[2026-12-09 - Introdução Java]]
 > **Pré-requisito:** [[Ecossistema Java, JVM, JDK e Versões LTS]]
 
 ## Estrutura do Primeiro Programa

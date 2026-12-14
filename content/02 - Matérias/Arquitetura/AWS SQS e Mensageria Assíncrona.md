@@ -6,7 +6,7 @@ tags:
   - cloud/aws
 modulo: Arquitetura de Software
 aula_origem: "[[2026-11-27 - Arquitetura de Compra de Ingressos]]"
-data: 2026-11-27
+date: 2026-11-27
 status: aprendendo
 ---
 

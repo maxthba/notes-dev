@@ -2,7 +2,7 @@
 tags:
   - aula
   - java
-data: 2026-12-09
+date: 2026-12-09
 modulo: Java
 ---
 

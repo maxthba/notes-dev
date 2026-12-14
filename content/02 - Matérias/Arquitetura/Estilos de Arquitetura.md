@@ -5,7 +5,7 @@ tags:
   - arquitetura/estilos
 modulo: Arquitetura de Software
 aula_origem: "[[2026-11-25 - Arquitetura de Software]]"
-data: 2026-11-25
+date: 2026-11-25
 status: aprendendo
 ---
 

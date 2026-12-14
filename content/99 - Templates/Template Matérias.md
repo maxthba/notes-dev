@@ -14,7 +14,7 @@ const aula = await tp.system.suggester(aulas, aulas, false, "Aula de origem (Esc
 tags: [materia<% tagModulo ? ", " + tagModulo : "" %>]
 modulo: <% modulo %>
 aula_origem: <% aula ? '"[[' + aula + ']]"' : "" %>
-data: <% tp.date.now("YYYY-MM-DD") %>
+date: <% tp.date.now("YYYY-MM-DD") %>
 status: aprendendo
 ---
 # <% tp.file.title %>

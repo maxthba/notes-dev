@@ -2,7 +2,7 @@
 tags:
   - aula
   - arquitetura
-data: 2026-11-25
+date: 2026-11-25
 modulo: Arquitetura de Software
 ---
 

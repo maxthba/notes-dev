@@ -12,7 +12,7 @@ await tp.file.rename(hoje + " - " + tema);
 -%>
 ---
 tags: [aula<% tagModulo ? ", " + tagModulo : "" %>]
-data: <% hoje %>
+date: <% hoje %>
 modulo: <% modulo %>
 ---
 # Aula · <% tp.date.now("DD/MM/YYYY") %> — <% tema %>

@@ -1,5 +1,5 @@
 ---
-title: Notas de Desenvolvimento . Max
+title: Notas de Desenvolvimento · Max
 ---
 > [!hero] Caderno de Desenvolvimento
 > Resumos das aulas diárias e guias técnicos por matéria, do primeiro commit às estruturas de dados.

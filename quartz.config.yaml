@@ -17,8 +17,8 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Fraunces
-      body: Inter
+      header: Literata
+      body: Source Sans 3
       code: JetBrains Mono
     colors:
       lightMode:

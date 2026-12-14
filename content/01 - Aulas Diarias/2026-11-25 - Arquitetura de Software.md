@@ -4,6 +4,8 @@ tags:
   - arquitetura
 date: 2026-11-25
 modulo: Arquitetura de Software
+title: "Aula · 25/11/2026 — Arquitetura de Software"
+description: "O que é arquitetura de software, os estilos mais comuns, as camadas de um sistema, atributos de qualidade e os riscos de dependências de terceiros."
 ---
 
 # Aula · 25/11/2026 — Arquitetura de Software

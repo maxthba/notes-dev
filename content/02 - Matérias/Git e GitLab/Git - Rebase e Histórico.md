@@ -7,6 +7,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
 date: 2026-12-01
 status: aprendendo
+description: "Como fazer rebase da branch sobre a main e por que nunca reescrever um histórico já publicado."
 ---
 
 # Git - Rebase e Histórico

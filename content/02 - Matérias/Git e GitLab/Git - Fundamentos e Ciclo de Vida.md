@@ -7,6 +7,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-11-30 - Git]]"
 date: 2026-11-30
 status: aprendendo
+description: "O que é o Git, centralizado vs. distribuído, snapshots, os três estados dos arquivos e os objetos internos."
 ---
 
 # Git - Fundamentos e Ciclo de Vida

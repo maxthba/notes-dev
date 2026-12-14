@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
 date: 2026-12-02
 status: aprendendo
+description: "Templates de Merge Request e a pasta .gitlab/ para padronizar o contexto que chega ao Code Review."
 ---
 
 # Padronização e Automação no GitLab

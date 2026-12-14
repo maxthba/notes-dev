@@ -8,6 +8,7 @@ modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
 date: 2026-12-09
 status: aprendendo
+description: "JShell, variáveis, tipos primitivos e de referência, precisão numérica e imutabilidade em Java."
 ---
 
 # Tipos Primitivos, Referência, Precisão e Imutabilidade

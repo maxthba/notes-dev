@@ -7,6 +7,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
 date: 2026-12-02
 status: aprendendo
+description: "Para que serve a mensagem de commit, sua anatomia, Conventional Commits, e como reorganizar e fazer squash antes de publicar."
 ---
 
 # Engenharia de Commits e Histórico Limpo

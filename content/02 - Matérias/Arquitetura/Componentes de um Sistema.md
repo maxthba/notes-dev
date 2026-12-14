@@ -7,6 +7,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-25 - Arquitetura de Software]]"
 date: 2026-11-25
 status: aprendendo
+description: "As camadas e os componentes de um sistema, com o exemplo integrado da confirmação de um pedido."
 ---
 
 # Componentes de um Sistema

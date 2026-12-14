@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
 date: 2026-12-10
 status: aprendendo
+description: "for, while, do-while e for-each, quando usar cada um, e break e continue."
 ---
 
 # Java - Laços de Repetição

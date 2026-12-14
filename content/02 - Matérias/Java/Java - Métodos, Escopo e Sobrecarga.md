@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
 date: 2026-12-10
 status: aprendendo
+description: "Como criar e chamar métodos, passagem por valor, retorno, escopo de variáveis e sobrecarga."
 ---
 
 # Java - Métodos, Escopo e Sobrecarga

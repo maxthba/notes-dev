@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
 date: 2026-12-02
 status: aprendendo
+description: "Branch protegida, histórico como registro, o MR como trilha de auditoria e segregação de funções."
 ---
 
 # Governança, Segurança e Auditoria

@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
 date: 2026-12-10
 status: aprendendo
+description: "Como usar o depurador da IDE: breakpoints, o ciclo de depuração e a diferença entre Step Over e Step Into."
 ---
 
 # Java - Depurador da IDE

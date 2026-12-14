@@ -4,6 +4,8 @@ tags:
   - java
 date: 2026-12-09
 modulo: Java
+title: "Aula · 09/12/2026 — Introdução ao Java"
+description: "Visão geral do ecossistema Java (JVM, JDK e versões LTS), estrutura básica de um programa, tipos primitivos e de referência, armadilhas de precisão binária (double) e modelagem financeira exata com BigDecimal."
 ---
 
 # Aula · 09/12/2026 — Introdução ao Java

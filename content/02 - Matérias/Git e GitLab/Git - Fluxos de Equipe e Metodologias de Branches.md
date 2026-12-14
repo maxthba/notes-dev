@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
 date: 2026-12-01
 status: aprendendo
+description: "Como uma mudança anda numa equipe e as estratégias Git Flow, GitHub Flow, GitLab Flow e Trunk-Based Development."
 ---
 
 # Git - Fluxos de Equipe e Metodologias de Branches

@@ -7,6 +7,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
 date: 2026-12-02
 status: aprendendo
+description: "O que olhar primeiro numa revisão, quando aprovar um Merge Request e como comentar direto na linha do diff."
 ---
 
 # Boas Práticas de Code Review

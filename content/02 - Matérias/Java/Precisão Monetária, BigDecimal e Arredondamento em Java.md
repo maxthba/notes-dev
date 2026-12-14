@@ -8,6 +8,7 @@ modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
 date: 2026-12-09
 status: aprendendo
+description: "Por que dinheiro não usa double e como BigDecimal, escala e RoundingMode evitam o centavo a mais."
 ---
 
 # Precisão Monetária, BigDecimal e Arredondamento em Java

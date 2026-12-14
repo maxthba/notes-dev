@@ -7,6 +7,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
 date: 2026-12-01
 status: aprendendo
+description: "O que uma plataforma como o GitLab oferece, repositório local e remoto, e onde o GitLab pode rodar."
 ---
 
 # GitLab - Plataforma e Hospedagem

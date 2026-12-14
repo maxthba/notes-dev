@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
 date: 2026-12-02
 status: aprendendo
+description: "Issues, labels, Merge Requests, MRs em rascunho, o ciclo da issue ao merge e os papéis no projeto."
 ---
 
 # Fundamentos de Issues, MRs e Papéis

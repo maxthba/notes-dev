@@ -7,6 +7,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-25 - Arquitetura de Software]]"
 date: 2026-11-25
 status: aprendendo
+description: "Atributos de qualidade verificáveis, trade-offs entre eles, escalabilidade, resiliência e o teorema CAP."
 ---
 
 # Atributos de Qualidade e Trade-offs

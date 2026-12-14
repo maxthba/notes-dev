@@ -4,6 +4,8 @@ tags:
   - arquitetura
 date: 2026-11-27
 modulo: Arquitetura de Software
+title: "Aula · 27/11/2026 — Arquitetura de Sistema de Compra de Ingressos"
+description: "Montando a arquitetura de um sistema de compra de ingressos do zero, focando em concorrência, reserva temporária e mensageria assíncrona para evitar *overselling* (venda acima do estoque)."
 ---
 
 # Aula · 27/11/2026 — Arquitetura de Sistema de Compra de Ingressos

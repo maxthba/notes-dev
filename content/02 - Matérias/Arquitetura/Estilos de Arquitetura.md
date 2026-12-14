@@ -7,6 +7,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-25 - Arquitetura de Software]]"
 date: 2026-11-25
 status: aprendendo
+description: "Monólito, camadas, microsserviços e orientação a eventos: o que cada estilo ganha e o que custa."
 ---
 
 # Estilos de Arquitetura

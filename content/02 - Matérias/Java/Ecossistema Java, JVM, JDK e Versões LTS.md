@@ -9,6 +9,7 @@ modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
 date: 2026-12-09
 status: aprendendo
+description: "História do Java, versões LTS e por que bancos confiam na previsibilidade da JVM."
 ---
 
 # Ecossistema Java, JVM, JDK e Versões LTS

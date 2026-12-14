@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
 date: 2026-12-10
 status: aprendendo
+description: "Expressões booleanas, operadores relacionais e os operadores lógicos &&, || e ! em Java."
 ---
 
 # Java - Expressões Booleanas e Operadores Lógicos

@@ -8,6 +8,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-27 - Arquitetura de Compra de Ingressos]]"
 date: 2026-11-27
 status: aprendendo
+description: "Banco de dados em memória: estruturas, comandos e TTL para reservas que expiram sozinhas."
 ---
 
 # Redis

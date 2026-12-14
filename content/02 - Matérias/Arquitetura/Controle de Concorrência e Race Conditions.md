@@ -8,6 +8,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-27 - Arquitetura de Compra de Ingressos]]"
 date: 2026-11-27
 status: aprendendo
+description: "O que é uma race condition e como reserva temporária e controle de concorrência evitam vender o mesmo ingresso duas vezes."
 ---
 
 # Controle de Concorrência e Race Conditions

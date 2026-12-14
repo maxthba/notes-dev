@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
 date: 2026-12-09
 status: aprendendo
+description: "A estrutura do primeiro programa em Java, como compilar e executar no terminal e as convenções de nomes."
 ---
 
 # Estrutura Básica, Compilação e Convenções em Java

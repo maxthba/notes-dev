@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
 date: 2026-12-01
 status: aprendendo
+description: "Branch como ponteiro para um commit, merge, resolução de conflitos e o básico de trabalhar com remoto."
 ---
 
 # Git - Branches, Merge e Conflitos

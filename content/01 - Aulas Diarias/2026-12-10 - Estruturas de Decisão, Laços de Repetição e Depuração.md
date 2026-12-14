@@ -4,6 +4,8 @@ tags:
   - java
 date: 2026-12-10
 modulo: Java
+title: "Aula · 10/12/2026 — Estruturas de Decisão, Laços de Repetição e Depuração"
+description: "Como controlar o fluxo de execução em Java com expressões booleanas, condicionais (if/else, ternário e switch moderno) e laços (for, while, do-while, for-each), como investigar falhas com o depurador da IDE e como organizar o código em métodos."
 ---
 
 # Aula · 10/12/2026 — Estruturas de Decisão, Laços de Repetição e Depuração

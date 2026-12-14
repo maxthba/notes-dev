@@ -8,6 +8,7 @@ modulo: Git e GitLab
 aula_origem: "[[2026-11-30 - Git]]"
 date: 2026-11-30
 status: aprendendo
+description: "Os comandos do Git do dia a dia e boas práticas para escrever mensagens de commit."
 ---
 
 # Git - Comandos Essenciais e Boas Práticas

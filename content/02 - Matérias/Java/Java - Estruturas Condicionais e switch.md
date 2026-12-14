@@ -7,6 +7,7 @@ modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
 date: 2026-12-10
 status: aprendendo
+description: "if, else if e else, o perigo do if sem chaves, o operador ternário e o switch."
 ---
 
 # Java - Estruturas Condicionais e switch

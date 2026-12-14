@@ -8,6 +8,7 @@ modulo: Arquitetura de Software
 aula_origem: "[[2026-11-27 - Arquitetura de Compra de Ingressos]]"
 date: 2026-11-27
 status: aprendendo
+description: "Filas do AWS SQS para desacoplar etapas lentas e processá-las em segundo plano, sem travar a resposta ao usuário."
 ---
 
 # AWS SQS e Mensageria Assíncrona

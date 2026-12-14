@@ -1,3 +1,61 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// Estilos próprios do Notas Dev.
+// As regras deste arquivo ganham das regras do Quartz e dos plugins.
+
+// --- Breadcrumbs ---
+// O último item repete o título da página logo abaixo: escondemos ele
+// e a seta que vinha antes dele.
+.breadcrumb-container {
+  .breadcrumb-element:last-child {
+    display: none;
+  }
+  .breadcrumb-element:nth-last-child(2) p {
+    display: none;
+  }
+}
+
+// --- Tags na lista de notas (páginas de pasta e de tag) ---
+// Sem marcadores de lista, lado a lado, como etiquetas.
+.section-li ul.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-left: 0;
+  margin: 0 0 0 1rem;
+
+  & > li {
+    margin: 0;
+  }
+}
+
+// --- Celular ---
+@media all and #{$mobile} {
+  // Nome do site numa linha só, sem apertar a busca.
+  .page-title {
+    font-size: 1.1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-right: 0.4rem;
+
+    & a {
+      white-space: nowrap;
+    }
+  }
+
+  // Títulos menores para o texto da nota aparecer mais cedo na tela.
+  .article-title {
+    font-size: 1.4rem;
+    margin-top: 0.5rem;
+  }
+
+  article h1 {
+    font-size: 1.3rem;
+  }
+
+  .breadcrumb-container {
+    font-size: 0.85rem;
+    margin: 0;
+  }
+}

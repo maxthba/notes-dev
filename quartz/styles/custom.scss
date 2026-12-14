@@ -1,3 +1,499 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ─── Caderno de Desenvolvimento · visual de plataforma de estudos ───
+
+:root {
+  --card: #ffffff;
+  --card-shadow: 0 1px 2px rgba(31, 20, 64, 0.04), 0 8px 28px rgba(31, 20, 64, 0.07);
+  --border-soft: #e7e3f1;
+  --surface: #f6f4fb;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --accent-grad: linear-gradient(135deg, #5b33d6 0%, #7c4dff 45%, #b06bff 100%);
+
+  --c-arq: #0f9d8a;
+  --c-git: #e8663d;
+  --c-java: #d9466f;
+}
+
+:root[saved-theme="dark"] {
+  --card: #17151f;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+  --border-soft: #2a2638;
+  --surface: #1e1b29;
+  --accent-grad: linear-gradient(135deg, #3d2496 0%, #5b33d6 50%, #8b5cf6 100%);
+
+  --c-arq: #3fd0bb;
+  --c-git: #ff8a5c;
+  --c-java: #ff6f96;
+}
+
+// ─── Estrutura: conteúdo em "folha" sobre fundo tingido ────────────
+.center {
+  box-sizing: border-box;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  box-shadow: var(--card-shadow);
+  padding: 2.2rem 3rem 2.6rem !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 2rem !important;
+
+  @media all and (max-width: 800px) {
+    padding: 1.4rem 1.2rem !important;
+    border-radius: 14px;
+  }
+}
+
+.sidebar.left {
+  padding-top: 2.2rem !important;
+}
+
+// ─── Tipografia ──────────────────────────────────────────────────
+article {
+  font-size: 1rem;
+  line-height: 1.75;
+  li {
+    margin: 0.3rem 0;
+  }
+}
+
+h1,
+h2,
+h3,
+.page-title,
+.article-title {
+  font-family: var(--headerFont);
+  letter-spacing: -0.015em;
+}
+
+.article-title {
+  font-size: 2.5rem;
+  line-height: 1.15;
+  margin: 0.6rem 0 0.5rem;
+}
+
+// H2 com barra de destaque
+article h2 {
+  font-size: 1.55rem;
+  margin-top: 2.8rem;
+  padding-left: 0.9rem;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25em;
+    bottom: 0.25em;
+    width: 4px;
+    border-radius: 4px;
+    background: var(--accent-grad);
+  }
+}
+
+article h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  color: var(--dark);
+}
+
+// Primeiro H1 dentro do texto duplica o título da nota
+article .markdown-rendered > .el-h1:first-child,
+article > h1:first-child {
+  display: none;
+}
+
+// ─── Cabeçalho da nota ───────────────────────────────────────────
+.center > .page-header,
+.center .page-header > .popover-hint {
+  margin-top: 0 !important;
+}
+
+.page-header {
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.content-meta {
+  color: var(--gray);
+  font-size: 0.86rem;
+}
+
+ul.tags {
+  margin: 0.7rem 0 0;
+  gap: 0.4rem;
+  & a.tag-link {
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    background: var(--highlight);
+    color: var(--secondary);
+  }
+}
+
+.breadcrumb-container {
+  font-size: 0.82rem;
+  margin: 0 0 0.4rem !important;
+  a {
+    color: var(--gray);
+  }
+}
+
+// ─── Links ───────────────────────────────────────────────────────
+article a.internal,
+article a.external {
+  background: none;
+  padding: 0;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--secondary) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+// ─── Código, tabelas, callouts ────────────────────────────────────
+article pre {
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+article :not(pre) > code {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.87em;
+}
+
+article .table-container {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+article table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  font-size: 0.93rem;
+  th {
+    background: var(--surface);
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--darkgray);
+  }
+  th,
+  td {
+    padding: 0.6rem 0.95rem;
+    border: none;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+.callout {
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  border-left: 4px solid var(--border);
+}
+
+// Citações simples viram "nota de estudo"
+article blockquote:not(.callout) {
+  border-left: 4px solid var(--secondary);
+  background: var(--highlight);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 0.6rem 1.1rem;
+  margin-left: 0;
+}
+
+// ─── Barra lateral ────────────────────────────────────────────────
+.page-title {
+  font-size: 1.5rem;
+  a {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.search > .search-button {
+  border-radius: 10px;
+  border: 1px solid var(--border-soft);
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.explorer {
+  .folder-container .folder-title,
+  .folder-container div > a,
+  .folder-container button span {
+    font-weight: 700;
+    color: var(--dark);
+  }
+  li > a {
+    display: block;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+    color: var(--darkgray);
+    opacity: 0.85;
+    &:hover {
+      background: var(--highlight);
+      opacity: 1;
+    }
+    &.active {
+      background: var(--card);
+      box-shadow: 0 1px 3px rgba(31, 20, 64, 0.1);
+      color: var(--secondary);
+      opacity: 1;
+      font-weight: 600;
+    }
+  }
+  .folder-outer > ul {
+    border-left: 1px solid var(--border-soft);
+    margin-left: 0.45rem;
+    padding-left: 0.6rem;
+  }
+}
+
+.sidebar.right {
+  h3 {
+    font-family: var(--bodyFont);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+  }
+  .graph > .graph-outer {
+    border-radius: var(--radius);
+    background: var(--card);
+    border-color: var(--border-soft);
+  }
+}
+
+footer {
+  opacity: 0.75;
+}
+
+// ─── Página inicial ──────────────────────────────────────────────
+body[data-slug="index"] {
+  .page-header {
+    display: none;
+  }
+  article h2 {
+    margin-top: 2.4rem;
+  }
+}
+
+// Hero
+.callout[data-callout="hero"] {
+  background: var(--accent-grad);
+  border: none;
+  border-radius: 18px;
+  color: #fff;
+  padding: 2.2rem 2.4rem 1.9rem;
+  margin: 0 0 1rem;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+  }
+
+  .callout-icon {
+    display: none;
+  }
+  .callout-title-inner {
+    font-family: var(--headerFont);
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .callout-content {
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 1.08rem;
+    p {
+      color: rgba(255, 255, 255, 0.92);
+    }
+    max-width: 36rem;
+    p:last-child {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.88rem;
+    }
+    strong {
+      color: #fff;
+    }
+  }
+}
+
+// Grade de cards
+.callout[data-callout="cards"] {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 1rem 0;
+
+  & > .callout-title {
+    display: none;
+  }
+  & > .callout-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    padding: 0;
+  }
+}
+
+.callout[data-callout^="materia"] {
+  --c: var(--secondary);
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--border-soft);
+  border-top: 5px solid var(--c);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 1.2rem 1.3rem 1rem;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  .callout-title {
+    gap: 0.6rem;
+  }
+  .callout-icon {
+    display: none;
+  }
+  .callout-title::before {
+    content: var(--glyph);
+    flex: 0 0 2.3rem;
+    height: 2.3rem;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+  }
+  .callout-title {
+    align-items: center;
+  }
+  .callout-title-inner {
+    font-family: var(--headerFont);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--dark);
+  }
+  .callout-content {
+    padding: 0;
+    & > p:first-child {
+      color: var(--c);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.6rem;
+    }
+    ul {
+      padding-left: 0;
+      margin: 0;
+      list-style: none;
+    }
+    li {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      border-top: 1px dashed var(--border-soft);
+      padding: 0.42rem 0;
+    }
+    a.internal {
+      text-decoration: none;
+      color: var(--darkgray);
+      font-weight: 500;
+      &:hover {
+        color: var(--c);
+      }
+    }
+  }
+}
+
+.callout[data-callout="materia-arq"] {
+  --c: var(--c-arq);
+  --glyph: "🏛️";
+}
+.callout[data-callout="materia-git"] {
+  --c: var(--c-git);
+  --glyph: "🌿";
+}
+.callout[data-callout="materia-java"] {
+  --c: var(--c-java);
+  --glyph: "☕";
+}
+
+// Linha do tempo das aulas
+.callout[data-callout="timeline"] {
+  background: none;
+  border: none;
+  padding: 0;
+  & > .callout-title {
+    display: none;
+  }
+  .callout-content {
+    padding: 0;
+  }
+  ul {
+    list-style: none;
+    padding-left: 1.4rem;
+    margin: 0.5rem 0 0 0.6rem;
+    border-left: 2px solid var(--border-soft);
+  }
+  li {
+    position: relative;
+    margin: 0;
+    padding: 0.45rem 0;
+    &::before {
+      content: "";
+      position: absolute;
+      left: calc(-1.4rem - 6px);
+      top: 0.95rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 2px solid var(--secondary);
+    }
+    &:first-child::before {
+      background: var(--secondary);
+    }
+  }
+  a.internal {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+  }
+}

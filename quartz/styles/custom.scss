@@ -1,6 +1,5 @@
 @use "./variables.scss" as *;
 
-<<<<<<< HEAD
 // ─── Caderno de Desenvolvimento · visual de plataforma de estudos ───
 
 :root {
@@ -496,7 +495,9 @@ body[data-slug="index"] {
     text-decoration: none;
     color: var(--dark);
     font-weight: 500;
-=======
+  }
+}
+
 // Estilos próprios do Notas Dev.
 // As regras deste arquivo ganham das regras do Quartz e dos plugins.
 
@@ -554,6 +555,5 @@ body[data-slug="index"] {
   .breadcrumb-container {
     font-size: 0.85rem;
     margin: 0;
->>>>>>> origin/v5
   }
 }

@@ -28,6 +28,15 @@
   --c-java: #ff6f96;
 }
 
+// ─── Fontes ──────────────────────────────────────────────────────
+// O Quartz escreve o nome da fonte sem aspas, e um nome que termina em número
+// ("Source Sans 3") vira CSS inválido: o navegador caía em Times New Roman.
+// Aqui a variável é redefinida com aspas.
+:root {
+  --bodyFont: "Source Sans 3", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-text: var(--bodyFont);
+}
+
 // ─── Estrutura: conteúdo em "folha" sobre fundo tingido ────────────
 .center {
   box-sizing: border-box;
@@ -51,8 +60,9 @@
 
 // ─── Tipografia ──────────────────────────────────────────────────
 article {
-  font-size: 1rem;
-  line-height: 1.75;
+  // Source Sans 3 é mais baixa que a Inter: um pouco maior para ler sem esforço.
+  font-size: 1.1rem;
+  line-height: 1.7;
   li {
     margin: 0.3rem 0;
   }

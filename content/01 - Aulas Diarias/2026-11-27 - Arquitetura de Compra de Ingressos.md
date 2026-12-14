@@ -1,11 +1,11 @@
 ---
 tags:
   - aula
-  - diario
   - arquitetura
 data: 2026-11-27
-modulo:
+modulo: Arquitetura de Software
 ---
+
 # Aula · 27/11/2026 — Arquitetura de Sistema de Compra de Ingressos
 
 > **Resumo do dia:** Montando a arquitetura de um sistema de compra de ingressos do zero, focando em concorrência, reserva temporária e mensageria assíncrona para evitar *overselling* (venda acima do estoque).

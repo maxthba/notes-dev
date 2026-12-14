@@ -1,15 +1,19 @@
 ---
 tags:
   - materia
-  - dev
+  - gitlab
+  - gitlab/code-review
+modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
-status:
+data: 2026-12-02
+status: aprendendo
 ---
-## Boas Práticas de Code Review
+
+# Boas Práticas de Code Review
 
 > **Material de estudo · 02/12/2026**
 
-## 13. O que procurar primeiro numa revisão (*Code Review*)
+## O que procurar primeiro numa revisão (*Code Review*)
 Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade — do impacto estrutural mais alto até os detalhes visuais:
 
 1. **Design e Arquitetura:** A mudança está no lugar certo do projeto? Ela segue os padrões da equipe e faz sentido dentro da estrutura atual sem criar complexidade desnecessária?
@@ -19,13 +23,13 @@ Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade
 
 > **Ideia-chave:** Não comece apontando espaços ou nomes de variáveis se houver um problema de lógica ou arquitetura — se o design mudar, todo o código de detalhe será reescrito de qualquer forma.
 
-## 14. Quando aprovar um Merge Request
+## Quando aprovar um Merge Request
 - **Critério principal (Saúde do código):** Aprove o *Merge Request* sempre que a alteração **melhorar a saúde geral do código** em relação ao estado anterior, atendendo aos requisitos da demanda sem introduzir *bugs*.
 - **Progresso acima de perfeição:** Não bloqueie uma entrega útil exigindo um código "perfeito" ou reescrevendo tudo do seu jeito pessoal. Se o código está limpo, testado, seguro e melhor do que estava antes, ele está pronto para avançar.
 - **Sugestões não bloqueantes (*Nitpicks*):** Quando quiser apontar melhorias pequenas e opcionais (como um nome alternativo ou um ajuste estético), deixe claro no comentário que não é um impedimento (ex: usando o prefixo `nit:` ou `sugestão:`) e **aprove o MR mesmo assim** para não travar o fluxo do autor.
 
 > **Ideia-chave:** O objetivo do *Code Review* é garantir melhoria contínua e segurança na base de código, não impor preferências pessoais que atrasam a entrega de valor.
-## 15. Como comentar numa linha (*Inline Comment*)
+## Como comentar numa linha (*Inline Comment*)
 - **Onde acessar:** Abra o *Merge Request* (MR) e entre na aba **Changes** (*Alterações*), onde o GitLab exibe o *diff* com as linhas adicionadas (verde) e removidas (vermelho).
 - **Comentário em uma linha:** Passe o mouse sobre o número da linha desejada e clique no **ícone de balão de fala** que aparece na margem esquerda.
 - **Comentário em várias linhas:** Clique no balão da primeira linha do trecho e **arraste até a última linha** para vincular o comentário a um bloco inteiro de código.
@@ -34,12 +38,12 @@ Ao revisar um *Merge Request*, avalie o código seguindo uma ordem de prioridade
 - **Boas práticas de comunicação:** Critique o **código** e nunca a pessoa, explique o motivo técnico do apontamento e prefira perguntas construtivas (ex: *"O que acha de tratar o caso nulo aqui para evitar erro em produção?"*).
 
 > **Ideia-chave:** Comentar diretamente na linha do *diff* prende a discussão ao trecho exato de código e transforma cada ponto de melhoria em uma *thread* rastreável até a aprovação do MR.
-## 16. Sugestões no MR
+## Sugestões no MR
 * **Bloco de sugestão:** O revisor escreve a correção já pronta diretamente no comentário da revisão.
 * **Aplicação:** O autor pode aceitar e aplicar uma sugestão isolada ou várias de uma vez (**em lote**).
 * **Recusa:** O autor também pode recusar a alteração, explicando o motivo na conversa.
 * **Créditos no commit:** Ao aplicar a sugestão, o commit gerado fica creditado a quem a propôs.
-## 17. Fluxo: Autor, Revisor e Aprovação (GitLab)
+## Fluxo: Autor, Revisor e Aprovação (GitLab)
 
 * **Autor:** Abre o MR (`Ready`), indica o revisor e realiza os ajustes solicitados.
 * **Revisor:** Analisa o *diff* e o pipeline, deixa comentários/sugestões e registra a aprovação (`Approve`).
@@ -70,7 +74,7 @@ flowchart TD
     M1 --> M2
 ```
 
-## 18. MRs Pequenos e Focados
+## MRs Pequenos e Focados
 * **Escopo único:** Cada MR deve resolver apenas um problema ou tarefa específica.
 * **Revisão mais eficiente:** *Diffs* menores tornam a análise mais rápida e cuidadosa, evitando que erros passem despercebidos.
 * **Separação de contexto:** Refatorações devem ir em um MR dedicado, separadas de alterações na regra de negócio.

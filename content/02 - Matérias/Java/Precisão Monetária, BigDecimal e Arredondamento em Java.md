@@ -1,13 +1,13 @@
 ---
 tags:
   - materia
-  - dev
-  - java-time
-  - arredondamento
-  - arquitetura-financeira
+  - java
+  - java/bigdecimal
+  - financeiro
+modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
-status:
----
+data: 2026-12-09
+status: aprendendo
 ---
 
 # Precisão Monetária, BigDecimal e Arredondamento em Java

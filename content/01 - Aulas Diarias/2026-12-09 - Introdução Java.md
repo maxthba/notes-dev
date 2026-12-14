@@ -1,11 +1,9 @@
 ---
 tags:
   - aula
-  - diario
   - java
 data: 2026-12-09
-modulo:
----
+modulo: Java
 ---
 
 # Aula · 09/12/2026 — Introdução ao Java

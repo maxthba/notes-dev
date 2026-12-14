@@ -1,28 +1,31 @@
 ---
 tags:
   - materia
-  - dev
   - gitlab
-  - issue
+  - gitlab/issues
+  - gitlab/merge-request
+modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
-status:
+data: 2026-12-02
+status: aprendendo
 ---
-# Sem título
+
+# Fundamentos de Issues, MRs e Papéis
 
 > **Material de estudo · 02/12/2026**
 
-## 1. Issue e Vínculo com o MR
+## Issue e Vínculo com o MR
 * **O que é:** Registro formal de uma demanda, definindo **o que** precisa ser feito e **o porquê**.
 * **Origem do MR:** Todo Merge Request nasce de uma issue, mantendo registrado quem solicitou a demanda.
 * **Palavras-chave na descrição do MR:**
   * `Closes #N`: Vincula e **fecha automaticamente** a issue ao integrar o MR na branch padrão.
   * `Related to #N`: Apenas **conecta** o MR à issue como referência, sem fechá-la após o merge.
 
-## 2. Labels (Etiquetas)
+## Labels (Etiquetas)
 Classificam e organizam as issues, indicando o **tipo de trabalho** e o **estado** em que a tarefa se encontra.
 * **Exemplos por tipo:** `correção`, `nova seção`, `texto`, `versão`.
 
-## 3. O que é um Merge Request (MR)
+## O que é um Merge Request (MR)
 Pedido formal para integrar alterações de uma **branch de origem** em uma **branch de destino**.
 
 **Principais funções:**
@@ -31,13 +34,13 @@ Pedido formal para integrar alterações de uma **branch de origem** em uma **br
 * **Pipeline:** Exibe o resultado dos testes e verificações automatizadas.
 * **Auditoria:** Registra formalmente a aprovação e a realização do merge.
 
-## 4. MR em Rascunho (`Draft`)
+## MR em Rascunho (`Draft`)
 * **Sinalização:** Indica que o trabalho ainda não está pronto para revisão final.
 * **Proteção:** Um MR em `Draft` não pode ser integrado.
 * **Colaboração antecipada:** Abrir o MR cedo como rascunho permite pedir opiniões e tirar dúvidas no meio do caminho.
 * **Finalização:** Quando o trabalho termina, o autor marca o MR como **pronto (`Ready`)**.
 
-## 5. Ciclo Completo: Da Issue ao Merge
+## Ciclo Completo: Da Issue ao Merge
 
 ```mermaid
 flowchart LR
@@ -50,7 +53,7 @@ flowchart LR
     F -. "Closes #N" .-> G(["Issue Fechada"])
 ```
 
-## 6. Papeis no projeto
+## Papeis no projeto
 
 | Papel      | Ver codigo               | issue e labels | Push em branch | integrar na main  | configurar |
 | ---------- | ------------------------ | -------------- | -------------- | ----------------- | ---------- |
@@ -61,7 +64,7 @@ flowchart LR
 | Mainteiner | sim                      | sim            | sim            | sim               | sim        |
 | Owner      | sim                      | sim            | sim            | sim               | sim        |
 
-## 7. Fluxo de Contribuição: Time vs. Outsider
+## Fluxo de Contribuição: Time vs. Outsider
 
 * **Membro do time (`Developer` ou superior):** Possui acesso de escrita no repositório oficial, podendo criar *branches* diretamente nele.
 * **Pessoa de fora (`Outsider`):** Não tem permissão de *push* no repositório original; precisa criar um **Fork** (cópia própria) e enviar um MR de lá para o projeto do time.

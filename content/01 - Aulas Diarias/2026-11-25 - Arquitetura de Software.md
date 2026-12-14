@@ -1,11 +1,14 @@
 ---
-tags: [aula, diario]
+tags:
+  - aula
+  - arquitetura
 data: 2026-11-25
 modulo: Arquitetura de Software
 ---
-# Arquitetura de Software
 
-> **Material de estudo · 25/11/2026**
+# Aula · 25/11/2026 — Arquitetura de Software
+
+> **Resumo do dia:** O que é arquitetura de software, os estilos mais comuns, as camadas de um sistema, atributos de qualidade e os riscos de dependências de terceiros.
 
 ## Conceito
 Arquitetura de software é a composição de um sistema: seus componentes, as conexões entre eles e a forma como os dados são transmitidos.

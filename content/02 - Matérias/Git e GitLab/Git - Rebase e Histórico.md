@@ -1,17 +1,19 @@
 ---
 tags:
   - materia
-  - dev
   - git
-  - rebase
+  - git/rebase
+modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
-status:
+data: 2026-12-01
+status: aprendendo
 ---
+
 # Git - Rebase e Histórico
 
 > **Material de estudo · 01/12/2026**
 
-## 1. Rebase da branch sobre a `main`
+## Rebase da branch sobre a `main`
 - **O que faz:** Reorganiza o histórico pegando todos os *commits* da sua *branch* (`feature`) e **reaplicando-os um por um no topo** do último *commit* da `main`.
 - **Diferença para o Merge:** Em vez de criar um *commit* extra de junção, o `rebase` reescreve a base da sua *branch*, deixando o histórico **totalmente linear** (como se você tivesse começado a trabalhar a partir da versão mais recente da `main`).
 - **Novos Hashes:** Como a base mudou, o Git cria **novos *commits*** (`C1'`, `C2'`) com novos códigos SHA-1, mesmo que o código dentro deles seja o mesmo.
@@ -49,7 +51,7 @@ gitGraph
    commit id: "C2' (Novo SHA)"
 ```
 
-## 2. Não reescrever o que já foi publicado
+## Não reescrever o que já foi publicado
 - **Troca de hashes (SHA-1):** O `git rebase` recria os *commits* da *branch*, gerando novos códigos SHA-1 para cada um deles.
 - **Históricos divergentes:** Se outra pessoa já baixou os *commits* antigos, ela ficará com uma linha do tempo diferente da sua, gerando conflitos e duplicação de *commits* ao sincronizar.
 - **Onde usar com segurança:** Faça `rebase` **apenas em *branches* locais** nas quais só você está trabalhando e que ninguém mais baixou.

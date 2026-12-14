@@ -1,19 +1,19 @@
 ---
 tags:
   - materia
-  - dev
+  - java
   - java/ecossistema
   - jvm
-  - jdk
-  - its
+  - lts
+modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
-status:
----
+data: 2026-12-09
+status: aprendendo
 ---
 
 # Ecossistema Java, JVM, JDK e Versões LTS
 
-> **Aula de origem:** [[2026-12-09 - Introdução ao Java]]
+> **Aula de origem:** [[2026-12-09 - Introdução Java]]
 
 ## História do Java e Versões
 

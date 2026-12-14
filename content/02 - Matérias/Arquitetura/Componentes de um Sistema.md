@@ -1,10 +1,14 @@
 ---
 tags:
   - materia
-  - dev
+  - arquitetura
+  - arquitetura/componentes
+modulo: Arquitetura de Software
 aula_origem: "[[2026-11-25 - Arquitetura de Software]]"
-status:
+data: 2026-11-25
+status: aprendendo
 ---
+
 # Componentes de um Sistema
 
 > **Material de estudo · 26/11/2026**

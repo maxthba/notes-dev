@@ -1,24 +1,26 @@
 ---
 tags:
   - materia
-  - dev
   - gitlab
-  - devops
+  - gitlab/plataforma
+modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
-status:
+data: 2026-12-01
+status: aprendendo
 ---
+
 # GitLab - Plataforma e Hospedagem
 
 > **Material de estudo · 01/12/2026**
 
-## 1. O que é uma plataforma como o GitLab
+## O que é uma plataforma como o GitLab
 É um serviço de hospedagem de repositórios Git com funcionalidades integradas para colaboração e automação do ciclo de desenvolvimento:
 - **Issues:** Planejar e registrar demandas.
 - **Merge Requests:** Revisar e aprovar alterações no código.
 - **CI/CD:** Testar e validar o código automaticamente a cada *push*.
 - **Papéis:** Definir quem pode acessar e fazer o quê no projeto.
 
-## 2. Repositório Local e Remoto no GitLab
+## Repositório Local e Remoto no GitLab
 
 ```mermaid
 flowchart TD
@@ -28,7 +30,7 @@ flowchart TD
     Remote -->|4. git pull: baixa commits novos| DevB[Repositório Local - Dev B]
 ```
 
-## 3. Recursos do GitLab
+## Recursos do GitLab
 
 | Recurso | Para que serve |
 | :--- | :--- |
@@ -39,7 +41,7 @@ flowchart TD
 | 🔒 **Branches Protegidas** | Impedem alterações diretas ou exclusão em *branches* críticas (ex: `main`). |
 | 🛡️ **Papéis (*Roles*)** | Definem o nível de permissão de cada membro no projeto (ex: `Developer`, `Maintainer`). |
 
-## 4. Os mesmos conceitos com outro nome
+## Os mesmos conceitos com outro nome
 
 | GitLab | GitHub |
 | :--- | :--- |
@@ -54,7 +56,7 @@ flowchart TD
 | 💻 **Web IDE** | **Codespaces** *(ou `github.dev`)* |
 | 🤖 **GitLab Duo** | **GitHub Copilot** |
 
-## 5. Onde o GitLab roda e onde mora o repositório
+## Onde o GitLab roda e onde mora o repositório
 
 | Modelo | Quem opera | Onde o código fica | Características e *Trade-offs* |
 | :--- | :--- | :--- | :--- |

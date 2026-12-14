@@ -1,15 +1,15 @@
 ---
 tags:
   - materia
-  - dev
-  - java/tipo-de-dados
-  - memoria
+  - java
+  - java/tipos
   - ieee-754
-  - string
+modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
-status:
+data: 2026-12-09
+status: aprendendo
 ---
----
+
 # Tipos Primitivos, Referência, Precisão e Imutabilidade
 
 > **Aula de origem:** [[2026-12-09 - Introdução Java]]  

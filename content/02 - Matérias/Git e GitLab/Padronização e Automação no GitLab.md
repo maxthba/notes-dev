@@ -1,17 +1,20 @@
 ---
 tags:
   - materia
-  - dev
-  - templates
-  - quickactions
+  - gitlab
+  - gitlab/templates
+  - gitlab/quick-actions
+modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
-status:
+data: 2026-12-02
+status: aprendendo
 ---
-## Padronização e Automação no GitLab
+
+# Padronização e Automação no GitLab
 
 > **Material de estudo · 02/12/2026**
 
-## 8. Template de Merge Request
+## Template de Merge Request
 - **O que é:** Uma descrição padrão carregada automaticamente no campo de texto sempre que um desenvolvedor abre um novo *Merge Request* (MR).
 - **Onde fica:** Arquivo `Default.md` dentro da pasta `.gitlab/merge_request_templates/` na raiz do repositório. *(Outros arquivos `.md` nessa mesma pasta aparecem como opções extras em um menu seletor ao criar o MR).*
 - **O que pergunta ao autor:** Guia quem abriu o MR a documentar **o que** foi alterado, **por que** a mudança é necessária e **como testar** o comportamento antes da aprovação.
@@ -30,7 +33,7 @@ status:
 
 > **Ideia-chave:** O *template* de MR padroniza a entrega de contexto para o *Code Review*, evitando que o revisor precise adivinhar o objetivo ou a forma de testar o código.
 
-## 9. Estrutura de Projeto (`.gitlab/`)
+## Estrutura de Projeto (`.gitlab/`)
 - **Pasta `.gitlab/`:** Fica na raiz do projeto e reúne os arquivos de padronização e automação lidos pela plataforma GitLab.
 - **Padrão de nomenclatura:** Os nomes das subpastas devem ser escritos exatamente em **letras minúsculas** (`merge_request_templates` e `issue_templates`) para que o GitLab os reconheça automaticamente.
 
@@ -45,7 +48,7 @@ projeto/
 
 > **Ideia-chave:** Como os modelos ficam versionados dentro do próprio repositório, qualquer mudança nos padrões de *Issues* ou *Merge Requests* da equipe também fica registrada no histórico do Git.
 
-## 10. Exemplos de Templates no GitLab
+## Exemplos de Templates no GitLab
 
 ### 1. Template de Merge Request (`.gitlab/merge_request_templates/Default.md`)
 Modelo padrão para guiar o autor na abertura do MR e facilitar o *Code Review* da equipe:
@@ -93,7 +96,7 @@ Modelo para padronizar a abertura de falhas com passos reproduzíveis e aplicaç
 
 > **Ideia-chave:** Além de estruturar o texto em Markdown, os *templates* do GitLab suportam **Quick Actions** (comandos iniciados com `/`, como `/label` ou `/assign`) que aplicam etiquetas e responsáveis automaticamente ao criar a *Issue* ou o *Merge Request*.
 
-## 11. Quick Actions
+## Quick Actions
 - **O que são:** Atalhos em formato de comando de texto que executam ações administrativas no GitLab automaticamente ao salvar uma descrição ou comentário em *Issues* e *Merge Requests*.
 - **Regra de escrita:** Cada comando deve ser escrito **em uma linha própria e isolada**, começando com barra (`/`). Ao enviar o comentário, o GitLab executa a ação e oculta o comando do texto final.
 - **Principais comandos usados no dia a dia:**

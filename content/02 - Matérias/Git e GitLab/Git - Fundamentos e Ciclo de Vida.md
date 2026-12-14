@@ -1,33 +1,35 @@
 ---
 tags:
   - materia
-  - dev
   - git
-  - devops
+  - git/fundamentos
+modulo: Git e GitLab
 aula_origem: "[[2026-11-30 - Git]]"
-status:
+data: 2026-11-30
+status: aprendendo
 ---
+
 # Git - Fundamentos e Ciclo de Vida
 
 > **Material de estudo · 30/11/2026 a 01/12/2026**
 
-## 1. Conceito e Objetivos
+## Conceito e Objetivos
 O **Git** é um sistema de controle de versão distribuído usado para guardar o histórico de cada arquivo, comparar versões, identificar quem mudou o quê e quando, voltar a estados anteriores e permitir que várias pessoas trabalhem no mesmo código simultaneamente.
 
 - **Objetivos de projeto:** Velocidade, design simples, suporte a milhares de branches paralelas e arquitetura 100% distribuída (cada clone tem o histórico inteiro, quase tudo funciona sem rede e qualquer repositório sincroniza com qualquer outro).
 
-## 2. Centralizado vs. Distribuído
+## Centralizado vs. Distribuído
 | Modelo | Onde fica o histórico | Trabalho Offline | Resiliência |
 | :--- | :--- | :--- | :--- |
 | **Centralizado** | Apenas no servidor central. | Sem rede não trabalha. | Se o servidor cair, a equipe toda para. |
 | **Distribuído (Git)** | Em cada cópia (clone) local. | Funciona normalmente offline. | Alta; cada clone possui o histórico completo. |
 
-## 3. Snapshots, Não Diferenças
+## Snapshots, Não Diferenças
 Em vez de salvar apenas listas de linhas modificadas, o Git registra uma "foto" (**snapshot**) de todos os arquivos a cada commit:
 - Se um arquivo não mudou em relação ao commit anterior, o Git não o duplica — guarda apenas uma referência ao mesmo conteúdo.
 - O `diff` é calculado na hora comparando duas fotos, o que torna muito rápido voltar a um commit antigo.
 
-## 4. Os Três Estados e o Fluxo dos Arquivos
+## Os Três Estados e o Fluxo dos Arquivos
 ```text
 [Árvore de Trabalho (Working Directory)] -> Arquivos no disco (Modificados)
        │
@@ -44,7 +46,7 @@ Em vez de salvar apenas listas de linhas modificadas, o Git registra uma "foto" 
 [Repositório Remoto (GitHub / GitLab)] -> Código compartilhado na nuvem
 ```
 
-## 5. Arquitetura Interna: SHA-1 e Objetos
+## Arquitetura Interna: SHA-1 e Objetos
 
 ### Hash SHA-1 e Integridade
 - O Git calcula um código único de **40 caracteres** a partir do conteúdo do objeto; o mesmo conteúdo sempre gera o mesmo código, que funciona como o nome do objeto no banco interno (`git log --oneline` mostra apenas os primeiros caracteres).
@@ -57,7 +59,7 @@ Em vez de salvar apenas listas de linhas modificadas, o Git registra uma "foto" 
 | **Tree** | Representa uma pasta, com nomes de arquivos e referências a **Blobs** e outras **Trees**. |
 | **Commit** | Aponta para a **Tree** raiz do snapshot, além de guardar autor, data, mensagem e o hash do commit pai. |
 
-## 6. Estrutura de Pastas de um Repositório
+## Estrutura de Pastas de um Repositório
 ```text
 meu-projeto/
 ├── .git/              # Histórico e configuração do repositório

@@ -1,17 +1,20 @@
 ---
 tags:
   - materia
-  - dev
-  - cheatsheet
   - git
+  - git/comandos
+  - cheatsheet
+modulo: Git e GitLab
 aula_origem: "[[2026-11-30 - Git]]"
-status:
+data: 2026-11-30
+status: aprendendo
 ---
+
 # Git - Comandos Essenciais e Boas Práticas
 
 > **Material de estudo · 30/11/2026**
 
-## 1. Comandos Básicos do Dia a Dia
+## Comandos Básicos do Dia a Dia
 
 | Comando | O que faz |
 | :--- | :--- |
@@ -24,9 +27,13 @@ status:
 | `git diff` | Mostra as diferenças nos arquivos modificados antes de preparar. |
 | `git show` | Exibe os detalhes e alterações de um commit específico. |
 
-## 2. Boas Práticas para Mensagens de Commit
+## Boas Práticas para Mensagens de Commit
 - **Primeira linha curta:** Diga de forma direta *o que* mudou.
 - **Corpo explicativo (opcional):** Se precisar de contexto, pule uma linha e explique *o porquê* da alteração.
 - **Escopo único:** Faça um commit por mudança lógica (apenas um assunto por commit).
 
 > **Ideia-chave:** O `git diff` já mostra *como* o código foi alterado; a mensagem de commit existe para explicar *o motivo* da mudança.
+
+## Perguntas de Revisão
+- **Qual comando mostra em que estado estão os arquivos (modificado, preparado, não rastreado)?** `git status`.
+- **Como achar o commit que alterou uma palavra específica (ex.: "TED")?** `git log -G 'TED'` (ver exercício em [[2026-11-30 - Git]]).

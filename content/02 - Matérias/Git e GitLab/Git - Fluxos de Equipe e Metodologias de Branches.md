@@ -1,18 +1,20 @@
 ---
 tags:
   - materia
-  - dev
   - git
+  - git/workflow
   - gitlab
-  - workflow
+modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
-status:
+data: 2026-12-01
+status: aprendendo
 ---
+
 # Git - Fluxos de Equipe e Metodologias de Branches
 
 > **Material de estudo · 01/12/2026**
 
-## 1. Fluxos de uma Equipe
+## Fluxos de uma Equipe
 
 ### O caminho de uma mudança numa empresa
 
@@ -40,7 +42,7 @@ flowchart TD
 - **Correção urgente (*Hotfix*):** Falhas críticas em produção seguem um fluxo emergencial próprio e mais ágil, mantendo a rastreabilidade.
 - **Histórico como registro:** O histórico de *commits* do Git funciona como documentação oficial e auditável de tudo o que foi alterado.
 
-## 2. Metodologias de Organização de Branches
+## Metodologias de Organização de Branches
 
 ### 1. Git Flow
 Modelo estruturado com *branches* permanentes (`main` e `develop`) e temporárias (`feature`, `release`, `hotfix`). Ideal para sistemas com **versões fechadas** e **janelas de mudança**.

@@ -1,15 +1,14 @@
 ---
 tags:
   - materia
-  - dev
   - java
   - java/sintaxe
-  - compilacao
-  - boas-praticas
+modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
-status:
+data: 2026-12-09
+status: aprendendo
 ---
----
+
 # Estrutura Básica, Compilação e Convenções em Java
 
 > **Aula de origem:** [[2026-12-09 - Introdução Java]]

@@ -1,18 +1,20 @@
 ---
 tags:
   - materia
-  - dev
   - git
-  - branches
+  - git/branches
+  - git/merge
+modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
-status:
+data: 2026-12-01
+status: aprendendo
 ---
 
-# Git - Branches e HEAD
+# Git - Branches, Merge e Conflitos
 
-> **Material de estudo · 01/12/2026**
+> **Material de estudo · 30/11/2026 a 01/12/2026**
 
-## 1. Branch é um ponteiro para um commit
+## Branch é um ponteiro para um commit
 - **Branch:** É apenas um **ponteiro leve** (armazenado em `.git/refs/heads/`) que aponta para um *commit* específico. Criar uma *branch* não duplica pastas nem arquivos.
 - **HEAD:** É um ponteiro especial (`.git/HEAD`) que indica **onde você está trabalhando no momento**, apontando geralmente para a *branch* atual. Cada novo *commit* avança o ponteiro da *branch* ativa e o `HEAD` acompanha.
 
@@ -43,7 +45,7 @@ flowchart LR
     style Head fill:#4a3b19,stroke:#f5a623,color:#fff
 ```
 
-## 2. Remoto básico para trabalhar em equipe
+## Remoto básico para trabalhar em equipe
 - **Repositório Remoto (`origin`):** É a cópia compartilhada do projeto hospedada em um servidor (como GitLab ou GitHub) onde a equipe sincroniza o trabalho.
 
 | Comando | O que faz |
@@ -55,7 +57,7 @@ flowchart LR
 
 > **Ideia-chave:** Na prática, `git pull` = `git fetch` + `git merge`. Use `git fetch` quando quiser ver o que mudou no servidor antes de integrar com o seu código local.
 
-## 3. Merge de 3 vias (*3-Way Merge*)
+## Merge de 3 vias (*3-Way Merge*)
 - **Quando ocorre:** Quando as duas *branches* ganharam novos *commits* depois que se separaram (os históricos divergiram).
 - **Ancestral comum (*Merge Base*):** É o último *commit* compartilhado pelas duas *branches* antes da separação.
 - **Como o Git compara:** Ele analisa **três pontos** simultaneamente: o ancestral comum, a ponta da *branch* atual (`main`) e a ponta da *branch* trazida (`feature`).
@@ -75,7 +77,7 @@ gitGraph
 
 > **Ideia-chave:** Recebe o nome de "3 vias" porque o Git compara **três *snapshots*** para decidir o resultado final: o **ancestral comum**, o topo da **branch de destino** e o topo da **branch de origem**.
 
-## 4. Fluxo de integrar uma branch na `main`
+## Fluxo de integrar uma branch na `main`
 1. **Garanta que sua *branch* esteja salva:** Faça o `git add` e `git commit` de todas as alterações pendentes na sua *branch* atual.
 2. **Vá para a `main` e atualize:** Mude para a *branch* de destino (`git switch main`) e baixe o que a equipe já enviou para o remoto (`git pull origin main`).
 3. **Execute a integração:**
@@ -102,7 +104,7 @@ flowchart LR
 
 > **Ideia-chave:** O comando `git merge` sempre puxa **de fora para dentro** — você precisa estar posicionado na *branch* de destino (`main`) para puxar a *branch* de origem (`feature`). Em empresas, a `main` costuma ser protegida e essa etapa acontece via **Merge Request**.
 
-## 5. Conflitos: quando acontecem e como resolver
+## Conflitos: quando acontecem e como resolver
 - **Causa:** Dois lados (*branches*) modificaram as **mesmas linhas** (ou linhas imediatamente vizinhas) de formas diferentes. *(Mudanças em linhas distantes costumam ser combinadas automaticamente).*
 - **Comportamento do Git:** O Git não decide qual versão deve prevalecer — ele **interrompe a integração no meio** e marca os arquivos afetados no `git status` (*both modified*).
 - **Como o arquivo fica:** O Git insere marcadores diretamente no código exibindo as duas versões em disputa:
@@ -118,7 +120,7 @@ flowchart LR
 
 > **Ideia-chave:** Conflito não é um erro do Git — é uma **trava de segurança** para impedir que o trabalho de um desenvolvedor sobrescreva silenciosamente o de outro.
 
-## 6. Marcadores de conflito com `zdiff3`
+## Marcadores de conflito com `zdiff3`
 - **O que é:** Um modo de exibição de conflitos no Git que, além das duas versões em disputa, mostra também **como o código era originalmente** (o ancestral comum) antes de qualquer alteração.
 - **Por que ajuda:** Ver o ponto de partida facilita entender *qual* era a intenção de cada lado ao editar a linha, evitando apagar regras importantes por engano.
 - **Vantagem do `zdiff3` sobre o `diff3` comum:** O `zdiff3` (*Zealous diff3*) recorta automaticamente linhas idênticas no início e no fim do bloco, deixando a área de conflito menor e mais fácil de ler.
@@ -138,3 +140,10 @@ flowchart LR
   ```
 
 > **Ideia-chave:** Enquanto o padrão do Git mostra apenas **seu código** vs. **código recebido**, o `zdiff3` adiciona a seção do meio (`|||||||`) revelando o **ancestral comum** para você comparar exatamente o que cada lado modificou.
+
+> **Ideia-chave:** Criar uma branch no Git não duplica pastas nem arquivos: apenas cria um novo ponteiro para o commit atual.
+
+## Perguntas de Revisão
+- **Criar uma branch copia os arquivos do projeto?** Não. Ela é só um ponteiro para um commit.
+- **Qual a diferença entre `git fetch` e `git pull`?** O `fetch` só baixa as novidades do remoto; o `pull` baixa e já integra (`fetch` + `merge`).
+- **Quando o Git precisa de um merge de 3 vias?** Quando as duas branches ganharam commits depois de se separarem; o Git compara as duas pontas com o ancestral comum.

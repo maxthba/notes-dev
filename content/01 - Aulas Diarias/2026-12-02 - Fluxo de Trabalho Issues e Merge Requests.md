@@ -1,16 +1,18 @@
 ---
-tags: [aula, diario]
+tags:
+  - aula
+  - gitlab
 data: 2026-12-02
-modulo: 
+modulo: Git e GitLab
 ---
-# Aula · 02/12/2026 — Fluxo de Trabalho: Issues e Merge Requests
 
+# Aula · 02/12/2026 — Fluxo de Trabalho: Issues e Merge Requests
 
 > **Resumo do dia:** As anotações abordam o fluxo completo de desenvolvimento colaborativo no Git e GitLab, conectando o planejamento em _Issues_, a escrita de commits limpos e padronizados, as boas práticas de _Code Review_ e os controles de governança e segurança para integrar código com qualidade.
 
 ## Matérias abordadas hoje
 - [[Fundamentos de Issues, MRs e Papéis]]
 - [[Padronização e Automação no GitLab]]
-- [[Boas Práticas de Code ReviewBoas Práticas de Code Review]]
+- [[Boas Práticas de Code Review]]
 - [[Engenharia de Commits e Histórico Limpo]]
 - [[Governança, Segurança e Auditoria]]

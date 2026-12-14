@@ -5,7 +5,7 @@ tags:
   - gitlab/code-review
 modulo: Git e GitLab
 aula_origem: "[[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]"
-data: 2026-12-02
+date: 2026-12-02
 status: aprendendo
 ---
 

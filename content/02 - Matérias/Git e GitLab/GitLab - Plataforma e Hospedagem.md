@@ -5,7 +5,7 @@ tags:
   - gitlab/plataforma
 modulo: Git e GitLab
 aula_origem: "[[2026-12-01 - GitLab]]"
-data: 2026-12-01
+date: 2026-12-01
 status: aprendendo
 ---
 

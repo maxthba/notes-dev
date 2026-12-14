@@ -2,7 +2,7 @@
 tags:
   - aula
   - gitlab
-data: 2026-12-02
+date: 2026-12-02
 modulo: Git e GitLab
 ---
 

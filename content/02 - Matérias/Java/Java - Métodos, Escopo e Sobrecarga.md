@@ -5,7 +5,7 @@ tags:
   - java/metodos
 modulo: Java
 aula_origem: "[[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]"
-data: 2026-12-10
+date: 2026-12-10
 status: aprendendo
 ---
 

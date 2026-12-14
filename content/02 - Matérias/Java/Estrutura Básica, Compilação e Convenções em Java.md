@@ -5,7 +5,7 @@ tags:
   - java/sintaxe
 modulo: Java
 aula_origem: "[[2026-12-09 - Introdução Java]]"
-data: 2026-12-09
+date: 2026-12-09
 status: aprendendo
 ---
 

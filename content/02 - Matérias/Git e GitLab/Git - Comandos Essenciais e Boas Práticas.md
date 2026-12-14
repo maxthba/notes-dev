@@ -6,7 +6,7 @@ tags:
   - cheatsheet
 modulo: Git e GitLab
 aula_origem: "[[2026-11-30 - Git]]"
-data: 2026-11-30
+date: 2026-11-30
 status: aprendendo
 ---
 

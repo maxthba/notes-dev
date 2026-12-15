@@ -642,3 +642,119 @@ html {
     scrollbar-color: color-mix(in srgb, var(--gray) 45%, transparent) transparent;
   }
 }
+
+// ─── Barras laterais recolhíveis (notas) ─────────────────────────
+// Botões criados em quartz/components/frames/CollapsibleFrame.tsx. O estado fica
+// no <html>: data-sidebar-left / data-sidebar-right = "collapsed".
+// Desktop (≥1200px): as duas barras recolhem. Tablet (800–1200px): só a
+// esquerda, porque a direita já fica embaixo do texto. Celular: sem botões.
+$railWidth: 2.75rem;
+
+.sidebar-toggle {
+  display: none;
+  position: absolute;
+  top: 0.6rem;
+  z-index: 2;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--secondary);
+    background: var(--card);
+    border-color: var(--border-soft);
+  }
+  &.left {
+    right: 0.4rem;
+  }
+  &.right {
+    left: 0.4rem;
+  }
+}
+
+.page[data-frame="collapsible"] > #quartz-body {
+  transition: grid-template-columns 0.2s ease;
+
+  @media all and (min-width: 800px) {
+    .sidebar.left > .sidebar-toggle {
+      display: flex;
+    }
+  }
+  @media all and ($desktop) {
+    .sidebar.right > .sidebar-toggle {
+      display: flex;
+    }
+  }
+}
+
+// Barra recolhida: vira um trilho fino só com o botão.
+@mixin collapsed-rail($side) {
+  .page[data-frame="collapsible"] > #quartz-body > .sidebar.#{$side} {
+    padding: 0 !important;
+    overflow: hidden;
+    & > :not(.sidebar-toggle) {
+      display: none !important;
+    }
+    & > .sidebar-toggle {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html[data-sidebar-left="collapsed"] {
+  @media all and (min-width: 800px) {
+    @include collapsed-rail(left);
+  }
+  @media all and ($tablet) {
+    .page[data-frame="collapsible"] > #quartz-body {
+      grid-template-columns: $railWidth minmax(0, 1fr);
+    }
+  }
+  @media all and ($desktop) {
+    .page[data-frame="collapsible"] > #quartz-body {
+      grid-template-columns: $railWidth minmax(0, 1fr) $sidePanelWidth;
+    }
+  }
+}
+
+html[data-sidebar-right="collapsed"] {
+  @media all and ($desktop) {
+    @include collapsed-rail(right);
+    .page[data-frame="collapsible"] > #quartz-body {
+      grid-template-columns: $sidePanelWidth minmax(0, 1fr) $railWidth;
+    }
+  }
+}
+
+html[data-sidebar-left="collapsed"][data-sidebar-right="collapsed"] {
+  @media all and ($desktop) {
+    .page[data-frame="collapsible"] > #quartz-body {
+      grid-template-columns: $railWidth minmax(0, 1fr) $railWidth;
+    }
+  }
+}
+
+// Com barra recolhida, a nota ocupa o espaço que sobrou. Em telas muito
+// largas a página pode passar do limite normal (1500px), até 1800px.
+html[data-sidebar-left="collapsed"],
+html[data-sidebar-right="collapsed"] {
+  @media all and ($desktop) {
+    .page[data-frame="collapsible"] {
+      max-width: 1800px;
+    }
+  }
+}

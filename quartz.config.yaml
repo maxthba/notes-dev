@@ -290,7 +290,9 @@ layout:
         beforeBody: []
         left: []
         right: []
-    content: {}
+    # notas: barras laterais com botão para recolher (quartz/components/frames/CollapsibleFrame.tsx)
+    content:
+      template: collapsible
     folder:
       exclude:
         - reader-mode

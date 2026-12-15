@@ -1,7 +1,7 @@
 <%*
-const modulos = ["Arquitetura de Software", "Git e GitLab", "Java"];
-const pastas = {"Arquitetura": "Arquitetura de Software", "Git e GitLab": "Git e GitLab", "Java": "Java"};
-const tagsModulo = {"Arquitetura de Software": "arquitetura", "Git e GitLab": "git", "Java": "java"};
+const modulos = ["Arquitetura de Software", "Git e GitLab", "Java", "IA e Claude Code"];
+const pastas = {"Arquitetura": "Arquitetura de Software", "Git e GitLab": "Git e GitLab", "Java": "Java", "IA e Claude Code": "IA e Claude Code"};
+const tagsModulo = {"Arquitetura de Software": "arquitetura", "Git e GitLab": "git", "Java": "java", "IA e Claude Code": "ia"};
 let modulo = pastas[tp.file.folder(false)];
 if (!modulo) modulo = await tp.system.suggester(modulos, modulos) || "";
 const tagModulo = tagsModulo[modulo] || "";

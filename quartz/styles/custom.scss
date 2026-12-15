@@ -14,6 +14,7 @@
   --c-arq: #0f9d8a;
   --c-git: #e8663d;
   --c-java: #d9466f;
+  --c-ia: #2f6fd6;
 }
 
 :root[saved-theme="dark"] {
@@ -26,6 +27,7 @@
   --c-arq: #3fd0bb;
   --c-git: #ff8a5c;
   --c-java: #ff6f96;
+  --c-ia: #6ea8ff;
 }
 
 // ─── Fontes ──────────────────────────────────────────────────────
@@ -518,6 +520,10 @@ body[data-slug="index"] {
 .callout[data-callout="materia-java"] {
   --c: var(--c-java);
   --glyph: "☕";
+}
+.callout[data-callout="materia-ia"] {
+  --c: var(--c-ia);
+  --glyph: "🤖";
 }
 
 // Linha do tempo das aulas

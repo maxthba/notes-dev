@@ -4,7 +4,7 @@ title: Notas de Desenvolvimento · Max
 > [!hero] Caderno de Desenvolvimento
 > Resumos das aulas diárias e guias técnicos por matéria, do primeiro commit às estruturas de dados.
 >
-> **3** matérias · **27** guias · **7** aulas
+> **4** matérias · **32** guias · **8** aulas
 
 ## Matérias
 
@@ -47,10 +47,20 @@ title: Notas de Desenvolvimento · Max
 > > - [[Java - Laços de Repetição]]
 > > - [[Java - Métodos, Escopo e Sobrecarga]]
 > > - [[Java - Depurador da IDE]]
+>
+> > [!materia-ia] IA e Claude Code
+> > 5 guias · fluência em IA, fluxos, configuração e plugins
+> >
+> > - [[IA - Fluência em IA e os 4 D's]]
+> > - [[Claude Code - CLAUDE.md, Modos e Comandos]]
+> > - [[Claude Code - Pedidos e Fluxos de Trabalho]]
+> > - [[Claude Code - Subagentes, Hooks e MCP]]
+> > - [[Claude Code - Plugins, Superpowers e ECC]]
 
 ## Linha do tempo das aulas
 
 > [!timeline]
+> - [[2026-12-15 - IA na Prática com Claude Code]]
 > - [[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]
 > - [[2026-12-09 - Introdução Java]]
 > - [[2026-12-02 - Fluxo de Trabalho Issues e Merge Requests]]

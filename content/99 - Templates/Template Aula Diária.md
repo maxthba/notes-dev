@@ -1,6 +1,6 @@
 <%*
-const modulos = ["Arquitetura de Software", "Git e GitLab", "Java"];
-const tagsModulo = {"Arquitetura de Software": "arquitetura", "Git e GitLab": "git", "Java": "java"};
+const modulos = ["Arquitetura de Software", "Git e GitLab", "Java", "IA e Claude Code"];
+const tagsModulo = {"Arquitetura de Software": "arquitetura", "Git e GitLab": "git", "Java": "java", "IA e Claude Code": "ia"};
 let tema = await tp.system.prompt("Tema da aula");
 if (!tema) tema = tp.file.title.startsWith("Sem título") || tp.file.title.startsWith("Untitled") ? "Aula" : tp.file.title;
 let modulo = await tp.system.suggester([...modulos, "Outro (digitar)"], [...modulos, "outro"]);

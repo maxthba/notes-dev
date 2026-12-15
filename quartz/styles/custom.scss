@@ -748,16 +748,13 @@ html[data-sidebar-left="collapsed"][data-sidebar-right="collapsed"] {
   }
 }
 
-// Com espaço sobrando, o texto não estica além de uma largura boa de leitura:
-// a folha fica centralizada (modo foco).
+// Com barra recolhida, a nota ocupa o espaço que sobrou. Em telas muito
+// largas a página pode passar do limite normal (1500px), até 1800px.
 html[data-sidebar-left="collapsed"],
 html[data-sidebar-right="collapsed"] {
   @media all and ($desktop) {
-    .page[data-frame="collapsible"] > #quartz-body > .center {
-      width: 100%;
-      min-width: 0;
-      max-width: 54rem;
-      justify-self: center;
+    .page[data-frame="collapsible"] {
+      max-width: 1800px;
     }
   }
 }

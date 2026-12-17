@@ -25,6 +25,9 @@ import type { PageTreeTransforms, TreeTransform } from "../plugins/types"
 import { blockOf, createIdScopes, scopeTranscludedIds, sliceWithFootnotes } from "./transcludeScope"
 import type { BuildCtx } from "../util/ctx"
 
+// Muda a cada build: usado para invalidar o cache do contentIndex.json no navegador.
+const CONTENT_INDEX_VERSION = Date.now().toString(36)
+
 interface RenderComponents {
   head: QuartzComponent
   header: QuartzComponent[]
@@ -114,8 +117,10 @@ export function pageResources(
   // static/contentIndex.json is emitted by the content-index plugin, which may be disabled.
   // Resolve to an empty index instead of rejecting so consumers (search, explorer, graph, …)
   // degrade gracefully rather than throwing uncaught errors on every page.
+  // ?v=<build> faz o navegador baixar o índice novo a cada deploy; sem isso o GitHub Pages
+  // deixa o arquivo em cache por 10 min e o Explorer mostra títulos antigos.
   const contentIndexScript =
-    `const fetchData = fetch("${contentIndexPath}")` +
+    `const fetchData = fetch("${contentIndexPath}?v=${CONTENT_INDEX_VERSION}")` +
     `.then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json() })` +
     `.catch(e => { console.warn("[Quartz] Could not load ${contentIndexPath} (" + e.message + "); is configuration.contentIndex disabled?"); return {} });` +
     // Absolute URL of static/ (plugin assets live in static/plugins/<to>). Resolved once on the

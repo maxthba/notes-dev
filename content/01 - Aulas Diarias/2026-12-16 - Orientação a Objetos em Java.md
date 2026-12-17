@@ -36,8 +36,6 @@ description: "Orientação a objetos em Java: classes e objetos, identidade, con
 | **Enum e record** | Enum é classe com campos e método por constante; record é dado imutável com construtor compacto. |
 | **Exceções** | Exceção própria carrega motivo e dados. Valide tudo antes de mudar o estado. |
 
-## Rascunho e Anotações Rápidas
--
 
 ## Questões e Exercícios da Aula
 - **Pergunta:** Por que um setter público sem validação não protege o pedido?
@@ -50,6 +48,3 @@ description: "Orientação a objetos em Java: classes e objetos, identidade, con
 - **`java.util.Stack`:** herda de `Vector` desde o JDK 1.0, exemplo clássico de herança mal aplicada.
 - **JDK da semana 3:** `List`/`ArrayList`, `BigDecimal`, `Integer`/`Double` e `Number` como exemplos dos quatro pilares.
 
-## Pendências / Completar depois
-- [ ] Rodar os exemplos de código da aula (foram escritos sem executar)
-- [ ] Conferir as datas e autores da linha do tempo da OO

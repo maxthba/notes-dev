@@ -4,7 +4,7 @@ title: Notas de Desenvolvimento · Max
 > [!hero] Caderno de Desenvolvimento
 > Resumos das aulas diárias e guias técnicos por matéria, do primeiro commit às estruturas de dados.
 >
-> **4** matérias · **32** guias · **8** aulas
+> **4** matérias · **38** guias · **9** aulas
 
 ## Matérias
 
@@ -36,7 +36,7 @@ title: Notas de Desenvolvimento · Max
 > > - [[Padronização e Automação no GitLab]]
 >
 > > [!materia-java] Java
-> > 9 guias · JVM, tipos, controle de fluxo e métodos
+> > 15 guias · JVM, tipos, controle de fluxo, métodos e orientação a objetos
 > >
 > > - [[Ecossistema Java, JVM, JDK e Versões LTS]]
 > > - [[Estrutura Básica, Compilação e Convenções em Java]]
@@ -47,6 +47,12 @@ title: Notas de Desenvolvimento · Max
 > > - [[Java - Laços de Repetição]]
 > > - [[Java - Métodos, Escopo e Sobrecarga]]
 > > - [[Java - Depurador da IDE]]
+> > - [[Java - Classes, Objetos e Identidade]]
+> > - [[Java - Construtores e static]]
+> > - [[Java - Encapsulamento e os Quatro Pilares]]
+> > - [[Java - Herança, Interfaces, Polimorfismo e Composição]]
+> > - [[Java - Enum e Record]]
+> > - [[Java - Exceções Personalizadas e Validação]]
 >
 > > [!materia-ia] IA e Claude Code
 > > 5 guias · fluência em IA, fluxos, configuração e plugins
@@ -60,6 +66,7 @@ title: Notas de Desenvolvimento · Max
 ## Linha do tempo das aulas
 
 > [!timeline]
+> - [[2026-12-16 - Orientação a Objetos em Java]]
 > - [[2026-12-15 - IA na Prática com Claude Code]]
 > - [[2026-12-10 - Estruturas de Decisão, Laços de Repetição e Depuração]]
 > - [[2026-12-09 - Introdução Java]]
